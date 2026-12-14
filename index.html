@@ -492,8 +492,8 @@ dialog[open]{animation:aparece .22s ease both}
 body .sidebar{position:fixed;top:auto;bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:99vw;height:auto;padding:7px;border:1px solid var(--linea);border-radius:26px;box-shadow:0 6px 26px #00395026}
 #nav{flex-direction:row;overflow:visible;align-items:center}
 #nav button{min-height:48px}
-#nav [data-guio]{border-radius:50%;margin:-18px 5px 0;background:#ffedac;padding:3px;border:4px solid white;box-shadow:0 2px 8px #1232}
-#nav img{width:55px;height:55px;object-fit:contain}
+#nav [data-guio]{border-radius:50%;margin:-18px 5px 0;background:#ffedac;padding:12px;border:0;box-shadow:0 0 16px 3px #ffcf4959}
+#nav img{width:45px;height:45px;object-fit:contain}
 body .workspace{padding-bottom:125px}
 html{scroll-padding-bottom:110px}
 #guio{margin:0 0 0 auto;height:100dvh;max-height:none;width:440px;max-width:100%;padding:20px;border-radius:24px 0 0 24px}
@@ -509,7 +509,7 @@ html{scroll-padding-bottom:110px}
 #chat-form>div{justify-content:space-between;margin-top:8px}
 #guio.full{width:100%;padding-inline:max(20px,calc(50% - 360px));border-radius:0}
 @media(max-width:900px){#guio{width:100%;border-radius:0}#wide{display:none}}
-@media(max-width:650px){#nav{gap:0}#nav button{padding:4px;flex-direction:column;font-size:clamp(10px,2.6vw,14px);gap:2px;position:relative}#nav .icon{display:block}#nav .counter{position:absolute;top:-7px;right:-4px}#nav img{width:40px;height:40px}#nav [data-guio]{margin-inline:0}}
+@media(max-width:650px){#nav{gap:0}#nav button{padding:4px;flex-direction:column;font-size:clamp(10px,2.6vw,14px);gap:2px;position:relative}#nav .icon{display:block}#nav .counter{position:absolute;top:-7px;right:-4px}#nav img{width:34px;height:34px}#nav [data-guio]{padding:8px;margin-inline:0}}
 </style>
 </head>
 <body><div id="splash" class="splash" role="status" aria-label="Cargando Miseño"><div class="splash-logo"><img src="img/logo.webp" alt=""><span>Miseño</span><small>Espacio docente</small></div></div><a class="skip" href="#main">Ir al contenido</a><div class="app"><header class="sidebar"><nav aria-label="Navegación principal" id="nav"></nav></header><div class="workspace"><main id="main" tabindex="-1"></main></div></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog><div id="toast" class="toast" hidden role="status"></div>
@@ -756,7 +756,7 @@ setTimeout(()=>{const splash=$('#splash');splash.hidden=true;},1400);
 <script>
 const panel=$('#guio'), scope=$('#scope'), inputGuio=$('#chat-input'), drafts=new Map();
 const general='grupo-general';
-let speech;
+let speech,voiceSession=0;
 function topics(){
  return [[general,'Grupo A'],...pupils.map(p=>[p.id,p.name]),['agenda','Reuniones'],...Object.entries(projectDefinitions).map(([k,v])=>['proyecto-'+k,v.name])]
 }
@@ -768,7 +768,7 @@ function openGuio(){
 document.addEventListener('click',e=>{if(e.target.closest('[data-guio]'))openGuio()});
 $('#dismiss').onclick=()=>panel.close();
 $('#wide').onclick=()=>{$('#wide').textContent=panel.classList.toggle('full')?'Reducir':'Ampliar'};
-function stopSpeech(){speech?.abort();speech=null;$('#dictate').textContent='Dictar'}
+function stopSpeech(){voiceSession++;const active=speech;speech=null;active?.abort();$('#dictate').textContent='Dictar'}
 panel.onclose=()=>{stopSpeech();if(page==='paths'&&insightTab==='ai'){const old=$('.insight-capsule .capsule-content');if(old){const t=document.createElement('template');t.innerHTML=compactInsights();old.replaceWith(t.content.querySelector('.capsule-content'))}}panel.classList.remove('full');$('#wide').textContent='Ampliar'};
 inputGuio.oninput=()=>drafts.set(scope.value,inputGuio.value);
 function loadTopic(){
@@ -791,19 +791,65 @@ function summary(key,q){
  }
  return 'No tengo registros suficientes para responder eso. Probá una de las consultas sugeridas o elegí un alumno para revisar sus evidencias.'
 }
+async function localSpanish(R){
+ if(!R.available||!('processLocally' in R.prototype))return;
+ for(const lang of ['es-AR','es-ES','es-MX','es']){
+  try{
+   if(await R.available({langs:[lang],processLocally:true})==='available')return lang;
+  }catch{/* Algunas versiones solo aceptan determinadas variantes. */}
+ }
+}
 $('#dictate').onclick=async()=>{
+ const btn=$('#dictate'),err=$('#chat-error');
  if(speech){speech.stop();return}
  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- const err=$('#chat-error'),key=scope.value;
+ if(!R||!window.isSecureContext){
+  err.textContent='El dictado requiere un navegador compatible y un contexto seguro. También podés dictar desde el teclado del dispositivo.';
+  inputGuio.focus();return
+ }
+ const session=++voiceSession;
+ btn.disabled=true;
  try{
- if(!R?.available||await R.available({langs:['es-AR'],processLocally:true})!=='available')throw Error();
- if(!panel.open||key!==scope.value)return;
- const r=new R();speech=r;r.lang='es-AR';r.processLocally=true;
- r.onresult=e=>{if(speech===r){inputGuio.value=(inputGuio.value+' '+e.results[0][0].transcript).trim();inputGuio.oninput()}};
- r.onerror=()=>{if(speech===r)err.textContent='No se pudo dictar. Podés escribir tu consulta.'};
- r.onend=()=>{if(speech===r){speech=null;$('#dictate').textContent='Dictar';if(err.textContent==='Escuchando…')err.textContent=''}};
- r.start();$('#dictate').textContent='Detener';err.textContent='Escuchando…'
- }catch{stopSpeech();err.textContent='Dictado local en español no disponible. Podés usar el teclado.'}
+  const lang=await localSpanish(R);
+  if(!panel.open||session!==voiceSession)return;
+  if(!lang&&!window.confirm('No hay dictado local disponible. El navegador podría enviar el audio a un servicio externo. Usá solo datos ficticios y evitá grabar a otras personas. ¿Permitirlo para este dictado?')){
+   err.textContent='Dictado cancelado. El micrófono no se activó.';return
+  }
+  const r=new R();
+  r.lang=lang||'es-AR';
+  if(lang)r.processLocally=true;
+  r.maxAlternatives=1;
+  const errors={
+   'not-allowed':'Revisá el permiso de micrófono del sitio y del sistema.',
+   'service-not-allowed':'El navegador bloqueó el servicio de voz. Podés usar el dictado del teclado.',
+   'audio-capture':'No se encontró un micrófono disponible.',
+   'no-speech':'No se detectó voz. Probá de nuevo.',
+   'network':'Falló la conexión al servicio de voz. Probá el dictado del teclado.',
+   'language-not-supported':'El servicio no admite esta variante de español.'
+  };
+  let handled=false;
+  r.onresult=e=>{
+   if(speech!==r)return;
+   handled=true;
+   const text=(inputGuio.value+' '+e.results[e.resultIndex||0][0].transcript).trim();
+   inputGuio.value=text.slice(0,inputGuio.maxLength);
+   inputGuio.oninput();
+   err.textContent=text.length>inputGuio.maxLength?'Se alcanzó el límite del mensaje. Revisá el final.':'Revisá el texto antes de enviarlo.';
+  };
+  r.onerror=e=>{
+   if(speech!==r)return;
+   handled=true;err.textContent=errors[e.error]||'No se pudo completar el dictado. Probá nuevamente.';
+  };
+  r.onend=()=>{
+   if(speech!==r)return;
+   speech=null;btn.textContent='Dictar';
+   if(!handled)err.textContent=errors['no-speech'];
+  };
+  speech=r;r.start();btn.textContent='Detener';
+  err.textContent=lang?'Escuchando en el dispositivo…':'Escuchando con el navegador…';
+ }catch{
+  stopSpeech();err.textContent='No se pudo iniciar el dictado. Revisá el permiso del micrófono.';
+ }finally{btn.disabled=false}
 };
 </script>
 </body>
