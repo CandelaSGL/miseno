@@ -1,0 +1,44 @@
+<!doctype html><html lang="es-AR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Versiones · Miseño</title>
+<style>
+body{background:#e9f6fc;color:#07394e;font:16px/1.5 system-ui;margin:5vh auto;padding:0 4%;max-width:970px}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.05em;margin:12px 0}
+a{color:#006781}nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:24px 0}
+button,b{border-radius:28px;background:#087795;color:white;padding:11px 18px;border:0;font:inherit;cursor:pointer}
+main{background:white;border-radius:24px;overflow:hidden}
+main a{padding:16px;display:grid;align-items:center;grid-template-columns:76px 1fr 1.55fr;gap:12px;text-decoration:none;color:inherit;border-bottom:1px solid #daeaf0}
+main a:hover,main a:focus{background:#fff8da}b{text-align:center;background:#dbf2fa;color:#064d65;padding:5px;font:600 14px/1.6 monospace}
+a:first-child b{background:#ffe692}span{font-size:14px;color:#00708c;text-decoration:underline;overflow-wrap:anywhere}
+@media(max-width:890px){main a{grid-template-columns:62px minmax(0,1fr);gap:4px 10px}span{grid-column:2}}
+</style>
+<header>Miseño &nbsp; / &nbsp; Docentes</header><h1>Historial de versiones</h1>
+La versión actual se actualiza con cada publicación. El archivo incluye las versiones anteriores y las pruebas de diseño, numeradas en orden cronológico. Las tres primeras son previas a este rediseño.
+<nav><button>Copiar enlaces</button><a href="enlaces.txt">Ver lista en texto</a><a href="../galeria/">Galería con capturas ↗</a></nav>
+<main><a href="../"><b>Actual</b><strong>Miseño · Docentes</strong><span>https://candelasgl.github.io/miseno/</span></a>
+<a href="v21/"><b>v21</b><strong>Aprender en equipo</strong><span>https://candelasgl.github.io/miseno/versiones/v21/</span></a>
+<a href="v20/"><b>v20</b><strong>Más espacio para planificar</strong><span>https://candelasgl.github.io/miseno/versiones/v20/</span></a>
+<a href="v19/"><b>v19</b><strong>Decidir con antecedentes</strong><span>https://candelasgl.github.io/miseno/versiones/v19/</span></a>
+<a href="v18/"><b>v18</b><strong>Una jornada en piezas</strong><span>https://candelasgl.github.io/miseno/versiones/v18/</span></a>
+<a href="v17/"><b>v17</b><strong>El recorrido de mañana</strong><span>https://candelasgl.github.io/miseno/versiones/v17/</span></a>
+<a href="v16/"><b>v16</b><strong>Las raíces del aprendizaje</strong><span>https://candelasgl.github.io/miseno/versiones/v16/</span></a>
+<a href="v15/"><b>v15</b><strong>Doce miradas sobre el aula</strong><span>https://candelasgl.github.io/miseno/versiones/v15/</span></a>
+<a href="v14/"><b>v14</b><strong>Grupo y Recorridos se conectan</strong><span>https://candelasgl.github.io/miseno/versiones/v14/</span></a>
+<a href="v13/"><b>v13</b><strong>El ánimo en la grilla</strong><span>https://candelasgl.github.io/miseno/versiones/v13/</span></a>
+<a href="v12/"><b>v12</b><strong>La jornada de cada niño</strong><span>https://candelasgl.github.io/miseno/versiones/v12/</span></a>
+<a href="v11/"><b>v11</b><strong>Una tarjeta por alumno</strong><span>https://candelasgl.github.io/miseno/versiones/v11/</span></a>
+<a href="v10/"><b>v10</b><strong>Un asistente para toda el aula</strong><span>https://candelasgl.github.io/miseno/versiones/v10/</span></a>
+<a href="v09/"><b>v09</b><strong>Más aire y dictado</strong><span>https://candelasgl.github.io/miseno/versiones/v09/</span></a>
+<a href="v08/"><b>v08</b><strong>Guio en el centro</strong><span>https://candelasgl.github.io/miseno/versiones/v08/</span></a>
+<a href="v07/"><b>v07</b><strong>C · Menú contextual</strong><span>https://candelasgl.github.io/miseno/versiones/v07/</span></a>
+<a href="v06/"><b>v06</b><strong>B · Barra inferior</strong><span>https://candelasgl.github.io/miseno/versiones/v06/</span></a>
+<a href="v05/"><b>v05</b><strong>A · Barra lateral</strong><span>https://candelasgl.github.io/miseno/versiones/v05/</span></a>
+<a href="v04/"><b>v04</b><strong>Entrada directa a Grupo</strong><span>https://candelasgl.github.io/miseno/versiones/v04/</span></a>
+<a href="v03/"><b>v03</b><strong>El primer árbol de contenidos</strong><span>https://candelasgl.github.io/miseno/versiones/v03/</span></a>
+<a href="v02/"><b>v02</b><strong>Los personajes llegan al aula</strong><span>https://candelasgl.github.io/miseno/versiones/v02/</span></a>
+<a href="v01/"><b>v01</b><strong>La primera pantalla</strong><span>https://candelasgl.github.io/miseno/versiones/v01/</span></a>
+</main>
+<script>
+document.querySelector('button').onclick=async function(){
+try{await navigator.clipboard.writeText([...document.querySelectorAll('main a')].map(a=>a.children[0].textContent+' · '+a.children[1].textContent+' — '+a.href).join('\n'))
+this.textContent='Enlaces copiados ✓'}catch{location.href='enlaces.txt'}}
+</script></html>

@@ -15,7 +15,7 @@ dialog{border:0;background:white;color:inherit;padding:16px;border-radius:22px;w
 @media(max-width:560px){header{gap:6px}.brand{font-size:20px}.brand img{height:32px}.pill,nav button{padding:10px 12px}.eyebrow{margin-top:26px}#count{display:none}dialog{padding:10px}dialog h2{max-width:72%}}
 </style>
 <main>
-<header><div class="brand"><img src="../img/logo.webp" alt="">Miseño</div><a class="pill primary" href="../">Abrir aplicación</a></header>
+<header><div class="brand"><img src="../img/logo.webp" alt="">Miseño</div><div class="row"><a class="pill" href="../versiones/">Lista de enlaces</a><a class="pill primary" href="../">Aplicación actual</a></div></header>
 <div class="eyebrow">ESCUELA 2070 &nbsp; / &nbsp; INTERFAZ DOCENTE</div>
 <h1>Galería de iteraciones</h1>
 <p>Explorá cómo evolucionó Miseño. Tocá una captura para ampliarla o abrí la versión para probarla.</p>
@@ -26,14 +26,14 @@ dialog{border:0;background:white;color:inherit;padding:16px;border-radius:22px;w
 <dialog aria-labelledby="caption"><div class="row"><h2 id="caption"></h2><button class="arrow" aria-label="Cerrar" id="closeBtn">×</button></div><img id="large" alt=""><div class="row"><div><button id="prev" class="arrow" aria-label="Anterior">←</button> <button id="next" class="arrow" aria-label="Siguiente">→</button></div><a id="play" class="pill primary" target="_blank" rel="noopener">Abrir versión</a></div></dialog>
 <script src="versiones.js"></script>
 <script>
-const $=s=>document.querySelector(s), areas=['Todas',...new Set(versiones.map(x=>x.area))],colors=['','#ffe59a','#ddf2ff','#ddf5e7','#f0e3ff','#ffe1cd'],dialog=$('dialog')
+const $=s=>document.querySelector(s), areas=['Todas',...new Set(versiones.map(x=>x.area))],colors=['','#f1e5ff','#d7efef','#ffe59a','#ddf2ff','#ddf5e7','#f0e3ff','#ffe1cd'],dialog=$('dialog')
 let items=versiones,pos=0,active=0
-const url=x=>x.id+'.html#vista'
+const url=x=>'../versiones/'+x.number+'/#vista'
 function filter(i){
  active=i
  items=versiones.filter(x=>!i||x.area===areas[i])
  $('nav').innerHTML=areas.map((a,j)=>`<button data-filter="${j}" aria-pressed="${i===j}">${a}</button>`).join('')+`<small id="count">${items.length} de ${versiones.length}</small>`
- $('#cards').innerHTML=items.map((x,j)=>`<article><button class="shot" data-index="${j}" aria-label="Ampliar captura de ${x.title}"><img src="${x.id}.jpg" alt="${x.title}"><span>＋</span></button><section><div class="row"><span class="tag" style="background:${colors[areas.indexOf(x.area)]}">${x.number} · ${x.area}</span><small>${x.stage}</small></div><h2>${x.title}</h2><p>${x.description}</p></section><footer><a class="pill primary" href="${url(x)}" target="_blank" rel="noopener">Abrir versión</a><a href="${x.source}" target="_blank" rel="noopener">GitHub</a></footer></article>`).join('')
+ $('#cards').innerHTML=items.map((x,j)=>`<article><button class="shot" data-index="${j}" aria-label="Ampliar captura de ${x.title}"><img src="${x.id}.jpg" alt="${x.title}"><span>＋</span></button><section><div class="row"><span class="tag" style="background:${colors[areas.indexOf(x.area)]}">${x.number} · ${x.area}</span><small>${x.stage}</small></div><h2>${x.title}</h2><p>${x.description}</p></section><footer><a class="pill primary" href="${url(x)}" target="_blank" rel="noopener">Abrir versión</a><a href="${x.source}" target="_blank" rel="noopener">${x.source.startsWith('https')?'GitHub':'Comparador'}</a></footer></article>`).join('')
 }
 function show(i){
  if(!items[i])return
