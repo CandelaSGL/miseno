@@ -793,6 +793,39 @@ html{scroll-behavior:auto!important}
 .past .periods{margin:16px 0 8px}.periods button{font-size:13px}
 @media(max-width:1050px){.block .piece{padding-right:92px}.block .copy small{max-width:100%}.block .grip{width:75px;font-size:12px}.block .length{right:84px}.pieces .block.multi:before,.pieces.choosing .block:before{left:54%}}
 
+</style><style>.studio{padding-bottom:105px;overflow-wrap:anywhere}
+.studio .heading,.studioBar,.kidMove,.kidList,.faces{display:flex;align-items:center;gap:10px}
+.studio .heading,.studioBar{justify-content:space-between;flex-wrap:wrap}
+.studio h1{font-size:27px}.studio h2{font-size:20px;margin:12px 0;line-height:1.3}
+.studio p{margin:12px 0;line-height:1.5}
+.studio .tabs{margin:12px 0}
+.studio button{color:inherit}
+.studio .btn:not(.secondary,.ghost){color:white}
+.shelf,.boards,.duo{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.shelf{grid-template-columns:repeat(auto-fill,minmax(min(348px,100%),1fr));margin-top:12px}
+.studioTile,.boards article{border:none;border-radius:22px;background:white;text-align:left;padding:10px}
+.studioTile>div{padding:10px 14px}
+.studioTile:hover{box-shadow:0 4px 18px #22557720}
+.studioArt{background:var(--wash);width:100%;display:block;border-radius:16px;height:168px;margin-bottom:9px}
+.studio .portrait{width:36px;height:36px;display:inline-block;vertical-align:middle;border:2px solid white}
+.faces{gap:0;margin:9px 0}.faces .portrait+.portrait{margin-left:-9px}
+.studio .card{padding:20px;border-radius:22px;margin-bottom:14px}
+.duo{grid-template-columns:1.2fr 1fr}.duo>*{min-width:0}
+.studio .pref,.backStudio{background:none;padding:10px 4px;border:none;color:#096887;font-weight:600;font-size:14px}
+.boards{grid-template-columns:repeat(auto-fit,minmax(min(209px,100%),1fr))}
+.boards article{background:#eef7fb;padding:13px}
+.member9{background:white;border-radius:15px;margin:10px 0;padding:8px}
+.kidMove,.kidList button{border:none;background:white;text-align:left;touch-action:none;border-radius:14px;padding:4px;color:inherit}
+.kidMove{width:100%;cursor:grab}.kidMove small{display:block;font-size:13px;color:#486e82}
+.kidMove[aria-pressed=true],.kidList [aria-pressed=true]{outline:2px solid #137791}
+.floating9,.floating9 *{pointer-events:none!important;position:relative;z-index:20}
+.kidList{flex-wrap:wrap;gap:5px}
+.grove{display:block;width:100%;margin:16px 0}
+.grove text{font-size:15px;font-weight:600;text-anchor:middle}
+.grove g{cursor:pointer}.archived button{display:none}
+#studioForm input:not([type=checkbox]),#studioForm select{width:100%}
+.block.shared9{--paper:#e1e6ff!important;--ink:#6053af!important}
+@media(max-width:800px){.duo{grid-template-columns:100%}.studio .card{padding:13px}.studio .tabs button{padding:9px;font-size:13px}}
 </style></head>
 <body><div id="topicTip" role="tooltip" hidden></div><div id="splash" class="splash" role="status" aria-label="Cargando Miseño"><div class="splash-logo"><img src="img/logo.webp" alt=""><span>Miseño</span><small>Espacio docente</small></div></div><a class="skip" href="#main">Ir al contenido</a><div class="app"><header class="sidebar"><nav aria-label="Navegación principal" id="nav"></nav></header><div class="workspace"><main id="main" tabindex="-1"></main></div></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog><div id="toast" class="toast" hidden role="status"></div>
 <script>
@@ -858,15 +891,15 @@ const subjects=['Gastronomía','Ciencias','Matemática','Dibujo','Lengua'];
 const inks=['#dc397f','#18964b','#ea424c','#9647b6','#ee792a'];
 const ranks=['Inexplorado','Explorado','Conocido','Dominado','Masterizado'];
 let leafSel=null,rankFilter='all';
-function curriculum(){
- const year=grado(student);
+function curriculum(studentId=student){
+ const year=grado(studentId);
  return subjects.flatMap((m,j)=>{
   const items=[];
   for(let g=year;g>=Math.max(1,year-2);g--){
    CURR[m].g[g].forEach(([,name],i)=>{
-    const key=leafKey(m,g,i),seed=hsh(student+'-'+key),focus=FOCO[student]===key;
+    const key=leafKey(m,g,i),seed=hsh(studentId+'-'+key),focus=FOCO[studentId]===key;
     const root=g===year&&i<2;
-    const rank=focus||(REFUERZO[student]||[]).includes(key)?1:g===year?seed%5:2+seed%3;
+    const rank=focus||(REFUERZO[studentId]||[]).includes(key)?1:g===year?seed%5:2+seed%3;
     const speed=['Pausada','Media','Rápida'][Math.floor(seed/13)%3];
     const efficiency=rank?Math.min(100,29+rank*15+Math.floor(seed/5)%14):0;
     items.push({m,j,g,name,key,rank,root,focus,speed,efficiency})
@@ -924,7 +957,7 @@ function topicCard(n){
  return `<section class="card nodeInfo"><span class="small muted">${n.m} · ${n.g}º grado${n.root?' · ◆ Mínimo':''}</span>
  <h2>${n.name}</h2><span class="tag">${ranks[n.rank]}</span>
  <p>${performanceText(n)}</p>
- <h3>Actividades relacionadas</h3>
+ ${Object.values(state.studio||{}).flatMap(x=>x.notes.filter(v=>v.id===student&&v.key===n.key).map(v=>`<p><b>${esc(x.name)}</b> · ${esc(v.text)}</p>`)).join('')} <h3>Actividades relacionadas</h3>
  ${n.focus?learningData[student].sessions.map(([date,title],i)=>`<button class="sessionLink" data-record="${i}">${esc(title)}<small>${date} ↗</small></button>`).join(''):`<p class="small muted">${n.rank?'Práctica':'Propuesta'}</p><p>${['Taller de cocina','Experimento guiado','Desafío con objetos','Taller visual','Lectura en parejas'][n.j]} · ${n.name.toLowerCase()}</p><p>Explicar con un ejemplo · ${n.name.toLowerCase()}</p>`}
  <button class="btn" data-priority="${n.key}" ${requested?'disabled':''}>${requested?'Pedido registrado en Guio':n.rank?'Pedir refuerzo a Guio':'Pedir a Guio que lo inicie pronto'}</button>
  ${requested?'<button class="btn secondary" data-guio>Ver conversación</button>':''}
@@ -1079,7 +1112,7 @@ function render(focus=false){if(page!=="paths")planning=false;if(page==='detail'
 function modal(title,body){$('#dialog').innerHTML=`<div class="row"><h2 id="dialog-title">${title}</h2><button class="close" data-action="close" aria-label="Cerrar">×</button></div>${body}`;$('#dialog').showModal()}
 function note(){const p=pupil();modal(`Intervención · ${p.name}`,`<form id="note-form"><label for="observation">Tu observación</label><textarea id="observation" required maxlength="2500" aria-describedby="note-error" placeholder="Por ejemplo: conversamos sobre sus intereses. Prefiere problemas con plantas y animales."></textarea><div id="note-error" class="error" role="alert"></div><label for="context">Contexto</label><select id="context"><option>Conversación presencial con el alumno</option><option>Observación durante la actividad</option><option>Conversación con la familia</option><option>Actividad grupal</option></select><label for="action">Acción realizada</label><select id="action"><option>Conversé con el alumno</option><option>Acompañé el ejercicio presencialmente</option><option>Contrasté los registros disponibles</option><option>Observé la actividad grupal</option></select><label for="followup">Seguimiento</label><select id="followup"><option>Continuar observando</option><option>Revisar adaptación con el equipo pedagógico</option><option>Retomar conversación con la familia</option></select><div class="callout">Evidencias asociadas: ${student==='tomi'?'aporte familiar del 2 nov, declaración del alumno del 9 nov y actividades del 8 al 10 nov.':'registros de actividad del alumno.'}</div><label class="check"><input type="checkbox" id="attended" checked><span>Registrar la intervención como realizada. La dificultad continúa en seguimiento.</span></label><div class="actions"><button class="btn" type="submit">Guardar intervención</button><button class="btn ghost" type="button" data-action="close">Cancelar</button></div></form>`)}
 const actions={close:()=>$('#dialog').close(),note,start:()=>{state.started=true;persist();render();toast('Situación en atención. Los registros originales se conservan.')},review:()=>modal('Revisar la adaptación de Tomi',`<p style="margin-top:18px">Se registrará una solicitud para contrastar los intereses utilizados y revisar la propuesta de actividades.</p><div class="callout amber">La discrepancia quedará “En revisión”. El plan actual permanece igual.</div><p class="muted small" style="margin-top:15px">Responsable y plazo de resolución: pendientes de asignación.</p><div class="actions"><button class="btn" data-action="confirm-review">Registrar solicitud</button><button class="btn ghost" data-action="close">Volver</button></div>`),'confirm-review':()=>{state.review=true;state.started=true;const ok=persist();$('#dialog').close();render();if(ok)toast('Revisión registrada. El plan no cambió.')},plan:()=>modal('Revisión del cambio de plan',`<p style="margin-top:18px">${pupil().name} · Matemática suma dos bloques y Música queda en pausa.</p><div class="callout"><strong>Explicación de Miseño</strong><p>“Se eligió el mejor camino según cómo aprende el alumno”.</p></div><p class="muted" style="margin-top:15px">No se detalla qué datos justificaron este cambio. La autoridad para aprobar o suspenderlo sigue pendiente de definición.</p><div class="actions"><button class="btn" data-action="plan-review" ${state.planReview?'disabled':''}>${state.planReview?'Solicitud registrada':'Registrar pedido de revisión'}</button></div>`),'plan-review':()=>{state.planReview=true;const ok=persist();$('#dialog').close();if(ok)toast('Pedido de revisión del plan guardado.')},project:()=>modal('Organizar la huerta',`<p style="margin-top:18px">Grupo propuesto: Joaquín, Sofía y Bruno.</p><ul><li>Reunir al grupo y preparar tierra, semillas y recipientes.</li><li>Conversar cómo se repartirán las tareas.</li><li>Observar la participación y los acuerdos entre compañeros.</li></ul><div class="actions"><button class="btn" data-action="project-note">Registrar observación de Joaquín</button></div>`),'project-note':()=>{$('#dialog').close();student='joaquin';note();$('#context').value='Actividad grupal';$('#action').value='Observé la actividad grupal'},reset:()=>modal('Reiniciar el ejemplo',`<p style="margin-top:18px">Se eliminarán únicamente las intervenciones y solicitudes guardadas por este prototipo de Miseño en este navegador.</p><div class="actions"><button class="ib" data-action="confirm-reset" aria-label="Reiniciar demo" data-tip="Reiniciar demo">${icon('reset')}</button><button class="btn ghost" data-action="close">Cancelar</button></div>`),'confirm-reset':()=>{state=initial();persist();$('#dialog').close();page='group';query='';groupFilter='all';situationFilter='all';render(true);toast('Demo reiniciada.') }};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.page){if(b.dataset.page==='paths'&&page!=='paths'&&page!=='arbol')tab='overview';page=b.dataset.page;render(true)}else if(b.dataset.student){if(b.dataset.student===student&&b.closest('.hoja-panel'))tab='overview';openPupil(b.dataset.student)}else if(b.dataset.tab){selectJourneyTab(b.dataset.tab)}else if(b.dataset.action&&actions[b.dataset.action])actions[b.dataset.action]()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.page){if(b.dataset.page==='projects')inProject=false;if(b.dataset.page==='paths'&&page!=='paths'&&page!=='arbol')tab='overview';page=b.dataset.page;render(true)}else if(b.dataset.student){if(b.dataset.student===student&&b.closest('.hoja-panel'))tab='overview';openPupil(b.dataset.student)}else if(b.dataset.tab){selectJourneyTab(b.dataset.tab)}else if(b.dataset.action&&actions[b.dataset.action])actions[b.dataset.action]()});
 document.addEventListener('change',e=>{if(e.target.id==='group-filter'){groupFilter=e.target.value;render()}if(e.target.id==='situation-filter'){situationFilter=e.target.value;render()}if(e.target.id==='path-student'){student=e.target.value;render()}});
 document.addEventListener('input',e=>{if(e.target.id==='search'){const pos=e.target.selectionStart;query=e.target.value;render();$('#search').focus();$('#search').setSelectionRange(pos,pos)}});
 document.addEventListener('keydown',e=>{if(e.target.getAttribute('role')!=='tab'||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const ids=['overview','learning','activities','interventions','personal'],i=ids.indexOf(tab);tab=e.key==='Home'?ids[0]:e.key==='End'?ids.at(-1):ids[(i+(e.key==='ArrowRight'?1:ids.length-1))%ids.length];selectJourneyTab(tab)});
@@ -1158,6 +1191,7 @@ const examplesByActivity={
 };
 let historyRange='all';
 function historyFor(r,d){
+ if(r.shared)return state.studio[r.shared].notes.filter(n=>n.id===student).map(n=>({title:'Aporte al proyecto',date:'10 nov',result:n.text}));
  const primary=r.main&&!r.keys&&r.subject===pupil().subject;
  const rows=[];
  if(primary){
@@ -1193,12 +1227,12 @@ function targets(){return marked.length?marked:[slotIndex]}
 const colors=['#fae1ed','#dcf4df','#ffe3e2','#eee4fb','#ffead7'];
 function piece(r,i,hour,q){
  const j=subjects.indexOf(r.subject),active=(lasso?marked:targets()).includes(i),pr=profe(r.subject);
- return `<div class="block ${marked.includes(i)?"multi":""} ${active?'chosen':''}" data-block="${i}" style="--paper:${colors[j]||'#e7f1f5'};--ink:${inks[j]||'#53829a'};--duration:${r.minutes}">
+ return `<div class="block ${r.shared?"shared9":""} ${marked.includes(i)?"multi":""} ${active?'chosen':''}" data-block="${i}" style="--paper:${colors[j]||'#e7f1f5'};--ink:${inks[j]||'#53829a'};--duration:${r.minutes}">
  <time>${hour}</time><button class="piece" data-plan="pick" data-i="${i}" aria-pressed="${active}" aria-label="${esc(r.title)} · ${r.minutes} min">
  <span class="character">${pr?pj(pr.p,'xs'):r.status==='Pausa'?'☼':pj('guio','xs')}</span>
  <span class="copy"><b>${esc(r.subject)}</b><small>${esc(r.title)}</small></span>
- ${q.confirmed?`<span class="fixedTime">${r.minutes} min</span>`:r.risk?'<span class="length" title="Decisión pendiente">●</span>':''}</button>
- ${q.confirmed?'':`<button class="grip" title="Tocá para ajustar o arrastrá hacia arriba o abajo" aria-label="Duración de ${esc(r.title)}" data-grip="${i}" ${lasso?"disabled":""}>${r.minutes} min</button>`}</div>`
+ ${q.confirmed||r.shared?`<span class="fixedTime">${r.minutes} min</span>`:r.risk?'<span class="length" title="Decisión pendiente">●</span>':''}</button>
+ ${q.confirmed||r.shared?'':`<button class="grip" title="Tocá para ajustar o arrastrá hacia arriba o abajo" aria-label="Duración de ${esc(r.title)}" data-grip="${i}" ${lasso?"disabled":""}>${r.minutes} min</button>`}</div>`
 }
 function sideButton(id,label){return `<button data-pane="${id}" aria-pressed="${pane===id}">${label}</button>`}
 function toolsPanel(){
@@ -1247,6 +1281,7 @@ function extraPanel(q,r,d){
  return ''
 }
 function coach(q,r){
+ if(r.shared)return '<section class="card coach">La duración se ajusta en Proyectos para mantener al equipo en el mismo horario.</section>';
  if(q.confirmed)return '';
  return `<section class="card coach"><div class="coachLine">${pj('guio','s','habla')}<div><b>Guio · ${targets().length>1?targets().length+' actividades':esc(r.subject)}</b><p>${marked.length?'¿Qué cambiamos en la selección?':r.main?q.reason:'¿Querés cambiar el tiempo o probar otra estrategia?'}</p></div></div>
  <form id="coachForm"><input required maxlength="250" aria-label="Indicación para Guio" placeholder="Ej. Usá material concreto"><button type="button" class="btn secondary" id="boardMic">Dictar</button><button class="btn">Proponer</button></form>
@@ -1259,7 +1294,7 @@ function selectBlocks(ids){
  folded=false;marked=ids;slotIndex=ids[0]??slotIndex;lasso=false;picked=[];pane='detail';render()
 }
 function applyBlocks(rows,index,text){
- const q=planFor();if(q.confirmed)return;
+ const q=planFor();if(q.confirmed)return;if(q.rows[0]?.shared&&JSON.stringify(q.rows[0])!==JSON.stringify(rows[0])){render();return toast('Modificá la sesión compartida desde Proyectos.')}
  lastMove={rows:q.rows,index:slotIndex};q.rows=rows;slotIndex=index;marked=[];picked=[];lasso=false;
  recordPlan(text)
 }
@@ -1275,7 +1310,7 @@ function previewBlocks(rows,text,index=slotIndex){
  $('#useChange').onclick=()=>{$('#dialog').close();applyBlocks(rows,index,text)}
 }
 function suggest(kind,value){
- const q=planFor(),rows=structuredClone(q.rows);
+ const q=planFor(),rows=structuredClone(q.rows);if(targets().some(i=>q.rows[i]?.shared))return toast('Modificá la sesión desde Proyectos.');
  if(q.confirmed)return;
  const ids=targets(),names=ids.map(i=>rows[i].title).join(' · ');
  if(kind==='pair'){
@@ -1375,7 +1410,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||gesture||e.button!==0)return;
  const el=e.target.closest('[data-goal],.piece,.grip,.pieces');if(!el)return;
- const block=el.closest('.block'),index=Number(block?.dataset.block),goal=el.dataset.goal;
+ const block=el.closest('.block'),index=Number(block?.dataset.block),goal=el.dataset.goal;if(block&&planFor().rows[index].shared)return;
  const draw=!el.matches(".grip")&&!goal&&!planFor().confirmed&&(lasso||e.pointerType==='pen'&&!el.matches('.grip'));
  if(!block&&!goal&&!draw)return;
  const g=gesture={index,goal,block,el,id:e.pointerId,x:e.clientX,y:e.clientY,path:[[e.clientX,e.clientY]],draw,resize:el.matches('.grip')};
@@ -1488,7 +1523,7 @@ function planView(){
  <div class="planTitle"><span class="tag ${r.risk?'amber':'blue'}">${r.risk?'Requiere tu decisión':esc(r.status==='Guio'?'Propuesta de Guio':r.status)}</span><small>${r.minutes} min</small></div>
  <h2>${esc(r.title)}</h2><p>${esc(r.instruction)}</p><p class="small muted">${esc(r.support)}</p>
 
- ${!q.confirmed&&r.status!=='Pausa'?`<div class="planActs">${r.risk||r.status==='Guio'?btn('accept','Aceptar',''):''}${btn('edit','Modificar')}${r.status==='Guio'?btn('reject','Rechazar','ghost'):''}</div>`:''}
+ ${r.shared?`<button class="btn secondary" data-shared="${r.shared}">Ver sesión en Proyectos</button>`:''}${!r.shared&&!q.confirmed&&r.status!=='Pausa'?`<div class="planActs">${r.risk||r.status==='Guio'?btn('accept','Aceptar',''):''}${btn('edit','Modificar')}${r.status==='Guio'?btn('reject','Rechazar','ghost'):''}</div>`:''}
  <details><summary>Historial de evidencias · ${historyFor(r,d).length} registros</summary>${evidenceView(r,d)}</details>
 
 
@@ -1679,34 +1714,268 @@ document.addEventListener('submit',e=>{if(e.target.id!=='accept-activity-form')r
 let projectId='huerta',projectTab='teams',selectedTeam='h1';
 const projectDefinitions={huerta:{name:'El recetario de la huerta',subject:'Huerta',profes:['numi','fini'],goal:'Cultivar, cosechar y escribir entre todos un recetario con lo que da la huerta.',date:'Próxima sesión · 40 minutos',materials:'Semillas, tierra, recipientes, agua y hojas de registro.'},barrio:{name:'Un mapa de nuestro barrio',subject:'Historia y Matemática',profes:['numi'],goal:'Representar lugares y recorridos, comparar distancias y construir un mapa en equipo.',date:'Próxima sesión · 35 minutos',materials:'Plano base, fotografías, reglas y tarjetas de lugares.'}};
 function ensureProjects(){if(!state.projectGroups)state.projectGroups={huerta:[{id:'h1',name:'Semillas',members:['joaquin','sofia','bruno','lucia'],criterion:'Continuidad del equipo de huerta, con un espacio de lectura y registro compartido.'},{id:'h2',name:'Riego',members:['tomi','benjamin','mateo','nicolas'],criterion:'Observación, construcción y medidas en una tarea concreta.'},{id:'h3',name:'Observación',members:['emma','valentina'],criterion:'Preguntas de exploración y registro de los pasos de la actividad.'},{id:'h4',name:'Registro',members:['catalina','santino'],criterion:'Descripción, dibujo y organización del registro.'}],barrio:[{id:'b1',name:'Plazas',members:['joaquin','emma','santino'],criterion:'Explorar referencias y servicios del barrio.'},{id:'b2',name:'Recorridos',members:['tomi','bruno','nicolas'],criterion:'Combinar relatos, medidas e instrucciones de recorridos.'},{id:'b3',name:'Edificios',members:['sofia','benjamin','catalina'],criterion:'Construcción, formas y descripción de lugares.'},{id:'b4',name:'Naturaleza',members:['mateo','lucia','valentina'],criterion:'Investigar espacios verdes y producir un registro compartido.'}]};if(!state.projectEvents)state.projectEvents=[];if(!state.projectIncidents)state.projectIncidents=[{id:'turnos',project:'huerta',title:'Desacuerdo sobre el reparto de tareas',studentIds:['sofia','bruno'],source:'Docente · Clara López',date:'10 nov · Registro de aula',description:'Sofía y Bruno quisieron usar el mismo material y no acordaron quién registraba el riego. La actividad se interrumpió para conversar.',status:'open',recommendation:'Escuchar ambas versiones, acordar turnos de uso de materiales y rotar los roles durante la próxima sesión.'},{id:'materiales',project:'barrio',title:'Materiales compartidos entre equipos',studentIds:['santino','nicolas'],source:'Docente · Clara López',date:'10 nov · Registro de aula',description:'Dos equipos pidieron la misma regla al mismo tiempo. No quedó acordado cómo compartir el material.',status:'followup',recommendation:'Reunir a los representantes de ambos equipos, acordar un orden de uso y verificarlo al cierre.'}];}
+let inProject=false,shelf='active',moving='',treeKid='',treeKey='';
+const sections={overview:'Panorama',teams:'Equipos',follow:'Aprendizajes',coexist:'Convivencia'};
+const cohort=()=>pupils.filter(p=>grado(p.id)===3);
+function studioInit(){
+ ensureProjects();
+ if(!state.studio){
+ state.studio={
+ huerta:{...projectDefinitions.huerta,product:'Recetario ilustrado',days:12,stage:'Experimentación',source:'Clara',minutes:40,areas:[0,1,2,3,4]},
+ barrio:{...projectDefinitions.barrio,product:'Mapa colaborativo',days:9,stage:'Investigación',source:'Guio',minutes:35,areas:[2,3,4]},
+ sonido:{name:'¿Cómo suena la escuela?',goal:'Explorar sonidos cotidianos y componer una historia sonora.',product:'Audiocuento',days:7,minutes:30,areas:[1,4],source:'Lucía · Alumnos',status:'idea'},
+ agua:{name:'Cada gota cuenta',goal:'Medir el agua de riego y diseñar una forma de aprovecharla mejor.',product:'Prototipo de riego',days:14,minutes:40,areas:[1,2,3],source:'Guio',status:'idea'}
+ };
+ state.previousTeams=structuredClone(state.projectGroups);
+ for(const id of ['huerta','barrio'])for(const t of state.projectGroups[id])t.members=t.members.filter(k=>grado(k)===3);
+ }
+ for(const [id,x] of Object.entries(state.studio)){
+ x.out??=[];x.status??='active';x.roles??={};x.prefs??={};x.goals??={};x.notes??=[];state.projectGroups[id]??=[];projectDefinitions[id]=x
+ }
+}
+studioInit();
+const current=()=>state.studio[projectId];
+const people=(id=projectId)=>state.projectGroups[id].flatMap(t=>t.members);
+function face(id){
+ const i=pupils.findIndex(p=>p.id===id);
+ return `<span class="portrait" aria-hidden="true" style="background-position:${i%4*100/3}% ${Math.floor(i/4)*50}%"></span>`
+}
+function art(id){
+ const pic=id==='huerta'?'<path d="M120 104V55M120 80Q72 79 68 39Q115 35 120 80M120 67Q128 21 171 30Q169 67 120 67" fill="#62af79"/><path d="M84 92H156L145 129H95Z" fill="#ea9469"/>':id==='barrio'?'<path d="M45 50L97 35L145 49L195 33V111L145 126L97 111L45 125Z" fill="#fffaf2"/><path d="M97 35V111M145 49V126" opacity=".3"/><path d="M62 91Q88 33 118 79T175 62" stroke-dasharray="4 7"/><circle cx="175" cy="62" r="10" fill="#fa827e"/>':'<path d="M63 46H177V113H63Z" fill="#fff"/><path d="M87 89V69M108 99V55M130 90V69M151 85V76" stroke-width="8"/>';
+ return `<svg class="studioArt" viewBox="0 0 240 155" aria-hidden="true"><g stroke="#245563" fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="184" cy="42" r="22" fill="#ffda79" stroke="none"/>${pic}<path d="M32 55h14m-7-7v14m150 38h12m-6-6v12"/></g></svg>`
+}
+function openStudio(id,tab='overview'){
+ projectId=id;inProject=true;projectTab=tab;selectedTeam=projectTeams()[0]?.id;moving=treeKid=treeKey='';page='projects';render(true)
+}
+function projects(){
+ studioInit();
+ const x=current(),all=Object.entries(state.studio);
+ if(!inProject)return `<div class="studio">${title('Proyectos','', '<button class="btn" data-st="new">+ Crear proyecto</button>')}
+ <div class="studioBar"><div class="tabs">${[['active','En curso'],['idea','Propuestas'],['done','Finalizados']].map(([id,name])=>`<button aria-selected="${shelf===id}" data-shelf="${id}">${name} · ${all.filter(([,v])=>v.status===id).length}</button>`).join('')}</div><span>Grupo A · 3º grado</span></div>
+ <div class="shelf">${all.filter(([,v])=>v.status===shelf).map(([id,v])=>{
+ const ids=people(id),pending=state.projectIncidents.filter(n=>n.project===id&&n.status==='open').length;
+ return `<button data-studio="${id}" class="studioTile" style="--wash:${colors[v.areas[0]]}">${art(id)}
+ <div><span class="small muted">${esc(v.source)} · ${v.days} días</span><h2>${esc(v.name)}</h2><p>${esc(v.goal)}</p>
+ <div class="studioBar"><span class="faces">${ids.slice(0,5).map(face).join('')}${ids.length>5?' +'+(ids.length-5):''}</span><span class="tag">${esc(v.status==='idea'?v.product:v.status==='done'?'Finalizado':v.stage)}</span></div>
+ ${pending?`<span class="tag amber">${pending} situación pendiente</span>`:''}</div></button>`
+ }).join('')||'<p>Acá vas a encontrar los proyectos que cierres junto al grupo.</p>'}</div></div>`;
+ return `<div class="studio"><button class="backStudio" data-st="home">← Todos los proyectos</button>
+ <div class="studioBar"><h1 id="page-title" tabindex="-1">${esc(x.name)}</h1><span>Grupo A · 3º grado · ${x.days} días</span></div>
+ <div class="tabs">${Object.entries(sections).map(([k,v])=>`<button data-sec="${k}" aria-selected="${k===projectTab}">${v}</button>`).join('')}</div><div id="project-panel">${projectPanel()}</div></div>`
+}
+function projectPanel(){
+ const x=current(),active=x.status==='active',ids=people();
+ if(projectTab==='teams')return teamBoard();
+ if(projectTab==='follow')return groupTree();
+ if(projectTab==='coexist')return `<div class="${active?'':'archived'}">${coexistProjectPanel()}</div>${!state.projectIncidents.some(i=>i.project===projectId)?'<p>Sin situaciones registradas.</p>':''}`;
+ return `<div class="duo"><div><section class="card"><span class="tag">${esc(x.source)} · ${active?esc(x.stage):x.status==='idea'?'Propuesta':'Finalizado'}</span><h2>${esc(x.goal)}</h2>
+ <p>${x.areas.map(i=>`<span class="tag" style="background:${colors[i]}">${subjects[i]}</span>`).join(' ')}</p>
+ <h3>Producción colectiva</h3><p>${esc(x.product)}</p>${x.materials?`<p>${esc(x.materials)}</p>`:''}
+ ${x.reflection?`<h3>Reflexión del grupo</h3><p>${esc(x.reflection)}</p>`:''}
+ <div class="planActs">${x.status==='idea'?'<button class="btn" data-st="start">Aprobar y formar equipos</button>':active?'<button class="btn secondary" data-st="finish">Cerrar proyecto</button>':''}</div></section>
+ <section class="card"><h2>Actividad reciente</h2>${state.projectEvents.filter(e=>e.project===projectId).map(projectEventCard).join('')||'Todavía no hay registros.'}</section></div>
+ <div><section class="card"><h2>${ids.length} participantes · ${projectTeams().length} equipos</h2><p>Participación recomendada y voluntaria.</p><button class="btn secondary" data-sec="teams">Ver equipos</button></section>
+ ${active?`<section class="card"><h2>Sesión compartida</h2><p>${x.session?'11 nov · 08:30 · '+x.minutes+' min':'Elegí la duración y revisá los horarios antes de agregar la sesión a los borradores.'}</p>
+ ${x.session?`<p>${ids.filter(settled).length} de ${ids.length} recorridos confirmados</p><div class="kidList">${ids.map(id=>`<button data-go-plan="${id}" aria-label="Plan de ${pupil(id).name}" title="${pupil(id).name}" aria-pressed="${settled(id)}">${face(id)}</button>`).join('')}</div><p class="small muted">Tocá un retrato para revisar el recorrido.</p>`:''}
+ <button class="btn" data-st="schedule" ${ids.length?'':'disabled'}>${x.session?'Modificar sesión':'Planificar para mañana'}</button> ${x.session?'<button class="btn secondary" data-st="remove">Retirar sesión</button>':''}</section>`:''}
+ </div></div>`
+}
+function studioForm(title,body,run,label='Guardar'){
+ modal(title,`<form id="studioForm">${body}<p role="alert" class="error"></p><button class="btn">${label}</button></form>`);
+ const form=$('#studioForm');
+ form.onsubmit=e=>{e.preventDefault();const data=new FormData(form);
+ for(const f of form.querySelectorAll('[required]'))if(!f.value.trim()){f.value='';f.reportValidity();return}
+ const error=run(Object.fromEntries(data),data);if(error){form.querySelector('.error').textContent=error;return}
+ $('#dialog').close();persist();render()}
+}
+function newStudio(){
+ studioForm('Crear proyecto',`<label>Nombre<input required name="name" maxlength="72"></label><label>Propuesto por<select name="source"><option>Clara</option><option>Guio</option>${cohort().map(p=>`<option>${p.name} · Alumnos</option>`).join('')}</select></label><label>Pregunta u objetivo<textarea required name="goal" maxlength="400"></textarea></label><label>Producción esperada<input name="product" required maxlength="150" placeholder="Objeto, investigación, intervención…"></label><label>Duración en días · Hasta dos semanas<input required type="number" name="days" min="1" max="14" value="7"></label>
+ <label>Disciplinas</label>${subjects.map((m,i)=>`<label class="check"><input type="checkbox" name="areas" value="${i}">${m}</label>`).join('')}`,(v,f)=>{
+ const areas=f.getAll('areas').map(Number);if(!areas.length)return 'Elegí al menos una disciplina.';
+ const id='p'+Date.now();state.studio[id]={...v,areas,status:'idea',minutes:30};studioInit();shelf='idea';openStudio(id)
+ },'Guardar propuesta')
+}
+function activeEdit(){return current().status==='active'&&!current().session}
+function roleOf(id){return current().roles[id]??=['Registro','Materiales','Observación','Presentación'][people().indexOf(id)%4]}
+function teamBoard(){
+ const x=current(),ids=people(),edit=activeEdit(),teams=projectTeams();
+ const person=id=>`<button class="kidMove" data-move="${id}" aria-pressed="${moving===id}" ${edit?'':'disabled'}>${face(id)}<span><b>${pupil(id).name}</b><small>${ids.includes(id)?esc(roleOf(id)):'Sin equipo'}</small></span></button>
+ ${x.prefs[id]?`<small>Prefiere · ${esc(x.prefs[id])}</small>`:''}${edit?`<button class="pref" data-pref="${id}">Preferencias y rol</button>`:''}`;
+ return `<section class="card"><div class="studioBar"><h2>${ids.length} de ${cohort().length} participantes</h2>
+ ${edit?'<div><button class="btn secondary" data-project-action="suggest">Sugerir equipos</button> <button class="btn" data-project-action="new-team">+ Equipo</button></div>':''}</div>
+ <p>${edit?'Arrastrá un retrato o tocalo y elegí el equipo de destino. Las preferencias orientan la propuesta de Guio.':x.session?'Retirá la sesión compartida antes de reorganizar los equipos.':x.status==='idea'?'Aprobá la propuesta en Panorama para formar equipos.':'Equipos al cierre.'}</p>
+ <div class="boards">${[...teams,{id:'free',name:'Sin asignar',members:cohort().map(p=>p.id).filter(id=>!ids.includes(id))}].map(t=>`<article data-drop="${t.id}"><div class="studioBar"><h3>${esc(t.name)}</h3>${edit&&t.id!=='free'?`<button class="pref" data-change="${t.id}">Editar</button>`:''}</div>
+ ${moving&&edit&&!t.members.includes(moving)?`<button class="btn secondary" data-dest="${t.id}">Mover a ${pupil(moving).name} acá</button>`:''}
+ ${t.members.map(id=>`<div class="member9">${person(id)}</div>`).join('')}
+ <small>${esc(t.criterion||'Participación opcional')}</small>${x.status==='active'&&t.id!=='free'?`<button class="pref" data-observe="${t.id}">Registrar observación</button>`:''}</article>`).join('')}</div></section>`
+}
+function askMove(id,dest){
+ const team=projectTeams().find(t=>t.id===dest),from=projectTeams().find(t=>t.members.includes(id));
+ if(!activeEdit()||from===team)return;
+ studioForm('Revisar cambio',`<p>${pupil(id).name} · ${esc(from?.name||'Sin equipo')} → ${esc(team?.name||'Sin asignar')}</p><p>${esc(current().prefs[id]||'Sin preferencias registradas.')}</p>`,()=>{
+ if(from?.members.length===2)return 'Quedaría una sola persona. Reorganizá ambos equipos desde Editar.';
+ if(team?.members.length>=6)return 'El equipo ya tiene seis integrantes.';
+ if(from)from.members=from.members.filter(k=>k!==id);
+ if(team)team.members.push(id);
+ const x=current();x.out=x.out.filter(k=>k!==id);if(!team)x.out.push(id);
+ moving='';recordProjectEvent({type:'Cambio de equipo',studentIds:[id],text:pupil(id).name+' → '+(team?.name||'Sin asignar'),followup:'Revisar la integración.'})
+ },'Confirmar cambio')
+}
+function suggestedTeams(){
+ const pool=cohort().map(p=>p.id).filter(id=>!current().out.includes(id)),groups=[];
+ while(pool.length){
+ const ids=[pool.shift()];
+ while(ids.length<(pool.length+ids.length===4?4:3)&&pool.length){
+ const match=pool.findIndex(k=>ids.some(id=>[current().prefs[id]?.includes(pupil(k).name),current().prefs[k]?.includes(pupil(id).name)].some(Boolean)));
+ ids.push(pool.splice(match<0?0:match,1)[0])
+ }
+ groups.push({id:'g'+groups.length,name:'Equipo '+(groups.length+1),members:ids,criterion:ids.map(k=>current().prefs[k]).filter(Boolean).join(' · ')||'Grupo A · Mismo grado, con rotación de responsabilidades.'})
+ }
+ return groups
+}
+
+function projectNodes(){return curriculum(cohort()[0].id).filter(n=>n.g===3&&current().areas.includes(n.j))}
+function goalFor(id){
+ const nodes=projectNodes(),key=current().goals[id];
+ const defaults={joaquin:'3.NF',tomi:'3.NF',sofia:'Ciencias|3|0'};
+ const item=nodes.find(n=>n.key===(key||defaults[id]))||nodes[Math.max(0,people().indexOf(id))%nodes.length];
+ current().goals[id]=item.key;return item
+}
+function groupTree(){
+ const ids=people(),x=current();
+ if(!ids.length)return '<section class="card">Formá los equipos para ver los objetivos de cada integrante.</section>';
+ if(!ids.includes(treeKid))treeKid='';
+ const nodes=projectNodes(),focus=treeKid?goalFor(treeKid):nodes.find(n=>n.key===treeKey)||goalFor(ids[0]);
+ const children=ids.filter(id=>goalFor(id).key===focus.key);
+ return `<div class="duo"><section class="card"><h2>Árbol colectivo</h2><p>Tocá un contenido o un retrato para ver las conexiones.</p>
+ <div class="kidList">${ids.map(id=>`<button data-linkkid="${id}" aria-pressed="${children.includes(id)}" title="${pupil(id).name}" aria-label="${pupil(id).name}">${face(id)}</button>`).join('')}</div>
+ <svg viewBox="0 0 660 360" class="grove">${x.areas.map((j,k)=>{
+ const X=(k+.5)*660/x.areas.length,c=inks[j];
+ return `<path d="M330 321 C330 235 ${X} 264 ${X} 182V65" stroke="${c}" stroke-width="4" fill="none"/><text x="${X}" y="30" fill="${c}">${subjects[j]}</text>${nodes.filter(n=>n.j===j).map((n,i)=>{
+ const a=X+(i%2?32:-32),b=65+i*39,num=ids.filter(id=>goalFor(id).key===n.key).length;
+ return `<path d="M${X} ${b+23}L${a} ${b}" stroke="${c}" stroke-width="3"/><g role="button" tabindex="0" data-branch="${n.key}" aria-label="${esc(n.name)}" transform="translate(${a} ${b})"><title>${esc(n.name)}</title><circle r="22" fill="none" stroke="${focus.key===n.key?'#103d53':'none'}" stroke-width="2"/><rect x="-15" y="-15" width="30" height="30" rx="${n.root?4:15}" transform="rotate(${n.root?45:0})" fill="${num?colors[j]:'white'}" stroke="${c}" stroke-width="2"/><text y="5">${num||'·'}</text></g>`
+ }).join('')}`}).join('')}<text x="330" y="347">${ids.length} participantes</text></svg>
+ <small>Los números indican participantes por objetivo. Los diamantes señalan contenidos mínimos.</small></section>
+ <section class="card"><span class="tag">${focus.m}</span><h2>${esc(focus.name)}</h2>
+ ${children.map(id=>`<div class="studioBar">${face(id)}<b>${pupil(id).name}</b><span>${esc(roleOf(id))}</span><button data-path9="${id}" class="pref">Ver árbol →</button></div>`).join('')||'<p>Sin asignaciones.</p>'}
+ ${x.status==='active'?`<div class="planActs"><button class="btn" data-st="contribute">Vincular o registrar aporte</button></div>`:''}
+ ${x.notes.filter(n=>n.key===focus.key).map(n=>`<p><b>${pupil(n.id).name}</b> · ${esc(n.text)}</p>`).join('')}</section></div>`
+}
+function scheduleStudio(remove){
+ const x=current(),ids=people();
+ if(!ids.length)return;
+ if(ids.some(id=>planFor(id).rows.some(r=>r.shared&&r.shared!==projectId)))return toast('Hay otra sesión compartida a las 08:30. Revisá ese proyecto primero.');
+ studioForm(remove?'Retirar sesión':'Sesión del 11 nov · 08:30',`${remove?'':'<label>Duración en minutos<input required type="number" name="minutes" min="10" max="60" value="'+x.minutes+'"></label>'}
+ <p>Se desplazan las actividades posteriores. Cada recorrido requiere confirmación individual. Se conserva la última versión aprobada.</p><div id="impact9"></div>`,v=>{
+ const m=remove?0:+v.minutes;
+ for(const id of ids){
+ const q=planFor(id);q.rows=q.rows.filter(r=>r.shared!==projectId);
+ if(m)q.rows.unshift({shared:projectId,title:x.name,subject:'Proyecto',instruction:x.goal,support:roleOf(id)+' · '+goalFor(id).name,keys:[goalFor(id).key],minutes:m,status:'Compartida'});
+ q.confirmed=false;q.log.unshift((m?'Sesión compartida · '+m+' min · ':'Sesión retirada · ')+x.name)
+ }
+ x.session=!!m;if(m)x.minutes=m;resetBoard();
+ recordProjectEvent({type:m?'Sesión propuesta':'Sesión retirada',text:x.name+' · 11 nov',studentIds:ids,followup:'Confirmar cada recorrido.'})
+ },remove?'Retirar de los borradores':'Añadir a los borradores');
+ const form=$('#studioForm');
+ form.oninput=()=>{$('#impact9').innerHTML=ids.map(id=>{
+ const q=planFor(id),end=times(q.rows,q.rows.length)[0],m=remove?0:+form.elements.minutes.value;
+ return `<p>${pupil(id).name} · Fin ${atTime(end)} → ${atTime(end-(x.session?x.minutes:0)+m)}${q.confirmed?' · Reabrir':''}</p>`
+ }).join('')};form.oninput()
+}
+function studioAction(cmd){
+ const x=current(),ids=people();
+ if(cmd==='home'){inProject=false;shelf=x.status;render(true)}
+ if(cmd==='new')newStudio();
+ if(cmd==='start'){x.status='active';x.stage='Preparación';persist();openStudio(projectId,'teams')}
+ if(cmd==='schedule'||cmd==='remove')scheduleStudio(cmd==='remove');
+ if(cmd==='finish'){
+ if(x.session)return toast('Retirá primero la sesión prevista para mañana.');
+ if(!ids.length)return toast('Agregá participantes antes de cerrar.');
+ studioForm('Cierre del proyecto','<label>Producción realizada<textarea name="product" required></textarea></label><label>Reflexión del grupo<textarea required name="reflection"></textarea></label><label>Próximos pasos<textarea required name="next"></textarea></label>',v=>{
+ Object.assign(x,v,{status:'done'});recordProjectEvent({type:'Cierre',text:v.reflection,followup:v.next,studentIds:ids})
+ },'Finalizar proyecto')
+ }
+ if(cmd==='contribute'){
+ const n=treeKey||goalFor(treeKid||ids[0]).key;
+ studioForm('Objetivo individual',`<label>Participante<select name="id">${ids.map(id=>`<option value="${id}" ${treeKid===id?'selected':''}>${pupil(id).name}</option>`).join('')}</select></label>
+ <label>Contenido<select name="key">${projectNodes().map(o=>`<option value="${o.key}" ${n===o.key?'selected':''}>${o.m} · ${esc(o.name)}</option>`).join('')}</select></label>
+ <label>Aporte observado (opcional)<textarea name="text" maxlength="600"></textarea></label>`,v=>{
+ if(x.session&&goalFor(v.id).key!==v.key)return 'Retirá la sesión antes de cambiar los objetivos.';
+ x.goals[v.id]=v.key;treeKid=v.id;treeKey=v.key;
+ if(v.text.trim())x.notes.unshift(v);
+ recordProjectEvent({type:'Aprendizaje · '+goalFor(v.id).name,text:v.text||'Objetivo asignado',studentIds:[v.id],followup:'Revisar el aprendizaje individual.'})
+ })
+ }
+}
+let move9=null;
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('[data-move]');if(!b||!activeEdit())return;
+ b.setPointerCapture(e.pointerId);move9={el:b,x:e.clientX,y:e.clientY}
+});
+document.addEventListener('pointermove',e=>{
+ if(!move9)return;const {el,x,y}=move9;
+ if(Math.hypot(e.clientX-x,e.clientY-y)<8)return;
+ move9.drag=true;el.style.transform=`translate(${e.clientX-x}px,${e.clientY-y}px)`;el.classList.add('floating9')
+});
+for(const event of ['pointercancel','pointerup'])document.addEventListener(event,e=>{
+ if(!move9)return;
+ const {el,drag}=move9;move9=null;
+ const drop=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]');
+ el.removeAttribute('style');el.classList.remove('floating9');
+ if(drag&&event==='pointerup'){el.onclick=ev=>{ev.stopPropagation();el.onclick=null};setTimeout(()=>el.onclick=null,350);if(drop)askMove(el.dataset.move,drop.dataset.drop)}
+});
+document.addEventListener('keydown',e=>{if(e.target.matches('[data-branch]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-branch]');if(!b)return;
+ const a=b.dataset;
+ if(a.st)studioAction(a.st);
+ if(a.goPlan){student=a.goPlan;page='paths';planning=true;resetBoard();slotIndex=0;pane='detail';folded=false;render(true)}
+ if(a.shelf){shelf=a.shelf;render()}
+ if(a.studio)openStudio(a.studio);
+ if(a.sec){projectTab=a.sec;moving='';updateProjectPanel()}
+ if(a.move){moving=moving===a.move?'':a.move;updateProjectPanel()}
+ if(a.dest)askMove(moving,a.dest);
+ if(a.change){selectedTeam=a.change;editTeamForm()}
+ if(a.observe){selectedTeam=a.observe;projectObservation()}
+ if(a.pref){
+ const id=a.pref,x=current();
+ studioForm('Preferencias de '+pupil(id).name,`<label>Compañeros o actividades que prefiere<input name="pref" value="${esc(x.prefs[id]||'')}" maxlength="110"></label><label>Responsabilidad acordada<input name="role" required value="${esc(roleOf(id))}" maxlength="55"></label>`,v=>{x.prefs[id]=v.pref;x.roles[id]=v.role})
+ }
+ if(a.linkkid){treeKid=a.linkkid;treeKey=goalFor(treeKid).key;updateProjectPanel()}
+ if(a.branch){treeKid='';treeKey=a.branch;updateProjectPanel()}
+ if(a.path9){student=a.path9;page='paths';planning=false;render();leafSel=goalFor(student).key;rankFilter='all';selectJourneyTab('learning');window.scrollTo(0,0)}
+ if(a.shared){openStudio(a.shared)}
+});
+
+
 function projectTeams(){ensureProjects();return state.projectGroups[projectId]}
 function chosenTeam(){const groups=projectTeams();return groups.find(t=>t.id===selectedTeam)||groups[0]}
 function memberNames(ids){return ids.map(id=>pupil(id).name).join(', ')}
 function projectEventCard(event){return `<article class="event"><div class="row"><span class="tag blue">Docente · Clara López</span><span class="small muted">${esc(new Date(event.date).toLocaleString('es-AR'))}</span></div><h3 style="margin-top:12px">${esc(event.type)}</h3><p>${esc(event.text)}</p><p class="small muted">${esc(projectDefinitions[event.project].name)} · ${esc(memberNames(event.studentIds))}</p><p class="small muted">Seguimiento: ${esc(event.followup)}</p>${event.incidentId?'<span class="tag">Intervención de convivencia</span>':''}</article>`}
-function projectRoster(){return `<div class="project-roster">${projectTeams().map(team=>`<button class="team-select" data-team="${team.id}" aria-pressed="${chosenTeam().id===team.id}"><strong>${esc(team.name)}</strong><span class="small muted">${esc(memberNames(team.members))}</span></button>`).join('')}</div>`}
-function projectNavigation(){return `<div class="tabs project-tabs" role="group" aria-label="Secciones del proyecto">${[['teams','Grupos'],['follow','Seguimiento'],['coexist','Convivencia']].map(([id,label])=>`<button data-project-tab="${id}" aria-pressed="${projectTab===id}">${label}</button>`).join('')}</div>`}
-function groupProjectPanel(){const team=chosenTeam();const unassigned=pupils.filter(p=>!projectTeams().some(t=>t.members.includes(p.id)));return `<div class="project-columns"><aside class="card"><div class="row"><h2>Equipos</h2><button class="ib" data-project-action="new-team" aria-label="Crear grupo" data-tip="Crear grupo">${icon('plus')}</button></div>${projectRoster()}${unassigned.length?`<div class="callout amber"><strong>Sin asignar</strong><p>${esc(memberNames(unassigned.map(p=>p.id)))}</p></div>`:''}</aside><div class="stack"><section class="card"><div class="row"><h2>${esc(team.name)}</h2><button class="ib" data-project-action="edit-team" aria-label="Editar integrantes" data-tip="Editar integrantes">${icon('edit')}</button></div><div class="project-member-cards">${team.members.map(id=>`<button class="student" data-student="${id}"><div class="split">${avatar(pupil(id))}<div><strong>${pupil(id).name}</strong></div></div><p>${esc(learningData[id].theme)}</p></button>`).join('')}</div><h3 style="margin-top:22px">Criterio del agrupamiento</h3><p class="muted" style="margin-top:10px">${esc(team.criterion)}</p><div class="callout">Roles a rotar: materiales, observación, registro y puesta en común.</div></section><section class="card">${miseTag('Propuesta de Miseño')}<h2 style="margin-top:14px">Explorar otra organización</h2><div class="actions"><button class="btn secondary" data-project-action="suggest">Pedir propuesta de grupos</button></div></section></div></div>`}
-function followProjectPanel(){const team=chosenTeam(),events=state.projectEvents.filter(e=>e.project===projectId&&e.studentIds.some(id=>team.members.includes(id)));return `<div class="project-columns"><aside class="card"><h2>Seleccionar equipo</h2>${projectRoster()}</aside><section class="card"><div class="row"><h2>Seguimiento · ${esc(team.name)}</h2><button class="ib" data-project-action="observe" aria-label="Registrar observación" data-tip="Registrar observación">${icon('plus')}</button></div><p class="muted" style="margin-top:12px">${esc(memberNames(team.members))}</p><div class="project-checkpoints"><div><strong>Participación</strong></div><div><strong>Organización</strong></div><div><strong>Aprendizaje</strong></div></div><div class="timeline">${events.length?events.map(projectEventCard).join(''):'<p class="empty">Todavía no hay observaciones registradas para este equipo.</p>'}</div></section></div>`}
+
+
+
+
 const incidentLabels={open:'Pendiente de intervención',followup:'En seguimiento',resolved:'Cerrada por la docente'};
 function coexistProjectPanel(){const incidents=state.projectIncidents.filter(i=>i.project===projectId);return `<section class="card"><div class="row"><div><h2>Convivencia en el proyecto</h2></div><button class="ib" data-project-action="new-incident" aria-label="Registrar situación" data-tip="Registrar situación">${icon('plus')}</button></div><div class="incident-list">${incidents.map(i=>`<article class="incident-card"><div class="row"><h3>${esc(i.title)}</h3><span class="tag ${i.status==='resolved'?'green':'amber'}">${incidentLabels[i.status]}</span></div><p class="small muted">${esc(i.source)} · ${esc(i.date)}</p><p style="margin-top:12px">${esc(i.description)}</p><p class="small muted" style="margin-top:10px">Involucrados: ${esc(memberNames(i.studentIds))}</p><div class="callout">${miseTag('Sugerencia de Miseño')}<p>${esc(i.recommendation)}</p></div><div class="actions"><button class="btn secondary" data-incident="${i.id}">${i.status==='resolved'?'Ver acuerdos o retomar':'Preparar intervención'}</button></div><div class="timeline">${state.projectEvents.filter(e=>e.incidentId===i.id).map(projectEventCard).join('')}</div></article>`).join('')||'<p class="empty">No hay situaciones de convivencia registradas para este proyecto.</p>'}</div></section>`}
-function projects(){ensureProjects();return title('Proyectos','Organización de equipos, seguimiento y convivencia.')+`<div class="toolbar"><label for="project-select" class="sr-only">Proyecto</label><select id="project-select">${Object.entries(projectDefinitions).map(([id,d])=>`<option value="${id}" ${projectId===id?'selected':''}>${d.name}</option>`).join('')}</select>${chip(projectDefinitions[projectId].subject)}<span class="project-profes">${(projectDefinitions[projectId].profes||[]).map(x=>pj(x,'xs')).join('')}con ${(projectDefinitions[projectId].profes||[]).map(x=>x[0].toUpperCase()+x.slice(1)).join(' y ')}</span></div><section class="card project-brief"><div><h2>${projectDefinitions[projectId].name}</h2><p class="muted">${projectDefinitions[projectId].goal}</p></div><div class="small muted">${projectDefinitions[projectId].date}<br>${projectDefinitions[projectId].materials}</div></section>${projectNavigation()}<div id="project-panel">${projectPanel()}</div>`}
-function projectPanel(){return ({teams:groupProjectPanel,follow:followProjectPanel,coexist:coexistProjectPanel}[projectTab])()}
-function updateProjectPanel(){const el=$('#project-panel');if(el)el.innerHTML=projectPanel();document.querySelectorAll('[data-project-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.projectTab===projectTab)))}
+
+
+function updateProjectPanel(){const el=$('#project-panel');if(el)el.innerHTML=projectPanel();document.querySelectorAll('[data-sec]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sec===projectTab)))}
 function recordProjectEvent(data){ensureProjects();const event={id:'project-event-'+Date.now()+'-'+state.projectEvents.length,project:projectId,date:new Date().toISOString(),...data};event.studentIds=[...new Set(event.studentIds)];state.projectEvents.unshift(event);persist();return event}
-function applyTeamEdit(id,name,members,criterion){const groups=projectTeams();name=name.trim();if(!name)return 'Escribí un nombre para el grupo.';if(members.length<2||members.length>6)return 'Elegí entre 2 y 6 integrantes.';if(new Set(members).size!==members.length||members.some(m=>!pupils.some(p=>p.id===m)))return 'Revisá la selección de alumnos.';const target=groups.find(t=>t.id===id);if(groups.some(t=>t.id!==id&&t.name.toLowerCase()===name.toLowerCase()))return 'Ya hay un grupo con ese nombre.';const others=groups.filter(t=>t.id!==id).map(t=>({...t,members:t.members.filter(m=>!members.includes(m))}));if(others.some(t=>t.members.length===1))return 'El cambio dejaría un equipo con un solo alumno. Elegí otra combinación o reorganizá los grupos.';const affected=[...(target?.members||[]),...members],newId=id||'team-'+Date.now();state.projectGroups[projectId]=[...others.filter(t=>t.members.length),{id:newId,name,members:[...members],criterion:criterion.trim()||'Agrupamiento definido por la docente.'}];selectedTeam=newId;recordProjectEvent({type:target?'Cambio de integrantes':'Creación de grupo',studentIds:affected,text:`${name}: ${memberNames(members)}. ${target?'Equipo anterior: '+memberNames(target.members)+'. ':''}Criterio: ${criterion.trim()||'Definición docente.'}`,followup:'Revisar participación y acuerdos durante la próxima actividad.'});return ''}
-function editTeamForm(create=false){const team=create?null:chosenTeam();modal(create?'Crear grupo':'Editar · '+team.name,`<form id="team-edit-form" data-team-id="${team?.id||''}"><label for="team-name">Nombre del grupo</label><input id="team-name" maxlength="50" required value="${esc(team?.name||'')}"><label>Integrantes · Entre 2 y 6</label><div class="member-picker">${pupils.map(p=>`<label class="check"><input type="checkbox" name="team-member" value="${p.id}" ${team?.members.includes(p.id)?'checked':''}><span>${p.name}<small class="muted">${esc(projectTeams().find(t=>t.members.includes(p.id))?.name||'Sin grupo')}</small></span></label>`).join('')}</div><label for="team-criterion">Criterio de organización</label><textarea id="team-criterion" maxlength="1000">${esc(team?.criterion||'')}</textarea><div id="team-error" class="error" role="alert"></div><div class="actions"><button class="btn" type="submit">Confirmar integrantes</button><button class="btn ghost" type="button" data-action="close">Cancelar</button></div></form>`)}
-function suggestedTeams(){const order=projectId==='huerta'?['sofia','mateo','valentina','joaquin','nicolas','benjamin','bruno','lucia','catalina','emma','santino','tomi']:pupils.map(p=>p.id);return [0,1,2,3].map(i=>({id:'suggested-'+projectId+'-'+i,name:['Exploración','Construcción','Comunicación','Organización'][i],members:order.slice(i*3,i*3+3),criterion:['Intereses registrados sobre plantas, animales y experimentos.','Intereses registrados sobre medidas, construcciones y formas.','Narración, lectura y descripción como oportunidades de registro compartido.','Preguntas sobre el entorno, recorridos y tareas de la comunidad.'][i]}))}
-function showTeamProposal(){modal('Revisar propuesta de Miseño',`${suggestedTeams().map(t=>`<div class="callout"><h3>${t.name}</h3><p>${esc(memberNames(t.members))}</p><p class="small muted">${esc(t.criterion)}</p></div>`).join('')}<p style="margin-top:16px">Al confirmar, reemplaza los equipos actuales de este proyecto. Las observaciones y situaciones anteriores se conservan.</p><div class="actions"><button class="btn" data-project-action="accept-teams">Confirmar propuesta</button><button class="btn ghost" data-action="close">Conservar grupos actuales</button></div>`)}
-function acceptTeamProposal(){const proposal=suggestedTeams();state.projectGroups[projectId]=proposal;selectedTeam=proposal[0].id;recordProjectEvent({type:'Agrupamiento propuesto por Miseño y confirmado por la docente',studentIds:proposal.flatMap(t=>t.members),text:proposal.map(t=>t.name+': '+memberNames(t.members)).join(' · '),followup:'Rotar roles y revisar la participación al cierre.'});$('#dialog').close();updateProjectPanel();toast('Grupos confirmados. Los registros anteriores se conservan.')}
-function projectObservation(incidentId=null){const incident=state.projectIncidents.find(i=>i.id===incidentId),team=chosenTeam();modal(incident?'Intervención de convivencia':'Observación · '+team.name,`<p class="muted" style="margin-top:12px">${esc(memberNames(incident?incident.studentIds:team.members))}</p>${incident?`<div class="callout"><strong>${esc(incident.title)}</strong><p>${esc(incident.description)}</p><p><strong>Propuesta de Miseño:</strong> ${esc(incident.recommendation)}</p></div>`:''}<form id="project-observation-form" data-incident-id="${incidentId||''}"><label for="project-observation">${incident?'Qué hiciste y qué acuerdos se alcanzaron':'Qué observaste y qué apoyo diste'}</label><textarea id="project-observation" required maxlength="2000" placeholder="Describí lo observado sin atribuir intenciones."></textarea><label for="project-followup">Próximo seguimiento</label><textarea id="project-followup" required maxlength="1000" placeholder="Cuándo lo retomarás y qué vas a observar."></textarea>${incident?`<label for="incident-status">Estado de la situación</label><select id="incident-status"><option value="followup" selected>En seguimiento</option><option value="open">Pendiente de intervención</option><option value="resolved">Cerrar con acuerdos registrados</option></select>`:''}<div id="project-observation-error" class="error" role="alert"></div><div class="actions"><button class="btn" type="submit">Guardar intervención</button><button class="btn ghost" type="button" data-action="close">Cancelar</button></div></form>`)}
+function applyTeamEdit(id,name,members,criterion){const groups=projectTeams();name=name.trim();if(!name)return 'Escribí un nombre para el grupo.';if(members.length<2||members.length>6)return 'Elegí entre 2 y 6 integrantes.';if(new Set(members).size!==members.length||members.some(m=>!cohort().some(p=>p.id===m)))return 'Revisá la selección de alumnos.';const target=groups.find(t=>t.id===id);if(groups.some(t=>t.id!==id&&t.name.toLowerCase()===name.toLowerCase()))return 'Ya hay un grupo con ese nombre.';const others=groups.filter(t=>t.id!==id).map(t=>({...t,members:t.members.filter(m=>!members.includes(m))}));if(others.some(t=>t.members.length===1))return 'El cambio dejaría un equipo con un solo alumno. Elegí otra combinación o reorganizá los grupos.';const affected=[...(target?.members||[]),...members],newId=id||'team-'+Date.now();state.projectGroups[projectId]=[...others.filter(t=>t.members.length),{id:newId,name,members:[...members],criterion:criterion.trim()||'Agrupamiento definido por la docente.'}];const x=current();x.out=[...new Set([...x.out,...(target?.members||[])])].filter(k=>!members.includes(k));selectedTeam=newId;recordProjectEvent({type:target?'Cambio de integrantes':'Creación de grupo',studentIds:affected,text:`${name}: ${memberNames(members)}. ${target?'Equipo anterior: '+memberNames(target.members)+'. ':''}Criterio: ${criterion.trim()||'Definición docente.'}`,followup:'Revisar participación y acuerdos durante la próxima actividad.'});return ''}
+function editTeamForm(create=false){const team=create?null:chosenTeam();modal(create?'Crear grupo':'Editar · '+esc(team.name),`<form id="team-edit-form" data-team-id="${team?.id||''}"><label for="team-name">Nombre del grupo</label><input id="team-name" maxlength="50" required value="${esc(team?.name||'')}"><label>Integrantes · Entre 2 y 6</label><div class="member-picker">${cohort().map(p=>`<label class="check"><input type="checkbox" name="team-member" value="${p.id}" ${team?.members.includes(p.id)?'checked':''}><span>${p.name}<small class="muted">${esc(projectTeams().find(t=>t.members.includes(p.id))?.name||'Sin grupo')}</small></span></label>`).join('')}</div><label for="team-criterion">Criterio de organización</label><textarea id="team-criterion" maxlength="1000">${esc(team?.criterion||'')}</textarea><div id="team-error" class="error" role="alert"></div><div class="actions"><button class="btn" type="submit">Confirmar integrantes</button><button class="btn ghost" type="button" data-action="close">Cancelar</button></div></form>`)}
+
+function showTeamProposal(){if(suggestedTeams()[0]?.members.length<2||!suggestedTeams().length)return toast('Se necesitan dos participantes.');modal('Revisar propuesta de Miseño',`${suggestedTeams().map(t=>`<div class="callout"><h3>${t.name}</h3><p>${esc(memberNames(t.members))}</p><p class="small muted">${esc(t.criterion)}</p></div>`).join('')}<p style="margin-top:16px">Al confirmar, reemplaza los equipos actuales de este proyecto. Las observaciones y situaciones anteriores se conservan.</p><div class="actions"><button class="btn" data-project-action="accept-teams">Confirmar propuesta</button><button class="btn ghost" data-action="close">Conservar grupos actuales</button></div>`)}
+function acceptTeamProposal(){const proposal=suggestedTeams();state.projectGroups[projectId]=proposal;moving='';selectedTeam=proposal[0].id;recordProjectEvent({type:'Agrupamiento propuesto por Miseño y confirmado por la docente',studentIds:proposal.flatMap(t=>t.members),text:proposal.map(t=>t.name+': '+memberNames(t.members)).join(' · '),followup:'Rotar roles y revisar la participación al cierre.'});$('#dialog').close();updateProjectPanel();toast('Grupos confirmados. Los registros anteriores se conservan.')}
+function projectObservation(incidentId=null){const incident=state.projectIncidents.find(i=>i.id===incidentId),team=chosenTeam();modal(incident?'Intervención de convivencia':'Observación · '+esc(team.name),`<p class="muted" style="margin-top:12px">${esc(memberNames(incident?incident.studentIds:team.members))}</p>${incident?`<div class="callout"><strong>${esc(incident.title)}</strong><p>${esc(incident.description)}</p><p><strong>Propuesta de Miseño:</strong> ${esc(incident.recommendation)}</p></div>`:''}<form id="project-observation-form" data-incident-id="${incidentId||''}"><label for="project-observation">${incident?'Qué hiciste y qué acuerdos se alcanzaron':'Qué observaste y qué apoyo diste'}</label><textarea id="project-observation" required maxlength="2000" placeholder="Describí lo observado sin atribuir intenciones."></textarea><label for="project-followup">Próximo seguimiento</label><textarea id="project-followup" required maxlength="1000" placeholder="Cuándo lo retomarás y qué vas a observar."></textarea>${incident?`<label for="incident-status">Estado de la situación</label><select id="incident-status"><option value="followup" selected>En seguimiento</option><option value="open">Pendiente de intervención</option><option value="resolved">Cerrar con acuerdos registrados</option></select>`:''}<div id="project-observation-error" class="error" role="alert"></div><div class="actions"><button class="btn" type="submit">Guardar intervención</button><button class="btn ghost" type="button" data-action="close">Cancelar</button></div></form>`)}
 function saveProjectObservation(text,followup,incidentId=null,status='followup'){text=text.trim();followup=followup.trim();if(!text||!followup)return 'Completá la observación y el próximo seguimiento.';const incident=state.projectIncidents.find(i=>i.id===incidentId);if(incidentId&&!incident)return 'La situación no está disponible.';if(incident&&!Object.keys(incidentLabels).includes(status))return 'Elegí un estado válido.';recordProjectEvent({type:incident?'Intervención de convivencia':'Observación de equipo',text,followup,studentIds:incident?incident.studentIds:chosenTeam().members,incidentId:incident?.id||null,status:incident?status:null});if(incident){incident.status=status;persist()}return ''}
-function newIncidentForm(){modal('Registrar situación de convivencia',`<form id="new-incident-form"><label for="incident-title">Título</label><input id="incident-title" required maxlength="100" placeholder="Por ejemplo: desacuerdo en el uso de materiales"><label>Alumnos involucrados</label><div class="member-picker">${pupils.map(p=>`<label class="check"><input type="checkbox" name="incident-member" value="${p.id}"><span>${p.name}</span></label>`).join('')}</div><label for="incident-description">Qué ocurrió</label><textarea id="incident-description" required maxlength="2000"></textarea><div id="incident-error" class="error" role="alert"></div><div class="actions"><button class="ib" type="submit" aria-label="Registrar situación" data-tip="Registrar situación">${icon('plus')}</button><button class="btn ghost" type="button" data-action="close">Cancelar</button></div></form>`)}
+function newIncidentForm(){modal('Registrar situación de convivencia',`<form id="new-incident-form"><label for="incident-title">Título</label><input id="incident-title" required maxlength="100" placeholder="Por ejemplo: desacuerdo en el uso de materiales"><label>Alumnos involucrados</label><div class="member-picker">${pupils.filter(p=>people().includes(p.id)).map(p=>`<label class="check"><input type="checkbox" name="incident-member" value="${p.id}"><span>${p.name}</span></label>`).join('')}</div><label for="incident-description">Qué ocurrió</label><textarea id="incident-description" required maxlength="2000"></textarea><div id="incident-error" class="error" role="alert"></div><div class="actions"><button class="ib" type="submit" aria-label="Registrar situación" data-tip="Registrar situación">${icon('plus')}</button><button class="btn ghost" type="button" data-action="close">Cancelar</button></div></form>`)}
 function saveIncident(title,text,ids){title=title.trim();text=text.trim();if(!title||!text||ids.length<2)return 'Completá el título, lo ocurrido y al menos dos alumnos.';if(ids.some(id=>!pupils.some(p=>p.id===id)))return 'Revisá los alumnos seleccionados.';const incident={id:'incident-'+Date.now(),project:projectId,title,description:text,studentIds:[...new Set(ids)],date:new Date().toLocaleString('es-AR'),source:'Docente · Clara López',status:'open',recommendation:'Escuchar a las personas involucradas por separado si hace falta, reconstruir lo ocurrido y acordar una acción concreta con seguimiento.'};state.projectIncidents.unshift(incident);recordProjectEvent({type:'Situación de convivencia registrada',studentIds:incident.studentIds,text:title+': '+text,followup:'Preparar una intervención docente.',incidentId:incident.id});return ''}
 // Link one project event into each involved student's intervention view.
 const individualInterventions=interventionRecords;
 interventionRecords=function(){ensureProjects();const events=state.projectEvents.filter(e=>e.studentIds.includes(student));return individualInterventions()+`<section class="card embedded-history"><h2>Intervenciones en proyectos</h2><div class="timeline">${events.map(e=>projectEventCard(e)+`<button class="ib" data-open-project="${e.project}" aria-label="Ver proyecto →" data-tip="Ver proyecto →">${icon('arrow')}</button>`).join('')||'<p class="empty">No hay intervenciones en proyectos registradas para este alumno.</p>'}</div></section>`};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.projectTab){projectTab=b.dataset.projectTab;updateProjectPanel();b.focus()}if(b.dataset.team){selectedTeam=b.dataset.team;updateProjectPanel()}if(b.dataset.incident)projectObservation(b.dataset.incident);if(b.dataset.openProject){projectId=b.dataset.openProject;projectTab='follow';selectedTeam=state.projectGroups[projectId].find(t=>t.members.includes(student))?.id||state.projectGroups[projectId][0].id;page='projects';render(true)}const a=b.dataset.projectAction;if(a==='new-team')editTeamForm(true);if(a==='edit-team')editTeamForm();if(a==='suggest')showTeamProposal();if(a==='accept-teams')acceptTeamProposal();if(a==='observe')projectObservation();if(a==='new-incident')newIncidentForm()});
-document.addEventListener('change',e=>{if(e.target.id==='project-select'){projectId=e.target.value;selectedTeam=projectTeams()[0].id;render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.projectTab){projectTab=b.dataset.projectTab;updateProjectPanel();b.focus()}if(b.dataset.team){selectedTeam=b.dataset.team;updateProjectPanel()}if(b.dataset.incident)projectObservation(b.dataset.incident);if(b.dataset.openProject){inProject=true;projectId=b.dataset.openProject;projectTab='follow';selectedTeam=state.projectGroups[projectId].find(t=>t.members.includes(student))?.id||state.projectGroups[projectId][0]?.id;page='projects';render(true)}const a=b.dataset.projectAction;if(a==='new-team')editTeamForm(true);if(a==='edit-team')editTeamForm();if(a==='suggest')showTeamProposal();if(a==='accept-teams')acceptTeamProposal();if(a==='observe')projectObservation();if(a==='new-incident')newIncidentForm()});
+
 document.addEventListener('submit',e=>{const f=e.target;if(!['team-edit-form','project-observation-form','new-incident-form'].includes(f.id))return;e.preventDefault();let error='';if(f.id==='team-edit-form')error=applyTeamEdit(f.dataset.teamId||null,$('#team-name').value,[...f.querySelectorAll('[name="team-member"]:checked')].map(x=>x.value),$('#team-criterion').value);if(f.id==='project-observation-form')error=saveProjectObservation($('#project-observation').value,$('#project-followup').value,f.dataset.incidentId||null,$('#incident-status')?.value||'followup');if(f.id==='new-incident-form')error=saveIncident($('#incident-title').value,$('#incident-description').value,[...f.querySelectorAll('[name="incident-member"]:checked')].map(x=>x.value));if(error){$(f.id==='team-edit-form'?'#team-error':f.id==='project-observation-form'?'#project-observation-error':'#incident-error').textContent=error;return}$('#dialog').close();updateProjectPanel();toast('Guardado en el proyecto y vinculado a los alumnos.')});
 
 render();
