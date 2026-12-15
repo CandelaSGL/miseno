@@ -648,7 +648,52 @@ html{scroll-behavior:auto!important}
 @media(max-width:950px){.treeScroll svg{height:clamp(330px,calc(100dvh - 440px),422px)}}
 </style>
 </style>
-</head>
+<style>
+.modeRow,.modeSwitch,.planTitle,.planActs,.planReason{display:flex;align-items:center;gap:10px}
+.modeRow,.planTitle{justify-content:space-between;flex-wrap:wrap}
+.modeRow{margin:12px 0}
+.modeSwitch{background:#d6edf6;border-radius:32px;gap:2px;padding:4px}
+.modeSwitch button,.planning .btn{border:0;border-radius:24px;padding:10px 17px;min-height:40px;font-size:14px;font-weight:600}
+.modeSwitch button{background:transparent;color:#385d70}
+.modeSwitch [aria-pressed=true]{background:white;color:#063e56;box-shadow:0 2px 6px #1440550d}
+.portrait[data-status]:before{content:'';position:absolute;right:-2px;top:0;width:9px;height:9px;border-radius:50%;background:#ef9242;border:2px solid white}
+.portrait[data-status=ok]:before{background:#3cb590}
+.portrait[data-status=routine]:before{display:none}
+.planning{padding-bottom:110px;font-size:15px}
+.planning h1{font-size:24px}.planning h1 span{font-size:16px;font-weight:500;color:#496b7a}
+.planning h2{font-size:20px}.planning p{margin:8px 0;line-height:1.45;overflow-wrap:anywhere}
+.planGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:14px}
+.planning .card{padding:20px 24px;border-radius:23px;min-width:0}
+.planSide{display:grid;gap:14px;min-width:0}
+.planSide h2{margin:14px 0 8px;overflow-wrap:anywhere}
+.lesson{display:grid;grid-template-columns:61px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;border:none;border-radius:14px;padding:10px 12px;background:transparent;color:inherit;margin:3px 0}
+.lesson:hover,.lesson[aria-pressed=true]{background:#eaf7fc}
+.lesson[aria-pressed=true]{box-shadow:inset 3px 0 #1482a3}
+.lesson span{overflow-wrap:anywhere}.lesson small{display:block;color:#466978;margin-top:2px;font-size:13px}
+.lesson time{font:14px var(--mono)}
+.lessonState{font-size:12px;color:#246a59}.lessonState.warn{background:#ffefd7;color:#844307;padding:5px 10px;border-radius:18px}
+.planTitle small{color:#4a697a}
+.planActs{margin-top:15px;flex-wrap:wrap}
+.planReason{background:#f0f8fc;padding:13px;border-radius:16px;margin-top:16px}
+.planReason p{font-size:14px;margin-bottom:0}
+.planning summary{cursor:pointer;font-weight:600;padding:13px 0}
+.planning details{border-top:1px solid #dfebef;margin-top:14px}
+.planning details p{font-size:14px}
+.assurance details:first-child{margin:0;border:none;color:#166753}
+.planning .assurance{padding:8px 22px}
+.assurance details{margin-top:0}
+.confirmPlan{width:100%;margin-top:16px}
+.updates{margin-top:12px;border-left:4px solid #ee9941}
+#planForm [hidden]{display:none}
+@media(max-width:850px){.planGrid{grid-template-columns:100%}.planning .card{padding:16px}.lesson{grid-template-columns:47px 1fr auto;gap:6px}.planSide{scroll-margin-top:12px}}
+.planning .btn.secondary{border:1px solid #c9e1e9}
+.planning .btn{white-space:normal}
+.planning .planGrid>*{min-width:0}
+.planning .planSide,.planning .planTitle,.planning .planReason{overflow-wrap:anywhere}
+.planning .lesson{white-space:normal}
+.planning .planSide{grid-template-columns:100%}
+
+</style></head>
 <body><div id="topicTip" role="tooltip" hidden></div><div id="splash" class="splash" role="status" aria-label="Cargando Miseño"><div class="splash-logo"><img src="img/logo.webp" alt=""><span>Miseño</span><small>Espacio docente</small></div></div><a class="skip" href="#main">Ir al contenido</a><div class="app"><header class="sidebar"><nav aria-label="Navegación principal" id="nav"></nav></header><div class="workspace"><main id="main" tabindex="-1"></main></div></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog><div id="toast" class="toast" hidden role="status"></div>
 <script>
 'use strict';
@@ -842,7 +887,7 @@ function title(a,b,extra=''){return `<div class="heading"><h1 id="page-title" ta
 function pupil(id=student){return pupils.find(p=>p.id===id)||pupils[0]}
 function avatar(p){return `<span class="avatar" data-tono="${tone(p.subject)}" aria-hidden="true">${p.initial}</span>`}
 function status(p){if(p.id==='tomi')return state.review?'En revisión':state.started?'En atención':p.status;if(p.id==='joaquin'&&state.academic)return 'Intervención realizada';return p.status}
-function openPupil(id){student=id;page='paths';leafSel=null;render(true)}
+function openPupil(id){slotIndex=1;student=id;page='paths';leafSel=null;render(true)}
 function attentionItems(){const items=[{id:'tomi',from:'numi',title:'Dificultad persistente · Revisar adaptación',label:state.review?'En revisión':state.started?'En atención':'Pendiente',done:state.review},{id:'joaquin',from:'numi',title:'Numi pide acompañamiento presencial con fracciones',label:state.academic?'Intervención realizada':'Pendiente',done:state.academic}];pupils.filter(p=>p.status==='Necesita acompañamiento'&&!items.some(i=>i.id===p.id)).forEach(p=>{const pr=profe(p.subject);items.push({id:p.id,from:pr?pr.p:'guio',title:'Necesita acompañamiento · '+p.activity,label:state.notes.some(n=>n.student===p.id)?'Intervención realizada':'Pendiente',done:state.notes.some(n=>n.student===p.id)})});return items}
 const moodSamples={
  'Tomás':'Inquieto','Joaquín':'Frustrado','Benjamín':'Tranquilo','Nicolás':'Inquieto','Sofía':'Contenta','Bruno':'Tranquilo','Emma':'Contenta','Mateo':'Tranquilo','Lucía':'Contenta','Valentina':'Inquieta','Santino':'Contento','Catalina':'Tranquila','Isabella':'Contenta','Felipe':'Tranquilo','Olivia':'Contenta','Tomás P.':'Tranquilo','Mora':'Contenta','Dante':'Contento','Pilar':'Tranquila','Lautaro':'Contento'
@@ -910,7 +955,7 @@ document.addEventListener('click',e=>{
  <div class="split"><button class="btn" data-jump="paths">Ver recorrido</button><button class="btn ghost" data-jump="ficha">Contexto personal</button></div>`);
  $('#dialog').dataset.kid=p.id;
  }
- if(b.dataset.jump){leafSel=null;returnY=scrollY;student=$('#dialog').dataset.kid;$('#dialog').close();page="paths";tab=b.dataset.jump==="ficha"?"personal":"overview";render(true)}
+ if(b.dataset.jump){planning=false;leafSel=null;returnY=scrollY;student=$('#dialog').dataset.kid;$('#dialog').close();page="paths";tab=b.dataset.jump==="ficha"?"personal":"overview";render(true)}
  if(b.dataset.page==='group'&&returnY){const y=returnY;requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'})));returnY=0}
 })
 function bars(int){return Object.entries(int).map(([k,v])=>`<div class="int-row"><span>${k}</span><span class="int-bar" role="img" aria-label="${k}: ${v} de 5"><i style="width:${v*20}%"></i></span></div>`).join('')}
@@ -929,7 +974,7 @@ function history(){const notes=state.notes.filter(n=>n.student===student);return
 function detailLegacy(){const p=pupil(),isT=student==='tomi',isJ=student==='joaquin';let content=tab==='history'?history():tab==='activities'?activities():isT?sourcePanel():isJ?activities():`<section class="card"><h2>Su actividad actual</h2><p style="margin-top:15px">${p.activity}</p><div class="callout">${p.id==='mateo'?'Sin nuevos registros. La lectura de la pulsera no está disponible; no se infiere su estado ni el acompañamiento familiar.':'No hay una situación pendiente de revisión.'}</div><h3 style="margin-top:24px">Contexto de la familia</h3><p class="muted" style="margin-top:8px">Sin nuevos aportes familiares.</p></section>`;return `<div class="breadcrumb"><button class="link" data-page="group">Mi grupo</button><span class="muted">/</span>${p.name}</div>`+title(isT?'Entender lo que le pasa a Tomi':`Una mirada a ${p.name}`,isT?'Dificultad persistente · Revisar la adaptación de sus actividades.':p.activity,`<button class="btn" data-action="note">Registrar intervención</button>`)+`<div class="tabs" role="tablist" aria-label="Detalle del alumno">${[['activities','Actividades'],['evidence','Contexto y fuentes'],['interventions','Intervenciones'],['personal','Contexto personal']].map(([id,t])=>`<button role="tab" id="tab-${id}" aria-controls="detail-panel" aria-selected="${tab===id}" tabindex="${tab===id?0:-1}" data-tab="${id}">${t}</button>`).join('')}</div><div class="grid"><div id="detail-panel" role="tabpanel" aria-labelledby="tab-${tab}">${content}</div><aside class="stack"><section class="card"><div class="split">${avatar(p)}<div><h3>${p.name}</h3><p class="small muted">Grupo A · Primaria</p></div></div><div class="status-grid"><div><strong class="small">${isT?'Discrepancia':'Situación'}</strong><span class="tag amber">${status(p)}</span></div><div><strong class="small">Intervención docente</strong><span class="muted small">${state.notes.some(n=>n.student===student)?'Registrada · Ver historial':'Sin registrar'}</span></div><div><strong class="small">Aprendizaje</strong><span class="muted small">${isT||isJ?'Dificultad en seguimiento':'Actividad en seguimiento'}</span></div></div>${isT?`<button class="btn secondary" data-action="start" ${state.started||state.review?'disabled':''}>${state.review?'Discrepancia en revisión':state.started?'Situación en atención':'Comenzar atención'}</button><div class="actions"><button class="btn" data-action="review" ${state.review?'disabled':''}>${state.review?'Revisión registrada':'Solicitar revisión'}</button></div><p class="small muted" style="margin-top:14px">La solicitud queda registrada. El plan permanece sin cambios.</p>`:isJ?'':''}</section><section class="card glass"><h3>Intervención docente</h3></section></aside></div>`}
 function pathsLegacy(){return title('Recorridos de aprendizaje','Temas, apoyos y cambios del plan, con contexto individual.')+`<div class="toolbar"><label for="path-student" style="margin:0">Alumno</label><select id="path-student">${pupils.map(p=>`<option value="${p.id}" ${p.id===student?'selected':''}>${p.name}</option>`).join('')}</select></div><div class="grid"><section class="card"><div class="row"><h2>El recorrido de ${pupil().name}</h2><span class="tag">Vista por temas</span></div>${[['Matemática','Fracciones','Apoyo visual y pasos guiados',60],['Lengua','Comprensión de cuentos','Lectura acompañada',40],['Ciencias','Las plantas','Proyecto grupal de huerta',50],['Historia','La colonia','Exploración guiada',35],['Música','Flauta','En pausa en el plan',25]].map(([name,topic,desc,n])=>`<article class="subject"><div class="avatar" style="background:${name==='Música'?'#e9eceb':'#e8edf7'}">${name==='Matemática'?'½':name==='Ciencias'?'✿':name[0]}</div><div><h3>${name} · ${topic}</h3><p class="small muted">${desc}</p></div><div class="track"><span class="small muted">${name==='Música'?'En pausa':n+'% del tema'}</span><div class="bar" role="progressbar" aria-label="Avance en ${name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n}"><i style="width:${n}%"></i></div></div></article>`).join('')}</section><aside class="stack"><section class="card alert"><span class="tag amber">Cambio del plan</span><h2 style="margin-top:15px">Más bloques de Matemática</h2><p class="muted" style="margin-top:12px">El plan suma dos bloques semanales y deja Música en pausa.</p><button class="btn secondary" data-action="plan" style="margin-top:20px">Consultar el cambio</button></section><section class="card"><h3>Lo que podés hacer</h3></section></aside></div>`}
 
-function render(focus=false){if(page==='detail'||page==='situations')page='paths';if(page==='students')page='group';nav();$('#main').innerHTML=({group,paths,projects,meetings,ficha:fichaPage,arbol:paths}[page])();if(page==='paths'){const c=$('.pupil-carousel');if(c){const chosen=c.querySelector('[aria-pressed=true]');if(chosen)c.scrollLeft=chosen.offsetLeft-(c.clientWidth-chosen.offsetWidth)/2;c.onscroll=()=>{carouselPosition=c.scrollLeft}}}if(page==='paths'&&$('#situation-filter'))$('#situation-filter').value=situationFilter;if(focus){$('#page-title').focus();window.scrollTo(0,0)}}
+function render(focus=false){if(page!=="paths")planning=false;if(page==='detail'||page==='situations')page='paths';if(page==='students')page='group';nav();$('#main').innerHTML=({group,paths,projects,meetings,ficha:fichaPage,arbol:paths}[page])();if(page==='paths'){const c=$('.pupil-carousel');if(c){const chosen=c.querySelector('[aria-pressed=true]');if(chosen)c.scrollLeft=chosen.offsetLeft-(c.clientWidth-chosen.offsetWidth)/2;c.onscroll=()=>{carouselPosition=c.scrollLeft}}}if(page==='paths'&&$('#situation-filter'))$('#situation-filter').value=situationFilter;if(focus){$('#page-title').focus();window.scrollTo(0,0)}}
 
 function modal(title,body){$('#dialog').innerHTML=`<div class="row"><h2 id="dialog-title">${title}</h2><button class="close" data-action="close" aria-label="Cerrar">×</button></div>${body}`;$('#dialog').showModal()}
 function note(){const p=pupil();modal(`Intervención · ${p.name}`,`<form id="note-form"><label for="observation">Tu observación</label><textarea id="observation" required maxlength="2500" aria-describedby="note-error" placeholder="Por ejemplo: conversamos sobre sus intereses. Prefiere problemas con plantas y animales."></textarea><div id="note-error" class="error" role="alert"></div><label for="context">Contexto</label><select id="context"><option>Conversación presencial con el alumno</option><option>Observación durante la actividad</option><option>Conversación con la familia</option><option>Actividad grupal</option></select><label for="action">Acción realizada</label><select id="action"><option>Conversé con el alumno</option><option>Acompañé el ejercicio presencialmente</option><option>Contrasté los registros disponibles</option><option>Observé la actividad grupal</option></select><label for="followup">Seguimiento</label><select id="followup"><option>Continuar observando</option><option>Revisar adaptación con el equipo pedagógico</option><option>Retomar conversación con la familia</option></select><div class="callout">Evidencias asociadas: ${student==='tomi'?'aporte familiar del 2 nov, declaración del alumno del 9 nov y actividades del 8 al 10 nov.':'registros de actividad del alumno.'}</div><label class="check"><input type="checkbox" id="attended" checked><span>Registrar la intervención como realizada. La dificultad continúa en seguimiento.</span></label><div class="actions"><button class="btn" type="submit">Guardar intervención</button><button class="btn ghost" type="button" data-action="close">Cancelar</button></div></form>`)}
@@ -962,11 +1007,156 @@ function legacyStudentRecords(){const d=learningData[student];if(tab==='history'
 function interventionRecords(){const d=learningData[student],notes=state.notes.filter(n=>n.student===student);return `<section class="card"><div class="row"><div><h2>Intervenciones docentes</h2><p class="small muted" style="margin-top:8px">${pupil().name} · Acciones y seguimiento</p></div><button class="ib" data-action="note" aria-label="Nueva intervención" data-tip="Nueva intervención">${icon('plus')}</button></div><div class="timeline">${notes.map(n=>`<article class="event"><span class="tag blue">Docente · Clara López</span><p class="small muted">${esc(new Date(n.date).toLocaleString('es-AR'))}</p><h3 style="margin-top:10px">${esc(n.action)}</h3><p>${esc(n.text)}</p><p class="small muted">Contexto: ${esc(n.context)}<br>Seguimiento: ${esc(n.followup)}</p><span class="tag ${n.attended?'green':''}">${n.attended?'Intervención realizada':'Registro de observación'}</span></article>`).join('')}${d.observations.filter(([date])=>date.includes('Docente')).map(([date,text])=>`<article class="event"><span class="small muted">${date} · Clara López</span><h3 style="margin-top:10px">Acompañamiento en el aula</h3><p>${esc(text)}</p><p class="small muted">Seguimiento: retomar en la próxima actividad.</p><span class="tag green">Intervención realizada</span></article>`).join('')}</div></section>`}
 
 
+// III.4 — Jornada simulada del 10 al 11 de noviembre.
+let planning=false,slotIndex=1;
+function inputsFor(id){
+ const mine=r=>r.student===id;
+ return [...(state.chatRequests||[]).filter(mine),...(state.adjustments||[]).filter(mine).map(r=>({...r,text:r.theme+' · '+r.support})),...state.notes.filter(mine).filter(r=>!r.planning)].sort((a,b)=>a.date.localeCompare(b.date))
+}
+function draftFor(id){
+ const p=pupil(id),d=learningData[id],a=activityProposal(id);
+ const row=(subject,title,minutes,instruction,support='Trabajo individual',risk=false)=>({subject,title,minutes,instruction,support,risk,status:'Guio'});
+ const key=row(p.subject,id==='tomi'?'Fracciones con animales':a.title,20,a.instruction,a.support,['tomi','joaquin','sofia'].includes(id));
+ return {seen:0,log:[],rows:[
+ row('Lengua','Diario de lectura',35,'Elegí un texto breve y contá qué idea te interesó más.'),
+ key,{...row('Pausa','Recreo',15,'Descanso libre.'),status:'Pausa'},
+ row('Ciencias','Registro de la huerta',35,'Compará dos hojas y dibujá las diferencias.','Observación guiada'),
+ row('Dibujo','Cuaderno de campo',30,'Representá una observación usando líneas y manchas.'),
+ row('Cierre','Mi descubrimiento',15,'Registrá algo que aprendiste y una pregunta para mañana.')
+ ],reason:d.finding}
+}
+function planFor(id=student){return (state.tomorrow??={})[id]??=draftFor(id)}
+function fresh(id){return inputsFor(id).length>planFor(id).seen}
+function settled(id){return planFor(id).confirmed&&!fresh(id)}
+function marker(id){return settled(id)?'ok':fresh(id)||planFor(id).rows.some(r=>r.risk)?'attention':'routine'}
+function modes(){
+ const count=pupils.filter(p=>settled(p.id)).length;
+ return `<div class="modeRow"><div class="modeSwitch"><button data-plan="watch" aria-pressed="${!planning}">Seguimiento</button><button data-plan="plan" aria-pressed="${planning}">Planificación</button></div>
+ ${planning?`<span class="small muted">${count} de ${pupils.length} confirmados · ${pupils.filter(p=>marker(p.id)==='attention').length} con decisiones pendientes</span>`:'<span class="small muted">Hoy · 10 nov</span>'}</div>`
+}
+function atTime(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function planView(){
+ const q=planFor(),p=pupil(),d=learningData[student],news=inputsFor(student).slice(q.seen);
+ slotIndex=Math.min(slotIndex,q.rows.length-1);
+ const r=q.rows[slotIndex],pending=q.rows.filter(x=>x.risk).length;
+ let start=510;
+ const schedule=q.rows.map((x,i)=>{
+ const hour=atTime(start);start+=x.minutes;
+ return `<button class="lesson" data-plan="pick" data-i="${i}" aria-pressed="${i===slotIndex}"><time>${hour}</time><span><b>${esc(x.subject)}</b><small>${esc(x.title)}</small></span><span class="lessonState ${x.risk?'warn':''}">${x.risk?'Decidir':x.status==='Guio'?'✓ Prevista':esc(x.status)}</span></button>`
+ }).join('');
+ const btn=(id,s,c='secondary')=>`<button class="btn ${c}" data-plan="${id}">${s}</button>`;
+ return `<div class="planning">
+ <div class="planTitle"><h1>${p.name} <span>· Mañana, 11 nov</span></h1><span class="tag ${settled(student)?'green':'amber'}">${news.length?'Nueva evidencia':q.confirmed?'Confirmado por Clara':'Recorrido provisional'}</span></div>
+ ${q.approved&&!q.confirmed?`<details class="card"><summary>Ver última versión confirmada</summary>${q.approved.map(x=>`<p>${esc(x.title)} · ${x.minutes} min</p>`).join('')}</details>`:''}
+ ${news.length?`<section class="card updates"><h3>Guio · Nueva sugerencia</h3><p>${esc(news[0].text)}</p><p>${esc(newLesson(news[0]).instruction)} <b>· 15 min antes del cierre</b></p>${btn('include','Incorporar al borrador','')} ${btn('dismiss','Rechazar sugerencia')}<p class="small muted">${news.length} por revisar. ${q.confirmed?'El recorrido confirmado se conserva hasta que apruebes los cambios.':''}</p></section>`:''}
+ <div class="planGrid"><section class="card"><div class="planTitle"><h2>Recorrido de ${p.name}</h2>${!q.confirmed?btn('create','+ Crear actividad'):''}</div>
+ ${schedule}
+ <div class="planTitle"><small>Fin · ${atTime(start)}</small><small>${pending?pending+' por decidir':'Sin decisiones pendientes'}</small></div>
+ ${q.confirmed?`<div class="planActs">${btn('reopen','Revisar recorrido')}${pupils.some(x=>!settled(x.id)&&x.id!==student)?btn('next','Siguiente pendiente',''):''}</div>`:`<button class="btn confirmPlan" data-plan="confirm" ${news.length?'disabled':''}>${pending?'Aceptar sugerencias y confirmar el recorrido':'Confirmar recorrido'} de ${p.name}</button>`}
+ </section>
+ <div class="planSide"><section class="card">
+ <div class="planTitle"><span class="tag ${r.risk?'amber':'blue'}">${r.risk?'Requiere tu decisión':esc(r.status==='Guio'?'Propuesta de Guio':r.status)}</span><small>${r.minutes} min</small></div>
+ <h2>${esc(r.title)}</h2><p>${esc(r.instruction)}</p><p class="small muted">${esc(r.support)}</p>
+ ${(r.reason||slotIndex===1)&&!['Anterior','Docente'].includes(r.status)?`<div class="planReason">${pj('guio','s','piensa')}<div><b>Por qué lo propone Guio</b><p>${esc(r.reason||q.reason)}</p></div></div>`:''}
+ ${!q.confirmed&&r.status!=='Pausa'?`<div class="planActs">${r.risk||r.status==='Guio'?btn('accept','Aceptar',''):''}${btn('edit','Modificar')}${r.status==='Guio'?btn('reject','Rechazar','ghost'):''}</div>`:''}
+ <details><summary>Evidencias y resultados de hoy</summary>
+ <p><b>${p.name}</b> · ${esc(d.child)}</p><p><b>Familia</b> · ${esc(d.family)}</p>
+ ${d.sessions.map(([date,name,res])=>`<p><b>${esc(date)} · ${esc(name)}</b><br>${esc(res)}</p>`).join('')}
+ ${inputsFor(student).map(n=>`<p>Docente · ${esc(n.text)}</p>`).join('')}
+ ${btn('result','Evaluar resultado de hoy')}</details>
+ </section>
+ <section class="card assurance"><details><summary>✓ Guio respetó los parámetros autorizados</summary><p>Puede variar la estrategia, los ejemplos y los apoyos dentro de contenidos ya aprobados. Mantiene la dificultad y las pausas. Los cambios de prioridad o contenido quedan como sugerencias hasta que los apruebes.</p><small>Parámetros de la simulación · Clara</small></details>
+ <details><summary>Historial de decisiones (${q.log.length})</summary>${q.log.map(x=>`<p>${esc(x)}</p>`).join('')||'<p>Sin decisiones registradas.</p>'}</details></section></div></div></div>`
+}
+function newLesson(n){
+ const topic=n.node&&curriculum().find(x=>x.key===n.node);
+ const result={
+ 'Resolvió sin ayuda':['Transferencia autónoma','Aplicar lo aprendido en una situación nueva de la misma dificultad y explicar el procedimiento.','Individual'],
+ 'Necesitó apoyo':['Práctica con apoyo','Modelar un ejemplo paso a paso y retirar el apoyo en el segundo intento.','Ejemplo guiado'],
+ 'Quedó pendiente':['Retomar la consigna','Continuar desde el último paso registrado antes de avanzar.','Acompañamiento breve']
+ }[n.outcome];
+ if(result)return {added:true,title:result[0],subject:pupil().subject,minutes:15,status:'Guio',risk:true,reason:n.text,support:result[2],instruction:pupil().activity+' · '+result[1]};
+ return {added:true,title:topic?.name||'Revisión individual',subject:topic?.m||pupil().subject,minutes:15,status:'Guio',risk:true,reason:n.text,support:'Con acompañamiento docente',instruction:topic?(topic.rank?'Reforzar ':'Introducir ')+topic.name.toLowerCase()+' con un ejemplo concreto y una práctica breve.':'Revisar con '+pupil().name+' el último trabajo y ensayar otra forma de resolverlo.'}
+}
+function recordPlan(text){
+ const q=planFor(),date=new Date().toISOString();
+ q.log.unshift(text);
+ state.notes.unshift({student,text,date,planning:true,context:'Planificación · 11 nov',action:'Revisión del recorrido',followup:'Evaluar el resultado en la próxima jornada.',attended:true});
+ const saved=persist();render();if(saved)toast('Guardado · '+pupil().name)
+}
+function planDialog(cmd){
+ const q=planFor(),r=q.rows[slotIndex],edit=cmd==='edit',reject=['reject','dismiss'].includes(cmd);
+ const field=(key,label)=>`<label>${label}<input name="${key}" required maxlength="100" value="${edit?esc(r[key]):''}"></label>`;
+ const reason=`<label>Motivo del rechazo<textarea name="reason" maxlength="650" required></textarea></label>`;
+ modal(({edit:'Modificar actividad',create:'Crear actividad',reject:'Rechazar sugerencia',dismiss:'Rechazar sugerencia',result:'Evaluar la actividad de hoy'})[cmd]+' · '+pupil().name,`<form id="planForm">
+ ${cmd==='result'?`<p>${esc(pupil().activity)}</p><label>Resultado<select name="outcome"><option>Resolvió sin ayuda</option><option>Necesitó apoyo</option><option>Quedó pendiente</option></select></label><label>¿Qué observaste?<textarea name="observation" required maxlength="600"></textarea></label>`:
+ reject?reason+(cmd==='reject'?`<label>Cómo continuar<select name="route"><option value="other">Pedir otra alternativa a Guio</option><option value="keep">Mantener el recorrido anterior</option><option value="own">Proponer otra estrategia</option></select></label><label hidden id="ownStrategy">Tu estrategia<textarea name="strategy" maxlength="600"></textarea></label>`:''):
+ `${field('subject','Materia o bloque')}${field('title','Actividad')}<label>Consigna<textarea name="instruction" required maxlength="800">${edit?esc(r.instruction):''}</textarea></label>${field('support','Modalidad y apoyo')}<label>Duración en minutos<input name="minutes" type="number" required min="5" max="60" value="${edit?r.minutes:20}"></label><p class="small muted">${edit?'Las actividades siguientes se desplazan según la duración.':'Se agrega antes del cierre.'}</p>`}
+ <button class="btn" type="submit">${reject?'Registrar rechazo':'Guardar'}</button></form>`);
+ const f=$('#planForm');
+ if(f.elements.route)f.elements.route.onchange=()=>{const own=f.elements.route.value==='own';$('#ownStrategy').hidden=!own;f.elements.strategy.required=own};
+ f.onsubmit=e=>{
+ e.preventDefault();
+ for(const el of f.querySelectorAll('[required]'))if(!el.value.trim()){el.value='';el.reportValidity();return}
+ const v=Object.fromEntries(new FormData(f));let msg;
+ if(cmd==='result'){
+ const text=pupil().activity+' · '+v.outcome+' · '+v.observation;
+ state.notes.unshift({student,text,outcome:v.outcome,date:new Date().toISOString(),context:'Seguimiento · 10 nov',action:'Evaluación de resultado',followup:'Considerar en el próximo recorrido.',attended:true});
+ $('#dialog').close();persist();render();return
+ }
+ if(cmd==='dismiss'){msg='Sugerencia descartada · '+inputsFor(student)[q.seen++].text+' · '+v.reason}
+ else if(cmd==='reject'){
+ msg='Rechazo de «'+r.title+'» · '+v.reason;
+ const old=pupil();
+ if(v.route==='other'){
+ const variants=['Representá el problema con objetos y explicá en voz alta cada paso.','Resolvé un ejemplo con un compañero y después probá solo.','Dibujá dos soluciones y comparalas con tu docente.'];
+ r.original??={...r};
+ r.variant=((r.variant??-1)+1)%variants.length;
+ r.title='Alternativa · '+r.original.title;
+ r.instruction=variants[r.variant]+' '+r.original.instruction;
+ r.support=['Material manipulable','Práctica en parejas','Apoyo visual'][r.variant];r.risk=true;msg+=' · Alternativa solicitada'
+ }else if(v.route==='keep'){
+ if(r.added){q.rows.splice(slotIndex,1);slotIndex=1;msg+=' · Se mantiene el plan sin el bloque nuevo'}
+ else{
+ const prior=slotIndex===1?{title:old.activity,subject:old.subject,instruction:'Retomar la actividad de hoy con los mismos apoyos.',support:learningData[student].support}:draftFor(student).rows[slotIndex];
+ Object.assign(r,prior,{risk:false,status:'Anterior'});msg+=' · Se conserva '+r.title
+ }
+ }else{
+ Object.assign(r,{title:'Estrategia de Clara',instruction:v.strategy,support:'Guía docente',risk:false,status:'Docente'});
+ msg+=' · '+v.strategy
+ }
+ }else{
+ v.minutes=Number(v.minutes);v.status='Docente';v.risk=false;
+ if(edit)q.rows[slotIndex]=v;else{slotIndex=q.rows.length-1;q.rows.splice(slotIndex,0,v)}
+ msg=(edit?'Modificación de '+r.title:'Nueva actividad')+' · '+v.title+' · '+v.instruction+' · '+v.minutes+' min'
+ }
+ $('#dialog').close();recordPlan(msg)
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-plan]');if(!b)return;
+ const cmd=b.dataset.plan,q=planFor(),r=q.rows[slotIndex];
+ if(cmd==='watch'||cmd==='plan'){planning=cmd==='plan';slotIndex=1;render();return}
+ if(cmd==='pick'){slotIndex=Number(b.dataset.i);render();if(innerWidth<850)$('.planSide').scrollIntoView({block:'start'});return}
+ if(['reject','edit','create','result','dismiss'].includes(cmd)){planDialog(cmd);return}
+ if(cmd==='include'){
+ const lesson=newLesson(inputsFor(student)[q.seen++]);q.confirmed=false;slotIndex=q.rows.length-1;q.rows.splice(slotIndex,0,lesson);recordPlan('Nueva propuesta en revisión · '+lesson.title)
+ }else if(cmd==='accept'){
+ r.risk=false;r.status='Aceptada';recordPlan('Aceptación · '+r.title)
+ }else if(cmd==='confirm'&&!fresh(student)){
+ q.confirmed=true;q.rows.forEach(x=>{x.risk=false;if(x.status==='Guio')x.status='Aceptada'});
+ q.approved=structuredClone(q.rows);recordPlan('Recorrido confirmado · '+q.rows.map(x=>x.title).join(' · '))
+ }else if(cmd==='reopen'){q.confirmed=false;recordPlan('Recorrido reabierto para revisar')}
+ else if(cmd==='next'){const next=pupils.find(x=>x.id!==student&&!settled(x.id));if(next)openPupil(next.id)}
+});
+
+
 let treeOwner;
 function paths(){if(treeOwner!==student){treeOwner=student;leafSel=null;rankFilter="all"}return `<h2 id="page-title" tabindex="-1" class="sr-only">Recorridos</h2>
 <header class="studentsBar"><button data-page="group" class="classHome" aria-label="Volver al grupo">Grupo A</button>
-<div class="pupil-carousel" tabindex="0" aria-label="Elegir alumno">${pupils.map((p,i)=>`<button class="portrait" data-student="${p.id}" title="${p.name}" aria-label="${p.name}" aria-pressed="${student===p.id}" style="background-position:${i%4*100/3}% ${Math.floor(i/4)*50}%"></button>`).join('')}</div>
-<span class="teacher">${icon('user')} Clara</span></header>${pupilHead()}
+<div class="pupil-carousel" tabindex="0" aria-label="Elegir alumno">${pupils.map((p,i)=>`<button class="portrait" ${planning?`data-status="${marker(p.id)}"`:''} data-student="${p.id}" title="${p.name}" aria-label="${p.name}" aria-pressed="${student===p.id}" style="background-position:${i%4*100/3}% ${Math.floor(i/4)*50}%"></button>`).join('')}</div>
+<span class="teacher">${icon('user')} Clara</span></header>${modes()}${planning?planView():tracking()}`}
+function tracking(){return `${pupilHead()}
 <div class="tabLine"><div class="tabs" role="tablist" aria-label="Detalle del alumno">${[['overview','Panorama'],['learning','Aprendizaje'],['activities','Actividades'],['interventions','Intervenciones'],['personal','Contexto personal']].map(([id,t])=>`<button role="tab" id="tab-${id}" aria-controls="detail-panel" aria-selected="${tab===id}" tabindex="${tab===id?0:-1}" data-tab="${id}">${t}</button>`).join('')}</div><button class="btn" data-action="note">Registrar intervención</button></div><div id="detail-panel" role="tabpanel" aria-labelledby="tab-${tab}">${studentRecords()}</div>`}
 
 
@@ -1002,7 +1192,7 @@ else if(/cuesta|dific|situacion/.test(normalized))answer=`Sobre ${pupil(key).nam
 else answer=`Puedo consultar los registros de ${pupil(key).name}, explicar la recomendación o registrar un pedido de cambio. Para esta consulta no tengo más información que las actividades, las observaciones y los aportes que aparecen en su ficha.`;
 state.chats=state.chats||{};state.chats[key]=state.chats[key]||[];state.chats[key].push({role:'user',text},{role:'assistant',text:answer});persist();if(inputGuio.value.trim()===text)drafts.delete(key);loadTopic();return true;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;groupFilter=b.dataset.filter;render();const again=document.querySelector('[data-filter="'+CSS.escape(groupFilter)+'"]');if(again)again.focus()});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ficha){e.stopImmediatePropagation();leafSel=null;student=b.dataset.ficha;page='paths';tab='personal';render(true)}else if(b.dataset.meeting){e.stopImmediatePropagation();meetingId=b.dataset.meeting;page='meetings';render(page!=='meetings');const t=$('#meet-title');if(t){t.setAttribute('tabindex','-1');t.focus()}}else if(b.dataset.meetingFor){e.stopImmediatePropagation();const m=MEETINGS.find(x=>x.student===b.dataset.meetingFor&&!x.done);if(m){meetingId=m.id;page='meetings';render(true)}else{student=b.dataset.meetingFor;actions['new-meeting']()}}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ficha){planning=false;e.stopImmediatePropagation();leafSel=null;student=b.dataset.ficha;page='paths';tab='personal';render(true)}else if(b.dataset.meeting){e.stopImmediatePropagation();meetingId=b.dataset.meeting;page='meetings';render(page!=='meetings');const t=$('#meet-title');if(t){t.setAttribute('tabindex','-1');t.focus()}}else if(b.dataset.meetingFor){e.stopImmediatePropagation();const m=MEETINGS.find(x=>x.student===b.dataset.meetingFor&&!x.done);if(m){meetingId=m.id;page='meetings';render(true)}else{student=b.dataset.meetingFor;actions['new-meeting']()}}},true);
 document.addEventListener('submit',e=>{if(e.target.id==='meeting-form'){e.preventDefault();const t=$('#meeting-notes').value.trim();if(!t){$('#meeting-error').textContent='Escribí al menos un acuerdo antes de guardar.';$('#meeting-notes').focus();return}state.meetingNotes=state.meetingNotes||{};state.meetingNotes[e.target.dataset.id]=t;persist();render();toast('Acuerdos guardados. Miseño los va a tener en cuenta para el recorrido.')}else if(e.target.id==='new-meeting-form'){e.preventDefault();const why=$('#nm-why').value.trim();if(!why){$('#nm-error').textContent='Contá brevemente el motivo.';$('#nm-why').focus();return}const sid=$('#nm-who').value;const sp=sid==='equipo'?null:pupil(sid);const d=$('#nm-date').value||'2026-12-02';const dt=new Date(d+'T12:00');const id='m'+Date.now();MEETINGS.unshift({id,when:`${['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][dt.getDay()]} ${dt.getDate()} ${MESES[dt.getMonth()].slice(0,3)} · ${$('#nm-time').value||'17:00'}`,day:String(dt.getDate()),mon:MESES[dt.getMonth()].slice(0,3),who:sp?'Familia de '+sp.name:'Equipo docente',student:sp?sp.id:null,kind:sp?'familia':'equipo',why,agenda:sp?['Contar cómo viene '+sp.name+' en '+sp.subject,'Escuchar qué ve la familia en casa','Acordar un próximo paso concreto']:['Revisar el tema propuesto','Acordar responsables']});meetingId=id;$('#dialog').close();page='meetings';render(true);toast('Reunión agendada.')}});
 actions['new-meeting']=()=>modal('Agendar reunión',`<form id="new-meeting-form"><label for="nm-who">Con quién</label><select id="nm-who"><option value="equipo">Equipo docente</option>${pupils.map(p=>`<option value="${p.id}" ${p.id===student&&page!=='meetings'?'selected':''}>Familia de ${p.name}</option>`).join('')}</select><div class="split" style="gap:12px"><div style="flex:1"><label for="nm-date">Día</label><input id="nm-date" type="date" value="2026-12-02" style="width:100%"></div><div><label for="nm-time">Hora</label><input id="nm-time" type="time" value="17:00"></div></div><label for="nm-why">Motivo</label><textarea id="nm-why" maxlength="500" placeholder="Por ejemplo: contar cómo viene con fracciones."></textarea><div id="nm-error" class="error" role="alert"></div><div class="actions"><button class="btn" type="submit">Agendar</button><button class="btn ghost" type="button" data-action="close">Cancelar</button></div></form>`);
 
