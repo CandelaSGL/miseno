@@ -754,6 +754,32 @@ html{scroll-behavior:auto!important}
 .forecast .canopy{margin:10px 0}
 @media(max-width:1050px){.copy{max-width:43%}.planning .planGrid>section.card{padding:12px}.piece .character{width:26px}.character .pj{width:25px;height:25px}.copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.piece{padding-right:32px}.grip{width:30px}}
 @media(max-width:1080px){#coachForm{flex-wrap:wrap}#coachForm input{flex-basis:100%}}
+</style><style>.block{height:calc(38px + var(--duration)*1.03px)}
+.block .piece{padding-right:103px}
+.block .copy{max-width:75%}
+.block .grip{right:7px;top:50%;transform:translateY(-50%);width:84px;height:33px;border-radius:24px;background:#ffffffad;font-size:13px;font-weight:650;touch-action:none;z-index:3}
+.block .grip:after{content:' ↕';font-size:15px}
+.resizing .grip,.grip:hover{background:#164e65;color:white}
+.block .length{font-size:15px;color:#a85112;position:absolute;right:95px}
+.block .fixedTime{position:absolute;right:15px;font-size:13px}
+.block.resizing~.block time,#endTime{font-weight:bold;color:#0b6b87}
+.clockBox{padding:16px 0;line-height:1.65}
+.minuteLine,.periods,.selectHelp{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.minuteLine{justify-content:center;margin:22px auto}
+.minuteLine button,.selectHelp button,.periods button{border:0;border-radius:25px;background:#e6f4f8;color:#124359;font-weight:600;padding:9px 14px}
+.minuteLine button{font-size:23px;width:48px;height:48px}.minuteLine output{min-width:120px;font-size:24px;text-align:center}
+.selectHelp{background:#e6f5fa;padding:10px 15px;border-radius:16px;margin:8px 0;font-size:14px}
+.selectHelp button,.periods [aria-pressed=true]{background:#076986;color:white}
+.selectHelp button:disabled{opacity:.4}
+.pieces.choosing .block:before,.pieces .block.multi:before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:19px;height:19px;background:white;box-shadow:0 0 0 2px #25839c;border-radius:50%;z-index:3;pointer-events:none;text-align:center;line-height:19px}
+.pieces .block.multi:before,.pieces .block.drawing:before{content:'✓';background:#087697;color:white}
+.pieces.choosing .grip{pointer-events:none;opacity:.55}
+.block.multi .copy,.choosing .block .copy{max-width:40%}
+.past article{display:grid;grid-template-columns:65px 1fr;gap:8px;border-top:1px solid #dbe8ee;padding:12px 0;line-height:1.35}
+.past article p{margin:5px 0}.past small,.past time{color:#4e697a;font-size:13px}
+.past .periods{margin:16px 0 8px}.periods button{font-size:13px}
+@media(max-width:1050px){.block .piece{padding-right:92px}.block .copy small{max-width:100%}.block .grip{width:75px;font-size:12px}.block .length{right:84px}.pieces .block.multi:before,.pieces.choosing .block:before{left:54%}}
+
 </style></head>
 <body><div id="topicTip" role="tooltip" hidden></div><div id="splash" class="splash" role="status" aria-label="Cargando Miseño"><div class="splash-logo"><img src="img/logo.webp" alt=""><span>Miseño</span><small>Espacio docente</small></div></div><a class="skip" href="#main">Ir al contenido</a><div class="app"><header class="sidebar"><nav aria-label="Navegación principal" id="nav"></nav></header><div class="workspace"><main id="main" tabindex="-1"></main></div></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog><div id="toast" class="toast" hidden role="status"></div>
 <script>
@@ -1076,18 +1102,90 @@ function inputsFor(id){
 }
 let folded=false;
 // Planificación manual. Ningún gesto cambia el recorrido confirmado.
+function durationEditor(i){
+ const q=planFor(),r=q.rows[i];if(q.confirmed)return;
+ let minutes=r.minutes;
+ modal('Duración · '+esc(r.title),`<div class="clockBox"><p>${esc(r.subject)} · ${pupil().name}</p><div class="minuteLine"><button aria-label="Quitar cinco minutos" id="minusFive">−</button><output id="minuteCount"></output><button aria-label="Sumar cinco minutos" id="plusFive">+</button></div>
+ <p id="shiftInfo" aria-live="polite"></p><p class="small muted">También podés arrastrar los minutos en la pieza. Hacia arriba acortás la actividad y hacia abajo la alargás.</p></div>
+ <div class="planActs"><button class="btn" id="applyTime">Aplicar al borrador</button><button class="btn secondary" data-action="close">Cancelar</button></div>`);
+ const update=delta=>{
+ minutes=Math.min(60,Math.max(5,minutes+delta));
+ $('#minusFive').disabled=minutes===5;$('#plusFive').disabled=minutes===60;
+ $('#minuteCount').textContent=minutes+' min';
+ const t=times(q.rows,i)[0],end=times(q.rows,q.rows.length)[0];
+ $('#shiftInfo').innerHTML=`<b>${atTime(t)} – ${atTime(t+minutes)}</b><br>Fin de jornada · ${atTime(end)}${minutes===r.minutes?'':' → '+atTime(end+minutes-r.minutes)}`;
+ $('#applyTime').disabled=minutes===r.minutes
+ };
+ $('#minusFive').onclick=()=>update(-5);$('#plusFive').onclick=()=>update(5);update(0);
+ $('#applyTime').onclick=()=>{const rows=structuredClone(q.rows);rows[i].minutes=minutes;$('#dialog').close();applyBlocks(rows,i,'Duración de '+r.title+' · '+r.minutes+' → '+minutes+' min')}
+}
+function resizePreview(g){
+ const rows=planFor().rows,delta=g.minutes-rows[g.index].minutes;
+ g.block.style.setProperty('--duration',g.minutes);
+ g.block.querySelector('.grip').textContent=g.minutes+' min';
+ document.querySelectorAll('.block time').forEach((el,i)=>{if(i>g.index)el.textContent=atTime(times(rows,i)[0]+delta)});
+ $('#endTime').textContent='Fin · '+atTime(times(rows,rows.length)[0]+delta);
+ g.block.classList.add('resizing')
+}
+function drawnIds(path){return [...document.querySelectorAll('.block')].flatMap((b,i)=>{
+ const r=b.getBoundingClientRect();return inside(r.x+r.width/2,r.y+r.height/2,path)?[i]:[]
+})}
+function multiHelp(){
+ return `<div class="selectHelp"><b>${marked.length?marked.length+' en selección':'Seleccioná varias piezas'}</b> · Rodeá los puntos centrales con el dedo o el lápiz, o tocá las piezas una por una. <button data-board="done" ${!marked.length?'disabled':''}>Listo</button></div>`
+}
+function groupCard(q){
+ return `<section class="card"><h2>${marked.length} actividades seleccionadas</h2><p>${marked.map(i=>esc(q.rows[i].title)).join(' · ')}</p><p class="small muted">Pedile a Guio un ajuste para todas. Podés revisar los cambios antes de aplicarlos.</p></section>`
+}
+// Historial ilustrativo de las otras actividades del prototipo.
+const examplesByActivity={
+ 'Diario de lectura':[['9 nov','Biblioteca de aula','Identificó la idea principal con una pregunta guía.'],['4 nov','Lectura compartida','Volvió al texto para justificar su respuesta.']],
+ 'Registro de la huerta':[['8 nov','Dos hojas del cantero','Describió el color y la forma sin ayuda.'],['3 nov','Primeros brotes','Usó una imagen para comparar las plantas.']],
+ 'Cuaderno de campo':[['7 nov','Boceto de una hoja','Diferenció las nervaduras con trazos finos.'],['2 nov','Líneas y texturas','Probó tres tipos de trazo con el lápiz.']],
+ 'Mi descubrimiento':[['9 nov','Bitácora de cierre','Registró una pregunta para el próximo encuentro.'],['5 nov','Puesta en común','Explicó oralmente un descubrimiento.']]
+};
+let historyRange='all';
+function historyFor(r,d){
+ const primary=r.main&&!r.keys&&r.subject===pupil().subject;
+ const rows=[];
+ if(primary){
+ d.sessions.forEach(([date,title,result,support])=>rows.push({date,title,result,support}));
+ d.observations.forEach(([date,result])=>rows.push({date:date.split(' · ')[0],title:date.split(' · ')[1]||'Observación',result}));
+ rows.push({date:d.date,title:'Familia',result:d.family},{date:d.context.split(' · ')[0],title:pupil().name,result:d.child});
+ inputsFor(student).filter(n=>n.outcome).forEach(n=>rows.unshift({date:'10 nov',title:'Evaluación docente',result:n.text}))
+ }else if(!r.keys&&!r.added){
+ (examplesByActivity[r.title]||[]).forEach(([date,title,result])=>rows.push({date,title,result}))
+ }
+ const seen=new Set();
+ return rows.filter(n=>{if(seen.has(n.result))return false;seen.add(n.result);return true}).sort((a,b)=>parseInt(b.date)-parseInt(a.date))
+}
+function evidenceView(r,d){
+ const data=historyFor(r,d),limit=Number(historyRange)||Infinity;
+ const list=data.filter(n=>10-parseInt(n.date)<limit);
+ return `<div class="past"><small>${esc(r.subject)} · ${pupil().name}</small><h2>${esc(r.title)}</h2>
+ <div class="periods">${[['all','Todo el historial'],['7','7 días'],['3','3 días']].map(([n,t])=>`<button data-range="${n}" aria-pressed="${historyRange===n}">${t}</button>`).join('')}</div>
+ <p class="small muted">${list.length} registros · Simulación al 10 nov</p>
+ ${list.map(n=>`<article><time>${esc(n.date)}</time><div><b>${esc(n.title)}</b><p>${esc(n.result)}</p>${n.support?`<small>Apoyo · ${esc(n.support)}</small>`:''}</div></article>`).join('')||`<p>${data.length?'No hay registros en este período. Probá con todo el historial.':'Todavía no hay registros vinculados a esta actividad.'}</p>`}
+ ${r.main&&r.subject===pupil().subject&&!r.keys?'<button class="btn" data-plan="result">Evaluar la actividad de hoy</button>':''}</div>`
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el)return;
+ if(el.dataset.grip!==undefined)durationEditor(+el.dataset.grip);
+ if(el.dataset.range){historyRange=el.dataset.range;$('.past').outerHTML=evidenceView(planFor().rows[slotIndex],learningData[student])}
+ if(el.dataset.board==='done'&&marked.length)selectBlocks(marked)
+});
+
 let pane='detail',marked=[],picked=[],peer='',lastMove=null,lasso=false,gesture=null;
 function resetBoard(){marked=[];picked=[];peer='';lastMove=null;lasso=false}
 function targets(){return marked.length?marked:[slotIndex]}
 const colors=['#fae1ed','#dcf4df','#ffe3e2','#eee4fb','#ffead7'];
 function piece(r,i,hour,q){
- const j=subjects.indexOf(r.subject),active=targets().includes(i),pr=profe(r.subject);
- return `<div class="block ${active?'chosen':''}" data-block="${i}" style="--paper:${colors[j]||'#e7f1f5'};--ink:${inks[j]||'#53829a'};--duration:${r.minutes}">
+ const j=subjects.indexOf(r.subject),active=(lasso?marked:targets()).includes(i),pr=profe(r.subject);
+ return `<div class="block ${marked.includes(i)?"multi":""} ${active?'chosen':''}" data-block="${i}" style="--paper:${colors[j]||'#e7f1f5'};--ink:${inks[j]||'#53829a'};--duration:${r.minutes}">
  <time>${hour}</time><button class="piece" data-plan="pick" data-i="${i}" aria-pressed="${active}" aria-label="${esc(r.title)} · ${r.minutes} min">
  <span class="character">${pr?pj(pr.p,'xs'):r.status==='Pausa'?'☼':pj('guio','xs')}</span>
  <span class="copy"><b>${esc(r.subject)}</b><small>${esc(r.title)}</small></span>
- <span class="length">${r.minutes} min${r.risk?' <b title="Decisión pendiente">●</b>':''}</span></button>
- ${q.confirmed?'':`<button class="grip" title="Arrastrá para cambiar la duración" aria-label="Duración de ${esc(r.title)}" data-grip="${i}"></button>`}</div>`
+ ${q.confirmed?`<span class="fixedTime">${r.minutes} min</span>`:r.risk?'<span class="length" title="Decisión pendiente">●</span>':''}</button>
+ ${q.confirmed?'':`<button class="grip" title="Tocá para ajustar o arrastrá hacia arriba o abajo" aria-label="Duración de ${esc(r.title)}" data-grip="${i}" ${lasso?"disabled":""}>${r.minutes} min</button>`}</div>`
 }
 function sideButton(id,label){return `<button data-pane="${id}" aria-pressed="${pane===id}">${label}</button>`}
 function toolsPanel(){
@@ -1132,7 +1230,7 @@ function extraPanel(q,r,d){
  if(pane==='tree')return treePanel(q);
  if(pane==='compare')return comparePanel(q);
  if(pane==='variants')return `<h2>Otras maneras de trabajar</h2><p>${esc(r.title)}</p>${optionsForGuio.map(([name,min,desc],i)=>`<button data-variant="${i}" class="variant" ${q.confirmed?'disabled':''}><b>${name} · ${min} min</b><br>${desc}</button>`).join('')}`;
- if(pane==='proof')return `<h2>Evidencias de hoy</h2><p>${esc(d.finding)}</p><p><b>Familia</b> · ${esc(d.family)}</p><p><b>${pupil().name}</b> · ${esc(d.child)}</p>${d.sessions.map(([dt,t,v])=>`<p class="peerRow"><b>${esc(dt)} · ${esc(t)}</b><br>${esc(v)}</p>`).join('')}${inputsFor(student).map(n=>`<p>${esc(n.text)}</p>`).join('')}<button class="btn" data-plan="result">Evaluar resultado de hoy</button>`;
+ if(pane==='proof')return evidenceView(r,d);
  return ''
 }
 function coach(q,r){
@@ -1142,10 +1240,10 @@ function coach(q,r){
  <div class="coachChips"><button data-board="less">−5 min</button><button data-board="more">+5 min</button><button data-board="simpler">Más fácil</button><button data-pane="compare">En pareja</button></div></section>`
 }
 function boardTools(q){
- return `<div class="boardTools">${!q.confirmed?`<button data-board="lasso" aria-pressed="${lasso}">◌ ${lasso?'Cancelar lazo':'Lazo'}</button>${marked.length?'<button data-board="clear">Limpiar selección</button>':''}${lastMove?'<button data-board="undo">↶ Deshacer</button>':''}`:''}<button data-board="guide">Gestos</button></div>`
+ return `<div class="boardTools">${!q.confirmed?`<button data-board="lasso" aria-pressed="${lasso}">◌ ${lasso?'Cancelar selección':'Selección múltiple'}</button>${marked.length?'<button data-board="clear">Limpiar selección</button>':''}${lastMove?'<button data-board="undo">↶ Deshacer</button>':''}`:''}<button data-board="guide">Gestos</button></div>${lasso?multiHelp():''}`
 }
 function selectBlocks(ids){
- marked=ids;slotIndex=ids[0]??slotIndex;lasso=false;picked=[];pane='detail';render()
+ folded=false;marked=ids;slotIndex=ids[0]??slotIndex;lasso=false;picked=[];pane='detail';render()
 }
 function applyBlocks(rows,index,text){
  const q=planFor();if(q.confirmed)return;
@@ -1214,9 +1312,9 @@ document.addEventListener('click',e=>{
  if(goal){picked=picked.includes(goal)?picked.filter(v=>v!==goal):[...picked,goal];render();return}
  if(variant!==undefined){suggest('variant',+variant);return}
  if(!board)return;if(board==='fold'){folded=!folded;render();return}
- if(board==='guide')return modal('Gestos del recorrido','<p class="previewRow">Tocá una pieza para verla. Mantenela para consultar el motivo. Arrastrala verticalmente para cambiar el orden o deslizala hacia un costado para ver alternativas.</p><p class="previewRow">Estirá o contraé el tirador de la derecha para cambiar los minutos. Con el lápiz, rodeá las piezas por su centro. Para usar el dedo, activá Lazo.</p><p class="previewRow">En Árbol, tocá varios contenidos o arrastrá un nodo a una pieza. Los cambios se guardan en el borrador hasta confirmar.</p>');
+ if(board==='guide')return modal('Gestos del recorrido','<p class="previewRow">Tocá una pieza para verla. Mantenela para consultar el motivo. Arrastrala verticalmente para cambiar el orden o deslizala hacia un costado para ver alternativas.</p><p class="previewRow">Tocá los minutos para sumar o quitar tiempo. También podés arrastrarlos hacia arriba o abajo. En Selección múltiple, tocá varias piezas y elegí Listo, o rodeá sus centros con el dedo o el lápiz.</p><p class="previewRow">En Árbol, tocá varios contenidos o arrastrá un nodo a una pieza. Los cambios se guardan en el borrador hasta confirmar.</p>');
  if(board==='clear'){marked=[];picked=[];lasso=false;render()}
- if(board==='lasso'){lasso=!lasso;render()}
+ if(board==='lasso'){lasso=!lasso;marked=[];picked=[];pane='detail';folded=false;render()}
  if(board==='undo'&&lastMove){const q=planFor();q.rows=lastMove.rows;slotIndex=lastMove.index;resetBoard();recordPlan('Se deshizo el último cambio de bloques')}
  if(board==='more'||board==='less')suggest('delta',board==='more'?5:-5);
  if(board==='simpler')suggest('strategy','Dividir la consigna en pasos con un ejemplo resuelto');
@@ -1284,12 +1382,12 @@ document.addEventListener('pointermove',e=>{
  clearTimeout(g.timer);g.moved=true;
  if(g.draw){
  if(!g.svg){g.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');g.svg.id='inkLasso';g.svg.innerHTML='<polyline fill="#44a5c526" stroke="#107ea2" stroke-width="2" stroke-dasharray="6 4"/>';document.body.append(g.svg)}
- g.path.push([e.clientX,e.clientY]);g.svg.firstChild.setAttribute('points',g.path.join(' '));return
+ g.path.push([e.clientX,e.clientY]);g.svg.firstChild.setAttribute('points',g.path.join(' '));const ids=drawnIds(g.path);document.querySelectorAll('.block').forEach((b,i)=>b.classList.toggle('drawing',ids.includes(i)));return
  }
  if(planFor().confirmed)return;
  if(g.resize){
  g.minutes=Math.max(5,Math.min(60,planFor().rows[g.index].minutes+5*Math.round(dy/12)));
- g.block.style.setProperty('--duration',g.minutes);g.block.querySelector('.length').textContent=g.minutes+' min';return
+ resizePreview(g);return
  }
  if(!g.kind)g.kind=g.goal?'node':Math.abs(dx)>Math.abs(dy)?'swipe':'move';
  if(g.block){g.block.style.transform=`translate(${g.kind==='swipe'?dx:0}px,${g.kind==='move'?dy:0}px)`;g.block.classList.add('flying')}
@@ -1305,16 +1403,16 @@ function endGesture(e){
  if(g.long||g.moved)ignoreClick=performance.now()+320;
  if(g.long||!g.moved)return;
  if(e.type==='pointercancel'||planFor().confirmed){render();return}
- if(g.draw){
- const ids=[...document.querySelectorAll('.block')].flatMap((b,i)=>{
- const r=b.getBoundingClientRect();return inside(r.x+r.width/2,r.y+r.height/2,g.path)?[i]:[]
- });
- selectBlocks(ids);if(!ids.length)toast('Rodeá el centro de una o más piezas.');return
+ if(g.draw){const ids=drawnIds(g.path);
+
+
+ if(ids.length)selectBlocks(ids);else{render();toast('Rodeá los puntos centrales o tocá las piezas.')}return
+
  }
  const idx=hitPiece(e.clientX,e.clientY),rows=structuredClone(planFor().rows);
  marked=[];
  if(g.resize){
- rows[g.index].minutes=g.minutes;applyBlocks(rows,g.index,'Duración de '+rows[g.index].title+' · '+g.minutes+' min')
+ if(g.minutes===rows[g.index].minutes){render();return} rows[g.index].minutes=g.minutes;applyBlocks(rows,g.index,'Duración de '+rows[g.index].title+' · '+g.minutes+' min')
  }else if(g.kind==='swipe'){
  slotIndex=g.index;if(Math.abs(e.clientX-g.x)>38){pane='variants';folded=false}render()
  }else if(g.kind==='node'&&idx>=0){
@@ -1360,25 +1458,25 @@ function planView(){
  }).join('');
  const btn=(id,s,c='secondary')=>`<button class="btn ${c}" data-plan="${id}">${s}</button>`;
  return `<div class="planning">
- <div class="planTitle"><h1>${p.name} <span>· Mañana, 11 nov</span></h1><button class="foldButton" data-board="fold">${folded?"Expandir espacio":"Contraer espacio"}</button><span class="tag ${settled(student)?'green':'amber'}">${news.length?'Nueva evidencia':q.confirmed?'Confirmado por Clara':'Recorrido provisional'}</span></div>
+ <div class="planTitle"><h1>${p.name} <span>· Mañana, 11 nov</span></h1><button class="foldButton" data-board="fold">${folded?"Mostrar panel lateral":"Ocultar panel lateral"}</button><span class="tag ${settled(student)?'green':'amber'}">${news.length?'Nueva evidencia':q.confirmed?'Confirmado por Clara':'Recorrido provisional'}</span></div>
  ${q.approved&&!q.confirmed?`<details class="card"><summary>Ver última versión confirmada</summary>${q.approved.map(x=>`<p>${esc(x.title)} · ${x.minutes} min</p>`).join('')}</details>`:''}
  ${news.length?`<section class="card updates"><h3>Guio · Nueva sugerencia</h3><p>${esc(news[0].text)}</p><p>${esc(newLesson(news[0]).instruction)} <b>· 15 min antes del cierre</b></p>${btn('include','Incorporar al borrador','')} ${btn('dismiss','Rechazar sugerencia')}<p class="small muted">${news.length} por revisar. ${q.confirmed?'El recorrido confirmado se conserva hasta que apruebes los cambios.':''}</p></section>`:''}
  <div class="planGrid ${folded?'folded':''}"><section class="card"><div class="planTitle"><h2>Recorrido de ${p.name}</h2>${!q.confirmed?btn('create','+ Crear actividad'):''}</div>
- ${boardTools(q)}<div class="pieces">${schedule}</div>
- <div class="planTitle"><small>Fin · ${atTime(start)}</small><small>${pending?pending+' por decidir':'Sin decisiones pendientes'}</small></div>
- ${q.confirmed?`<div class="planActs">${btn('reopen','Revisar recorrido')}${pupils.some(x=>!settled(x.id)&&x.id!==student)?btn('next','Siguiente pendiente',''):''}</div>`:`<button class="btn confirmPlan" data-plan="confirm" ${news.length?'disabled':''}>${pending?'Aceptar sugerencias y confirmar el recorrido':'Confirmar recorrido'} de ${p.name}</button>`}
+ ${boardTools(q)}<div class="pieces ${lasso?'choosing':''}">${schedule}</div>
+ <div class="planTitle"><small id="endTime">Fin · ${atTime(start)}</small><small>${pending?pending+' por decidir':'Sin decisiones pendientes'}</small></div>
+ ${q.confirmed?`<div class="planActs">${btn('reopen','Revisar recorrido')}${pupils.some(x=>!settled(x.id)&&x.id!==student)?btn('next','Siguiente pendiente',''):''}</div>`:`<button class="btn confirmPlan" data-plan="confirm" ${news.length||lasso?'disabled':''}>${pending?'Aceptar sugerencias y confirmar el recorrido':'Confirmar recorrido'} de ${p.name}</button>`}
  </section>
- <div class="planSide">${toolsPanel()}${pane!=='detail'?`<section class="card">${extraPanel(q,r,d)}</section>`:`<section class="card">
+ <div class="planSide">${marked.length>1?groupCard(q):`${toolsPanel()}${pane!=='detail'?`<section class="card">${extraPanel(q,r,d)}</section>`:`<section class="card">
  <div class="planTitle"><span class="tag ${r.risk?'amber':'blue'}">${r.risk?'Requiere tu decisión':esc(r.status==='Guio'?'Propuesta de Guio':r.status)}</span><small>${r.minutes} min</small></div>
  <h2>${esc(r.title)}</h2><p>${esc(r.instruction)}</p><p class="small muted">${esc(r.support)}</p>
 
  ${!q.confirmed&&r.status!=='Pausa'?`<div class="planActs">${r.risk||r.status==='Guio'?btn('accept','Aceptar',''):''}${btn('edit','Modificar')}${r.status==='Guio'?btn('reject','Rechazar','ghost'):''}</div>`:''}
- <details><summary>Evidencias y resultados de hoy</summary>
- <p><b>${p.name}</b> · ${esc(d.child)}</p><p><b>Familia</b> · ${esc(d.family)}</p>
- ${d.sessions.map(([date,name,res])=>`<p><b>${esc(date)} · ${esc(name)}</b><br>${esc(res)}</p>`).join('')}
- ${inputsFor(student).map(n=>`<p>Docente · ${esc(n.text)}</p>`).join('')}
- ${btn('result','Evaluar resultado de hoy')}</details>
- </section>`}${coach(q,r)}
+ <details><summary>Historial de evidencias · ${historyFor(r,d).length} registros</summary>${evidenceView(r,d)}</details>
+
+
+
+
+ </section>`}`}${coach(q,r)}
  <section class="card assurance"><details><summary>✓ Guio respetó los parámetros autorizados</summary><p>Puede variar la estrategia, los ejemplos y los apoyos dentro de contenidos ya aprobados. Mantiene la dificultad y las pausas. Los cambios de prioridad o contenido quedan como sugerencias hasta que los apruebes.</p><small>Parámetros de la simulación · Clara</small></details>
  <details><summary>Historial de decisiones (${q.log.length})</summary>${q.log.map(x=>`<p>${esc(x)}</p>`).join('')||'<p>Sin decisiones registradas.</p>'}</details></section></div></div></div>`
 }
@@ -1451,7 +1549,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-plan]');if(!b)return;
  const cmd=b.dataset.plan,q=planFor(),r=q.rows[slotIndex];
  if(cmd==='watch'||cmd==='plan'){resetBoard();pane='detail';planning=cmd==='plan';slotIndex=1;render();return}
- if(cmd==='pick'){marked=[];picked=[];pane="detail";folded=false;slotIndex=Number(b.dataset.i);render();if(innerWidth<850)$('.planSide').scrollIntoView({block:'start'});return}
+ if(cmd==='pick'){if(lasso){const i=+b.dataset.i;marked=marked.includes(i)?marked.filter(x=>x!==i):[...marked,i];slotIndex=marked[0]??i;render();return}marked=[];picked=[];if(pane!=="proof")pane="detail";folded=false;slotIndex=Number(b.dataset.i);render();if(innerWidth<850)$('.planSide').scrollIntoView({block:'start'});return}
  resetBoard();pane='detail';
  if(['reject','edit','create','result','dismiss'].includes(cmd)){planDialog(cmd);return}
  if(cmd==='include'){
