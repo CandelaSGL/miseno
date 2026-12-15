@@ -693,6 +693,67 @@ html{scroll-behavior:auto!important}
 .planning .lesson{white-space:normal}
 .planning .planSide{grid-template-columns:100%}
 
+</style><style>.planning .planGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start}
+.planning .planGrid.folded{grid-template-columns:minmax(0,790px);justify-content:center}
+.folded .planSide{display:none}
+.sideTabs,.coachChips,.boardTools{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.sideTabs{padding:5px;background:white;border-radius:21px}
+.sideTabs button,.coachChips button,.boardTools button,.foldButton{background:transparent;color:#295063;border:none;border-radius:22px;padding:10px 13px;font-size:14px;font-weight:550}
+.foldButton,.coachChips button,.boardTools button{background:#eef7fb}
+.foldButton{background:white}
+.sideTabs button[aria-pressed=true],.boardTools button[aria-pressed=true]{background:#0a7697;color:white}
+.boardTools{margin:8px 0}
+.boardTools button,.coachChips button{font-size:13px;padding:8px 12px}
+.pieces{padding:6px 2px 6px 58px;touch-action:none;user-select:none}
+.block{position:relative;--h:calc(var(--duration)*2.7px);height:max(57px,var(--h));margin-bottom:4px}
+.block time{position:absolute;left:-57px;top:9px;font:13px var(--mono);color:#427082}
+.piece{position:relative;height:100%;width:100%;display:flex;align-items:center;gap:13px;padding:4px 46px 4px 13px;border:none;border-radius:15px;background:var(--paper);color:#16394a;cursor:grab;text-align:left;touch-action:none}
+.block:not(:first-child) .piece{mask-image:radial-gradient(circle at 69% 0,transparent 0 13px,black 14px)}
+.block:not(:last-child):after{content:"";width:22px;height:22px;background:var(--paper);border-radius:50%;position:absolute;top:calc(100% - 9px);left:calc(69% - 11px);pointer-events:none;z-index:2}
+.chosen .piece{box-shadow:inset 4px 0 var(--ink)}
+.block.chosen time{font-weight:bold;color:#0b4056}
+.block .character{width:38px;flex:none;display:grid;place-items:center;font-size:24px}
+.character .pj{width:36px;height:36px;object-fit:contain}
+.copy{display:grid;min-width:0;gap:3px;flex:1;font-size:15px}
+.copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.length{font:12px var(--mono);white-space:nowrap}.length b{color:#b55a13}
+.grip{position:absolute;right:0;bottom:0;border:none;background:transparent;color:#375768;cursor:ns-resize;width:42px;height:100%;touch-action:none}
+.grip:after{content:'↕';font-size:18px}
+.block.flying,.block.flying *{pointer-events:none!important;z-index:10}
+.flying{filter:drop-shadow(0 6px 10px #23465330)}
+.dropHere .piece,.piece:focus-visible{outline:2px dashed #187aa0;outline-offset:1px}
+#inkLasso{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:900}
+.coachLine,#coachForm{display:flex;align-items:center;gap:13px;margin-bottom:9px}
+.coachLine p{margin:4px 0;font-size:14px}
+#coachForm input{flex:1;min-width:0;border:1px solid #c7dee9;border-radius:22px;background:white;padding:11px 15px;color:inherit}
+#coachForm .btn{margin:0}
+.planning .coach{padding:15px 20px}
+.previewRow,.peerRow,.variant{display:block;width:100%;padding:14px;border:none;border-radius:15px;background:#eff7fb;text-align:left;color:inherit;margin:12px 0;line-height:1.5}
+.match,.variant:hover{background:#dbf3e5}
+.forecast [data-goal]{cursor:pointer;touch-action:none}
+.forecast [data-goal]:hover .halo,.forecast [aria-pressed=true] .halo{stroke:#103e51}
+#companion{width:100%;padding:10px;border-radius:14px;background:#eaf6fb;border:none;font-size:16px}
+.planning .planSide{gap:10px}
+.planning .planTitle h2{margin:0}
+.planSide>section h2{margin-top:7px}
+@media(max-width:1050px){.planning .card{padding:14px}.piece{gap:5px;padding-left:6px}.piece .length{font-size:11px}.sideTabs button{padding:9px 8px;font-size:12px}.planning .planGrid{gap:10px}.piece .copy small{max-width:140px}}
+@media(max-width:760px){.planning .planGrid{grid-template-columns:100%}.piece .copy small{max-width:100px}.planSide{scroll-margin-top:5px}}
+
+.planning .planGrid{margin-top:9px}
+.planning .planGrid>section.card{padding:14px 19px}
+.planning .confirmPlan{margin-top:10px}
+.planning .boardTools{margin:3px 0}
+.block{height:max(44px,calc(var(--duration)*2.34px))}
+.block:not(:first-child) .piece{mask-image:radial-gradient(circle at 69% 0,transparent 0 16px,black 17px)}
+.block:not(:last-child):after{width:28px;height:28px;bottom:-16px;top:auto;left:calc(69% - 14px)}
+.block time{top:13px}
+.piece .length{padding-left:5px}
+.copy{max-width:58%}
+.piece .length{margin-left:auto}
+.grip:after{content:'≡';font-size:20px}
+.forecast .canopy{margin:10px 0}
+@media(max-width:1050px){.copy{max-width:43%}.planning .planGrid>section.card{padding:12px}.piece .character{width:26px}.character .pj{width:25px;height:25px}.copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.piece{padding-right:32px}.grip{width:30px}}
+@media(max-width:1080px){#coachForm{flex-wrap:wrap}#coachForm input{flex-basis:100%}}
 </style></head>
 <body><div id="topicTip" role="tooltip" hidden></div><div id="splash" class="splash" role="status" aria-label="Cargando Miseño"><div class="splash-logo"><img src="img/logo.webp" alt=""><span>Miseño</span><small>Espacio docente</small></div></div><a class="skip" href="#main">Ir al contenido</a><div class="app"><header class="sidebar"><nav aria-label="Navegación principal" id="nav"></nav></header><div class="workspace"><main id="main" tabindex="-1"></main></div></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog><div id="toast" class="toast" hidden role="status"></div>
 <script>
@@ -779,7 +840,7 @@ function matchesRank(n){return rankFilter==='all'||(rankFilter==='seen'?n.rank>0
 function treeLegend(){
  return `<div class="rankKey">${ranks.map((r,i)=>`<span><i class="rk${i}"></i>${r}</span>`).join('')}<span>◆ Mínimo</span></div>`
 }
-function branches(nodes,interactive){
+function branches(nodes,interactive,project=false){
  let wood='',dots='';
  subjects.forEach((m,j)=>{
   const x=86+j*158,b=402+(j-2)*24,y=78+Math.abs(j-2)*22,color=inks[j];
@@ -797,11 +858,11 @@ function branches(nodes,interactive){
     const from=Math.min(247,Y+40);
     wood+=`<path d="M${x} ${from} Q${x+sign*19} ${from-4} ${X} ${Y}" stroke="${color}" stroke-width="3" fill="none"/>`
    }
-   if(interactive&&!matchesRank(n))return;
-   const chosen=interactive&&n.key===leafSel;
+   if(interactive&&!project&&!matchesRank(n))return;
+   const chosen=project?picked.includes(n.key):interactive&&n.key===leafSel;
    const label=n.name+' · '+ranks[n.rank];
-   dots+=`<g transform="translate(${X} ${Y})" style="color:${color}" ${interactive?`class="topic" tabindex="0" role="button" data-topic="${n.key}" aria-label="${esc(label)}" aria-pressed="${chosen}"`:''}>
-   <circle r="19" fill="transparent"/><circle class="halo" r="16" fill="none" stroke-width="2"/>
+   dots+=`<g transform="translate(${X} ${Y})" style="color:${color}" ${project?`tabindex="0" role="button" data-goal="${n.key}" aria-label="${esc(label)}" aria-pressed="${chosen}"`:interactive?`class="topic" tabindex="0" role="button" data-topic="${n.key}" aria-label="${esc(label)}" aria-pressed="${chosen}"`:''}>
+   <circle r="19" fill="transparent"/><circle class="halo" r="16" fill="none" stroke-width="2"/>${project&&planFor().rows.some(r=>mapped(r).includes(n.key))?`<circle r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 4"/>`:''}
    <g transform="rotate(${n.root?45:0})"><rect x="-10" y="-10" width="20" height="20" rx="${n.root?2:10}" fill="white" stroke="currentColor" stroke-width="2"/>
    <rect x="-9" y="-9" width="18" height="18" rx="${n.root?1:9}" fill="currentColor" opacity="${[0,.23,.58,1,1][n.rank]}"/></g>
    ${n.rank===4?'<path d="M-5 0l4 4 6-8" stroke="white" stroke-width="2.6" fill="none"/>':''}</g>`
@@ -887,7 +948,7 @@ function title(a,b,extra=''){return `<div class="heading"><h1 id="page-title" ta
 function pupil(id=student){return pupils.find(p=>p.id===id)||pupils[0]}
 function avatar(p){return `<span class="avatar" data-tono="${tone(p.subject)}" aria-hidden="true">${p.initial}</span>`}
 function status(p){if(p.id==='tomi')return state.review?'En revisión':state.started?'En atención':p.status;if(p.id==='joaquin'&&state.academic)return 'Intervención realizada';return p.status}
-function openPupil(id){slotIndex=1;student=id;page='paths';leafSel=null;render(true)}
+function openPupil(id){resetBoard();slotIndex=1;student=id;page='paths';leafSel=null;render(true)}
 function attentionItems(){const items=[{id:'tomi',from:'numi',title:'Dificultad persistente · Revisar adaptación',label:state.review?'En revisión':state.started?'En atención':'Pendiente',done:state.review},{id:'joaquin',from:'numi',title:'Numi pide acompañamiento presencial con fracciones',label:state.academic?'Intervención realizada':'Pendiente',done:state.academic}];pupils.filter(p=>p.status==='Necesita acompañamiento'&&!items.some(i=>i.id===p.id)).forEach(p=>{const pr=profe(p.subject);items.push({id:p.id,from:pr?pr.p:'guio',title:'Necesita acompañamiento · '+p.activity,label:state.notes.some(n=>n.student===p.id)?'Intervención realizada':'Pendiente',done:state.notes.some(n=>n.student===p.id)})});return items}
 const moodSamples={
  'Tomás':'Inquieto','Joaquín':'Frustrado','Benjamín':'Tranquilo','Nicolás':'Inquieto','Sofía':'Contenta','Bruno':'Tranquilo','Emma':'Contenta','Mateo':'Tranquilo','Lucía':'Contenta','Valentina':'Inquieta','Santino':'Contento','Catalina':'Tranquila','Isabella':'Contenta','Felipe':'Tranquilo','Olivia':'Contenta','Tomás P.':'Tranquilo','Mora':'Contenta','Dante':'Contento','Pilar':'Tranquila','Lautaro':'Contento'
@@ -1013,13 +1074,266 @@ function inputsFor(id){
  const mine=r=>r.student===id;
  return [...(state.chatRequests||[]).filter(mine),...(state.adjustments||[]).filter(mine).map(r=>({...r,text:r.theme+' · '+r.support})),...state.notes.filter(mine).filter(r=>!r.planning)].sort((a,b)=>a.date.localeCompare(b.date))
 }
+let folded=false;
+// Planificación manual. Ningún gesto cambia el recorrido confirmado.
+let pane='detail',marked=[],picked=[],peer='',lastMove=null,lasso=false,gesture=null;
+function resetBoard(){marked=[];picked=[];peer='';lastMove=null;lasso=false}
+function targets(){return marked.length?marked:[slotIndex]}
+const colors=['#fae1ed','#dcf4df','#ffe3e2','#eee4fb','#ffead7'];
+function piece(r,i,hour,q){
+ const j=subjects.indexOf(r.subject),active=targets().includes(i),pr=profe(r.subject);
+ return `<div class="block ${active?'chosen':''}" data-block="${i}" style="--paper:${colors[j]||'#e7f1f5'};--ink:${inks[j]||'#53829a'};--duration:${r.minutes}">
+ <time>${hour}</time><button class="piece" data-plan="pick" data-i="${i}" aria-pressed="${active}" aria-label="${esc(r.title)} · ${r.minutes} min">
+ <span class="character">${pr?pj(pr.p,'xs'):r.status==='Pausa'?'☼':pj('guio','xs')}</span>
+ <span class="copy"><b>${esc(r.subject)}</b><small>${esc(r.title)}</small></span>
+ <span class="length">${r.minutes} min${r.risk?' <b title="Decisión pendiente">●</b>':''}</span></button>
+ ${q.confirmed?'':`<button class="grip" title="Arrastrá para cambiar la duración" aria-label="Duración de ${esc(r.title)}" data-grip="${i}"></button>`}</div>`
+}
+function sideButton(id,label){return `<button data-pane="${id}" aria-pressed="${pane===id}">${label}</button>`}
+function toolsPanel(){
+ return `<div class="sideTabs">${[['detail','Actividad'],['tree','Árbol'],['compare','Comparar'],['variants','Alternativas'],['proof','Evidencias']].map(a=>sideButton(...a)).join('')}</div>`
+}
+function mapped(r){
+ if(r.keys)return r.keys;
+ const list=curriculum().filter(n=>n.m===r.subject);
+ const n=list.find(n=>n.focus&&r.main)||list.find(n=>n.g===grado(student)&&n.root);
+ return n?[n.key]:[]
+}
+function treePanel(q){
+ const nodes=curriculum(),selected=nodes.filter(n=>picked.includes(n.key));
+ const keys=q.rows.flatMap(mapped),now=targets().flatMap(i=>mapped(q.rows[i]));
+ let svg=branches(nodes,true,true);
+ const group=selected.length?selected:nodes.filter(n=>now.includes(n.key));
+ return `<div class="forecast"><h2>Objetivos de mañana</h2>
+ <p class="small muted">Anillo punteado · Objetivo previsto &nbsp; ● Nivel actual</p>
+ ${svg}
+ <p>${group.map(n=>`<span class="tag">${esc(n.name)}</span>`).join(' ')||'Sin contenido asociado'}</p>
+ <p class="small muted">${q.confirmed?'Vista del recorrido confirmado':'Tocá uno o varios nodos para combinarlos, o arrastrá uno a una pieza.'}</p>
+ ${!q.confirmed&&picked.length?'<button class="btn" data-board="integrate">Proponer actividad</button> <button class="btn secondary" data-board="clear">Limpiar</button>':''}</div>`
+}
+function comparePanel(q){
+ const others=pupils.filter(p=>p.id!==student);
+ if(!others.some(p=>p.id===peer))peer=others[0].id;
+ const list=planFor(peer).rows;
+ let t=510;
+ const period=times(q.rows,slotIndex);
+ return `<h2>Comparar con</h2><select id="companion">${others.map(p=>`<option value="${p.id}" ${peer===p.id?'selected':''}>${p.name}</option>`).join('')}</select>
+ <p class="small muted">En color, las actividades que coinciden con el bloque seleccionado de ${pupil().name}.</p>
+ ${list.map(r=>{let begin=t;t+=r.minutes;return `<p class="peerRow ${begin<period[1]&&t>period[0]?'match':''}">${atTime(begin)} – ${atTime(t)} &nbsp; ${esc(r.title)}</p>`}).join('')}
+ ${!q.confirmed?'<button class="btn" data-board="pair">Proponer trabajo en pareja</button>':''}`
+}
+function times(rows,i){const a=510+rows.slice(0,i).reduce((s,x)=>s+x.minutes,0);return [a,a+(rows[i]?.minutes||0)]}
+const optionsForGuio=[
+ ['Individual',20,'Resolvé la consigna paso a paso y comprobá el resultado.'],
+ ['En pareja',30,'Intercambien estrategias y expliquen juntos la solución.'],
+ ['Experimental',40,'Probá con objetos concretos y registrá lo que observaste.']
+];
+function extraPanel(q,r,d){
+ if(pane==='tree')return treePanel(q);
+ if(pane==='compare')return comparePanel(q);
+ if(pane==='variants')return `<h2>Otras maneras de trabajar</h2><p>${esc(r.title)}</p>${optionsForGuio.map(([name,min,desc],i)=>`<button data-variant="${i}" class="variant" ${q.confirmed?'disabled':''}><b>${name} · ${min} min</b><br>${desc}</button>`).join('')}`;
+ if(pane==='proof')return `<h2>Evidencias de hoy</h2><p>${esc(d.finding)}</p><p><b>Familia</b> · ${esc(d.family)}</p><p><b>${pupil().name}</b> · ${esc(d.child)}</p>${d.sessions.map(([dt,t,v])=>`<p class="peerRow"><b>${esc(dt)} · ${esc(t)}</b><br>${esc(v)}</p>`).join('')}${inputsFor(student).map(n=>`<p>${esc(n.text)}</p>`).join('')}<button class="btn" data-plan="result">Evaluar resultado de hoy</button>`;
+ return ''
+}
+function coach(q,r){
+ if(q.confirmed)return '';
+ return `<section class="card coach"><div class="coachLine">${pj('guio','s','habla')}<div><b>Guio · ${targets().length>1?targets().length+' actividades':esc(r.subject)}</b><p>${marked.length?'¿Qué cambiamos en la selección?':r.main?q.reason:'¿Querés cambiar el tiempo o probar otra estrategia?'}</p></div></div>
+ <form id="coachForm"><input required maxlength="250" aria-label="Indicación para Guio" placeholder="Ej. Usá material concreto"><button type="button" class="btn secondary" id="boardMic">Dictar</button><button class="btn">Proponer</button></form>
+ <div class="coachChips"><button data-board="less">−5 min</button><button data-board="more">+5 min</button><button data-board="simpler">Más fácil</button><button data-pane="compare">En pareja</button></div></section>`
+}
+function boardTools(q){
+ return `<div class="boardTools">${!q.confirmed?`<button data-board="lasso" aria-pressed="${lasso}">◌ ${lasso?'Cancelar lazo':'Lazo'}</button>${marked.length?'<button data-board="clear">Limpiar selección</button>':''}${lastMove?'<button data-board="undo">↶ Deshacer</button>':''}`:''}<button data-board="guide">Gestos</button></div>`
+}
+function selectBlocks(ids){
+ marked=ids;slotIndex=ids[0]??slotIndex;lasso=false;picked=[];pane='detail';render()
+}
+function applyBlocks(rows,index,text){
+ const q=planFor();if(q.confirmed)return;
+ lastMove={rows:q.rows,index:slotIndex};q.rows=rows;slotIndex=index;marked=[];picked=[];lasso=false;
+ recordPlan(text)
+}
+function previewBlocks(rows,text,index=slotIndex){
+ const q=planFor();if(q.confirmed)return;
+ const changes=rows.map((r,i)=>{
+ const old=q.rows[i],was=times(q.rows,i),after=times(rows,i);
+ if(JSON.stringify(old)===JSON.stringify(r)&&was[0]===after[0])return '';
+ return `<div class="previewRow"><b>${atTime(after[0])} · ${esc(r.title)}</b><p>${old.minutes!==r.minutes?old.minutes+' → ':''}${r.minutes} min · ${esc(r.support)}</p>${old.instruction!==r.instruction?`<p>${esc(r.instruction)}</p>`:''}</div>`
+ }).join('');
+ if(!changes)return toast('La jornada ya coincide con ese pedido.');
+ modal('Guio · Vista previa',`<p>${esc(text)}</p>${changes}<p>Fin de la jornada · ${atTime(times(rows,rows.length)[0])}</p><div class="planActs"><button id="useChange" class="btn">Aplicar al borrador</button><button class="btn secondary" data-action="close">Cancelar</button></div>`);
+ $('#useChange').onclick=()=>{$('#dialog').close();applyBlocks(rows,index,text)}
+}
+function suggest(kind,value){
+ const q=planFor(),rows=structuredClone(q.rows);
+ if(q.confirmed)return;
+ const ids=targets(),names=ids.map(i=>rows[i].title).join(' · ');
+ if(kind==='pair'){
+ if(ids.length>1)return toast("Elegí una sola actividad para coordinar horarios.");
+ const other=planFor(peer),period=times(rows,slotIndex);
+ const match=other.rows.find((x,i)=>{const [a,b]=times(other.rows,i);return a<=period[0]&&b>=period[1]&&x.status!=='Pausa'});
+ if(!match)return toast('Los horarios no coinciden. Probá otro bloque.');
+ value=pupil(peer).name
+ }
+ let message='';
+ for(const i of ids){
+ const r=rows[i];
+ if(r.status==='Pausa'&&!['delta','duration'].includes(kind))return toast('Elegí bloques de aprendizaje sin incluir el recreo.');
+ if(kind==='duration'||kind==='delta'){
+ r.minutes=Math.min(60,Math.max(5,kind==='duration'?value:r.minutes+value));message='Ajustar duración'
+ }else if(kind==='variant'){
+ const [mode,min,desc]=optionsForGuio[value];r.minutes=min;r.support=mode;r.instruction=desc+' '+r.instruction;message=mode
+ }else if(kind==='integrate'){
+ const group=curriculum().filter(n=>picked.includes(n.key));
+ if(!group.length)return;
+ r.keys=group.map(n=>n.key);r.subject=[...new Set(group.map(n=>n.m))].join(' + ');r.title=group.map(n=>n.name).join(' · ');
+ r.instruction=r.subject.includes('Gastronomía')&&r.subject.includes('Matemática')?'Adaptá una receta para seis personas y explicá cómo cambian las proporciones. Registrá los resultados.':'Creá una producción que conecte estos temas y explicá cada relación con un ejemplo.';
+ r.instruction+=' Contenidos: '+r.title;r.support='Proyecto guiado';message='Integrar contenidos'
+ }else{
+ r.support=kind==='pair'?'Propuesta en pareja con '+value:value;
+ r.instruction=r.support+'. '+r.instruction;message=r.support
+ }
+ if(r.status!=='Pausa'){r.risk=true;r.status='Guio'}
+ }
+ previewBlocks(rows,message+' · '+names+(kind==='pair'?' · Solo se propone en este recorrido. Revisá también el del compañero.':''))
+}
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='coachForm')return;e.preventDefault();
+ const value=e.target.querySelector('input').value.trim(),n=value.match(/(\d+)\s*min/i);
+ const partner=pupils.find(p=>p.id!==student&&value.toLowerCase().includes(p.name.toLowerCase()));
+ if(!value)return;
+ if(n)suggest('duration',+n[1]);
+ else if(partner){peer=partner.id;pane='compare';render();suggest('pair')}
+ else if(/pareja|acompañado|compañer/i.test(value)){pane='compare';render()}
+ else suggest('strategy',/fácil|facil/i.test(value)?'Dividir la consigna en pasos con un ejemplo resuelto':value)
+});
+document.addEventListener('change',e=>{if(e.target.id==='companion'){peer=e.target.value;render()}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-goal]');if(!b)return;
+ const {board,pane:view,variant,goal}=b.dataset;
+ if(view){pane=view;render();return}
+ if(goal){picked=picked.includes(goal)?picked.filter(v=>v!==goal):[...picked,goal];render();return}
+ if(variant!==undefined){suggest('variant',+variant);return}
+ if(!board)return;if(board==='fold'){folded=!folded;render();return}
+ if(board==='guide')return modal('Gestos del recorrido','<p class="previewRow">Tocá una pieza para verla. Mantenela para consultar el motivo. Arrastrala verticalmente para cambiar el orden o deslizala hacia un costado para ver alternativas.</p><p class="previewRow">Estirá o contraé el tirador de la derecha para cambiar los minutos. Con el lápiz, rodeá las piezas por su centro. Para usar el dedo, activá Lazo.</p><p class="previewRow">En Árbol, tocá varios contenidos o arrastrá un nodo a una pieza. Los cambios se guardan en el borrador hasta confirmar.</p>');
+ if(board==='clear'){marked=[];picked=[];lasso=false;render()}
+ if(board==='lasso'){lasso=!lasso;render()}
+ if(board==='undo'&&lastMove){const q=planFor();q.rows=lastMove.rows;slotIndex=lastMove.index;resetBoard();recordPlan('Se deshizo el último cambio de bloques')}
+ if(board==='more'||board==='less')suggest('delta',board==='more'?5:-5);
+ if(board==='simpler')suggest('strategy','Dividir la consigna en pasos con un ejemplo resuelto');
+ if(board==='pair'||board==='integrate')suggest(board)
+});
+
+var boardVoice;
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#boardMic'))return;
+ if(boardVoice){boardVoice.stop();return}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const field=$('#coachForm input'),mic=$('#boardMic');
+ if(!R)return toast('El dictado no está disponible en este navegador.');
+ const session=new R();boardVoice=session;
+ session.lang='es-AR';
+ session.onresult=ev=>{if(field.isConnected)field.value=ev.results[0][0].transcript};
+ session.onerror=()=>toast('No se pudo dictar. Revisá el permiso del micrófono o escribí la indicación.');
+ session.onend=()=>{if(boardVoice===session)boardVoice=null;mic.textContent='Dictar'};
+ try{session.start();mic.textContent='Detener'}catch{session.onend();session.onerror()}
+});
+document.addEventListener('pointerover',e=>{
+ const g=e.target.closest('[data-goal]');if(!g)return;
+ const t=$('#topicTip'),box=g.getBoundingClientRect();
+ t.textContent=g.getAttribute('aria-label');t.hidden=false;
+ t.style.left=Math.max(4,Math.min(innerWidth-t.offsetWidth-6,box.x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,box.top-t.offsetHeight-3)+'px'
+});
+
+function inside(x,y,path){
+ let yes=false;
+ for(let i=0,j=path.length-1;i<path.length;j=i++){
+ const [a,b]=path[i],[c,d]=path[j];
+ if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)yes=!yes
+ }
+ return yes
+}
+let ignoreClick=0;
+document.addEventListener('click',e=>{
+ if(performance.now()<ignoreClick&&e.detail&&e.target.closest('.pieces,[data-goal]')){e.stopImmediatePropagation();e.preventDefault()}
+},true);
+document.addEventListener('keydown',e=>{
+ const goal=e.target.closest('[data-goal]');
+ if(goal&&['Enter',' '].includes(e.key)){e.preventDefault();goal.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+ const el=e.target.closest('[data-grip]');if(el&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();selectBlocks([+el.dataset.grip]);suggest('delta',e.key==='ArrowUp'?-5:5)}
+});
+document.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||gesture||e.button!==0)return;
+ const el=e.target.closest('[data-goal],.piece,.grip,.pieces');if(!el)return;
+ const block=el.closest('.block'),index=Number(block?.dataset.block),goal=el.dataset.goal;
+ const draw=!el.matches(".grip")&&!goal&&!planFor().confirmed&&(lasso||e.pointerType==='pen'&&!el.matches('.grip'));
+ if(!block&&!goal&&!draw)return;
+ const g=gesture={index,goal,block,el,id:e.pointerId,x:e.clientX,y:e.clientY,path:[[e.clientX,e.clientY]],draw,resize:el.matches('.grip')};
+ if(block&&!draw&&!g.resize)g.timer=setTimeout(()=>{
+ if(gesture!==g)return;g.long=true;const r=planFor().rows[index];
+ modal('Guio · '+esc(r.title),`<p class="previewRow">${esc(r.reason||(r.main?planFor().reason:r.status==='Pausa'?'Una pausa entre actividades para descansar.':r.status==='Docente'?'Actividad diseñada por Clara.':'Práctica de continuidad con los apoyos previstos.'))}</p><p>${esc(r.instruction)}</p>`)
+ },560);
+ if(el.setPointerCapture)el.setPointerCapture(e.pointerId)
+});
+function hitPiece(x,y){
+ const el=document.elementFromPoint(x,y)?.closest('.block');return el?+el.dataset.block:-1
+}
+document.addEventListener('pointermove',e=>{
+ const g=gesture;if(!g||g.id!==e.pointerId||g.long)return;
+ const dx=e.clientX-g.x,dy=e.clientY-g.y;
+ if(!g.moved&&Math.hypot(dx,dy)<7)return;
+ clearTimeout(g.timer);g.moved=true;
+ if(g.draw){
+ if(!g.svg){g.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');g.svg.id='inkLasso';g.svg.innerHTML='<polyline fill="#44a5c526" stroke="#107ea2" stroke-width="2" stroke-dasharray="6 4"/>';document.body.append(g.svg)}
+ g.path.push([e.clientX,e.clientY]);g.svg.firstChild.setAttribute('points',g.path.join(' '));return
+ }
+ if(planFor().confirmed)return;
+ if(g.resize){
+ g.minutes=Math.max(5,Math.min(60,planFor().rows[g.index].minutes+5*Math.round(dy/12)));
+ g.block.style.setProperty('--duration',g.minutes);g.block.querySelector('.length').textContent=g.minutes+' min';return
+ }
+ if(!g.kind)g.kind=g.goal?'node':Math.abs(dx)>Math.abs(dy)?'swipe':'move';
+ if(g.block){g.block.style.transform=`translate(${g.kind==='swipe'?dx:0}px,${g.kind==='move'?dy:0}px)`;g.block.classList.add('flying')}
+ if(g.kind==='node'||g.kind==='move'){
+ const idx=hitPiece(e.clientX,e.clientY);
+ document.querySelectorAll('.dropHere').forEach(b=>b.classList.remove('dropHere'));
+ document.querySelector(`[data-block="${idx}"]`)?.classList.add('dropHere')
+ }
+});
+function endGesture(e){
+ const g=gesture;if(!g||g.id!==e.pointerId)return;
+ gesture=null;clearTimeout(g.timer);g.svg?.remove();
+ if(g.long||g.moved)ignoreClick=performance.now()+320;
+ if(g.long||!g.moved)return;
+ if(e.type==='pointercancel'||planFor().confirmed){render();return}
+ if(g.draw){
+ const ids=[...document.querySelectorAll('.block')].flatMap((b,i)=>{
+ const r=b.getBoundingClientRect();return inside(r.x+r.width/2,r.y+r.height/2,g.path)?[i]:[]
+ });
+ selectBlocks(ids);if(!ids.length)toast('Rodeá el centro de una o más piezas.');return
+ }
+ const idx=hitPiece(e.clientX,e.clientY),rows=structuredClone(planFor().rows);
+ marked=[];
+ if(g.resize){
+ rows[g.index].minutes=g.minutes;applyBlocks(rows,g.index,'Duración de '+rows[g.index].title+' · '+g.minutes+' min')
+ }else if(g.kind==='swipe'){
+ slotIndex=g.index;if(Math.abs(e.clientX-g.x)>38){pane='variants';folded=false}render()
+ }else if(g.kind==='node'&&idx>=0){
+ slotIndex=idx;picked=[...new Set([...picked,g.goal])];render();suggest('integrate')
+ }else if(idx>=0&&idx!==g.index&&g.kind==='move'){
+ const [item]=rows.splice(g.index,1);rows.splice(idx,0,item);applyBlocks(rows,idx,'Reordenar · '+item.title+' a las '+atTime(times(rows,idx)[0]))
+ }else render()
+}
+document.addEventListener('pointerup',endGesture);
+document.addEventListener('pointercancel',endGesture);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.pieces'))e.preventDefault()});
+
 function draftFor(id){
  const p=pupil(id),d=learningData[id],a=activityProposal(id);
  const row=(subject,title,minutes,instruction,support='Trabajo individual',risk=false)=>({subject,title,minutes,instruction,support,risk,status:'Guio'});
  const key=row(p.subject,id==='tomi'?'Fracciones con animales':a.title,20,a.instruction,a.support,['tomi','joaquin','sofia'].includes(id));
  return {seen:0,log:[],rows:[
  row('Lengua','Diario de lectura',35,'Elegí un texto breve y contá qué idea te interesó más.'),
- key,{...row('Pausa','Recreo',15,'Descanso libre.'),status:'Pausa'},
+ {...key,main:true},{...row('Pausa','Recreo',15,'Descanso libre.'),status:'Pausa'},
  row('Ciencias','Registro de la huerta',35,'Compará dos hojas y dibujá las diferencias.','Observación guiada'),
  row('Dibujo','Cuaderno de campo',30,'Representá una observación usando líneas y manchas.'),
  row('Cierre','Mi descubrimiento',15,'Registrá algo que aprendiste y una pregunta para mañana.')
@@ -1042,29 +1356,29 @@ function planView(){
  let start=510;
  const schedule=q.rows.map((x,i)=>{
  const hour=atTime(start);start+=x.minutes;
- return `<button class="lesson" data-plan="pick" data-i="${i}" aria-pressed="${i===slotIndex}"><time>${hour}</time><span><b>${esc(x.subject)}</b><small>${esc(x.title)}</small></span><span class="lessonState ${x.risk?'warn':''}">${x.risk?'Decidir':x.status==='Guio'?'✓ Prevista':esc(x.status)}</span></button>`
+ return piece(x,i,hour,q)
  }).join('');
  const btn=(id,s,c='secondary')=>`<button class="btn ${c}" data-plan="${id}">${s}</button>`;
  return `<div class="planning">
- <div class="planTitle"><h1>${p.name} <span>· Mañana, 11 nov</span></h1><span class="tag ${settled(student)?'green':'amber'}">${news.length?'Nueva evidencia':q.confirmed?'Confirmado por Clara':'Recorrido provisional'}</span></div>
+ <div class="planTitle"><h1>${p.name} <span>· Mañana, 11 nov</span></h1><button class="foldButton" data-board="fold">${folded?"Expandir espacio":"Contraer espacio"}</button><span class="tag ${settled(student)?'green':'amber'}">${news.length?'Nueva evidencia':q.confirmed?'Confirmado por Clara':'Recorrido provisional'}</span></div>
  ${q.approved&&!q.confirmed?`<details class="card"><summary>Ver última versión confirmada</summary>${q.approved.map(x=>`<p>${esc(x.title)} · ${x.minutes} min</p>`).join('')}</details>`:''}
  ${news.length?`<section class="card updates"><h3>Guio · Nueva sugerencia</h3><p>${esc(news[0].text)}</p><p>${esc(newLesson(news[0]).instruction)} <b>· 15 min antes del cierre</b></p>${btn('include','Incorporar al borrador','')} ${btn('dismiss','Rechazar sugerencia')}<p class="small muted">${news.length} por revisar. ${q.confirmed?'El recorrido confirmado se conserva hasta que apruebes los cambios.':''}</p></section>`:''}
- <div class="planGrid"><section class="card"><div class="planTitle"><h2>Recorrido de ${p.name}</h2>${!q.confirmed?btn('create','+ Crear actividad'):''}</div>
- ${schedule}
+ <div class="planGrid ${folded?'folded':''}"><section class="card"><div class="planTitle"><h2>Recorrido de ${p.name}</h2>${!q.confirmed?btn('create','+ Crear actividad'):''}</div>
+ ${boardTools(q)}<div class="pieces">${schedule}</div>
  <div class="planTitle"><small>Fin · ${atTime(start)}</small><small>${pending?pending+' por decidir':'Sin decisiones pendientes'}</small></div>
  ${q.confirmed?`<div class="planActs">${btn('reopen','Revisar recorrido')}${pupils.some(x=>!settled(x.id)&&x.id!==student)?btn('next','Siguiente pendiente',''):''}</div>`:`<button class="btn confirmPlan" data-plan="confirm" ${news.length?'disabled':''}>${pending?'Aceptar sugerencias y confirmar el recorrido':'Confirmar recorrido'} de ${p.name}</button>`}
  </section>
- <div class="planSide"><section class="card">
+ <div class="planSide">${toolsPanel()}${pane!=='detail'?`<section class="card">${extraPanel(q,r,d)}</section>`:`<section class="card">
  <div class="planTitle"><span class="tag ${r.risk?'amber':'blue'}">${r.risk?'Requiere tu decisión':esc(r.status==='Guio'?'Propuesta de Guio':r.status)}</span><small>${r.minutes} min</small></div>
  <h2>${esc(r.title)}</h2><p>${esc(r.instruction)}</p><p class="small muted">${esc(r.support)}</p>
- ${(r.reason||slotIndex===1)&&!['Anterior','Docente'].includes(r.status)?`<div class="planReason">${pj('guio','s','piensa')}<div><b>Por qué lo propone Guio</b><p>${esc(r.reason||q.reason)}</p></div></div>`:''}
+
  ${!q.confirmed&&r.status!=='Pausa'?`<div class="planActs">${r.risk||r.status==='Guio'?btn('accept','Aceptar',''):''}${btn('edit','Modificar')}${r.status==='Guio'?btn('reject','Rechazar','ghost'):''}</div>`:''}
  <details><summary>Evidencias y resultados de hoy</summary>
  <p><b>${p.name}</b> · ${esc(d.child)}</p><p><b>Familia</b> · ${esc(d.family)}</p>
  ${d.sessions.map(([date,name,res])=>`<p><b>${esc(date)} · ${esc(name)}</b><br>${esc(res)}</p>`).join('')}
  ${inputsFor(student).map(n=>`<p>Docente · ${esc(n.text)}</p>`).join('')}
  ${btn('result','Evaluar resultado de hoy')}</details>
- </section>
+ </section>`}${coach(q,r)}
  <section class="card assurance"><details><summary>✓ Guio respetó los parámetros autorizados</summary><p>Puede variar la estrategia, los ejemplos y los apoyos dentro de contenidos ya aprobados. Mantiene la dificultad y las pausas. Los cambios de prioridad o contenido quedan como sugerencias hasta que los apruebes.</p><small>Parámetros de la simulación · Clara</small></details>
  <details><summary>Historial de decisiones (${q.log.length})</summary>${q.log.map(x=>`<p>${esc(x)}</p>`).join('')||'<p>Sin decisiones registradas.</p>'}</details></section></div></div></div>`
 }
@@ -1118,7 +1432,7 @@ function planDialog(cmd){
  }else if(v.route==='keep'){
  if(r.added){q.rows.splice(slotIndex,1);slotIndex=1;msg+=' · Se mantiene el plan sin el bloque nuevo'}
  else{
- const prior=slotIndex===1?{title:old.activity,subject:old.subject,instruction:'Retomar la actividad de hoy con los mismos apoyos.',support:learningData[student].support}:draftFor(student).rows[slotIndex];
+ const prior=r.main?{title:old.activity,subject:old.subject,instruction:'Retomar la actividad de hoy con los mismos apoyos.',support:learningData[student].support}:r.original||r;
  Object.assign(r,prior,{risk:false,status:'Anterior'});msg+=' · Se conserva '+r.title
  }
  }else{
@@ -1127,17 +1441,18 @@ function planDialog(cmd){
  }
  }else{
  v.minutes=Number(v.minutes);v.status='Docente';v.risk=false;
- if(edit)q.rows[slotIndex]=v;else{slotIndex=q.rows.length-1;q.rows.splice(slotIndex,0,v)}
+ if(edit)q.rows[slotIndex]={...r,...v};else{slotIndex=q.rows.length-1;q.rows.splice(slotIndex,0,v)}
  msg=(edit?'Modificación de '+r.title:'Nueva actividad')+' · '+v.title+' · '+v.instruction+' · '+v.minutes+' min'
  }
- $('#dialog').close();recordPlan(msg)
+ resetBoard();$('#dialog').close();recordPlan(msg)
  }
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-plan]');if(!b)return;
  const cmd=b.dataset.plan,q=planFor(),r=q.rows[slotIndex];
- if(cmd==='watch'||cmd==='plan'){planning=cmd==='plan';slotIndex=1;render();return}
- if(cmd==='pick'){slotIndex=Number(b.dataset.i);render();if(innerWidth<850)$('.planSide').scrollIntoView({block:'start'});return}
+ if(cmd==='watch'||cmd==='plan'){resetBoard();pane='detail';planning=cmd==='plan';slotIndex=1;render();return}
+ if(cmd==='pick'){marked=[];picked=[];pane="detail";folded=false;slotIndex=Number(b.dataset.i);render();if(innerWidth<850)$('.planSide').scrollIntoView({block:'start'});return}
+ resetBoard();pane='detail';
  if(['reject','edit','create','result','dismiss'].includes(cmd)){planDialog(cmd);return}
  if(cmd==='include'){
  const lesson=newLesson(inputsFor(student)[q.seen++]);q.confirmed=false;slotIndex=q.rows.length-1;q.rows.splice(slotIndex,0,lesson);recordPlan('Nueva propuesta en revisión · '+lesson.title)
