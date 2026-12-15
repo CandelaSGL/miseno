@@ -489,7 +489,7 @@ dialog[open]{animation:aparece .22s ease both}
 </style>
 <style>
 .app{display:block}
-body .sidebar{position:fixed;top:auto;bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:99vw;height:auto;padding:7px;border:1px solid var(--linea);border-radius:26px;box-shadow:0 6px 26px #00395026}
+body .sidebar{position:fixed;top:auto;bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:99vw;height:auto;padding:7px;border:1.5px solid #82aec1;border-radius:26px;box-shadow:0 5px 18px #00395030}
 #nav{flex-direction:row;overflow:visible;align-items:center}
 #nav button{min-height:48px}
 #nav [data-guio]{border-radius:50%;margin:-18px 5px 0;background:#ffedac;padding:12px;border:0;box-shadow:none}
@@ -700,7 +700,20 @@ html{scroll-behavior:auto!important}
 .sideTabs{padding:5px;background:white;border-radius:21px}
 .sideTabs button,.coachChips button,.boardTools button,.foldButton{background:transparent;color:#295063;border:none;border-radius:22px;padding:10px 13px;font-size:14px;font-weight:550}
 .foldButton,.coachChips button,.boardTools button{background:#eef7fb}
-.foldButton{background:white}
+.planning .planGrid{position:relative}
+.planning .foldButton{position:absolute;right:5px;top:5px;z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;background:#e4f3f9;color:#155772}
+.foldButton:hover,.foldButton:focus-visible{background:#cce8f3}
+.planGrid.folded .foldButton{background:white;box-shadow:0 0 0 1px #98bdcb}
+.planGrid .sideTabs{padding-right:51px;min-height:50px}
+.planGrid .groupSummary h2{padding-right:40px}
+@media(min-width:761px) and (max-width:920px){.planning .planGrid.folded{padding-right:53px}}
+@media(max-width:760px){
+ .planning .foldButton{display:none}
+ .planning .planGrid.folded{grid-template-columns:100%}
+ .planning .folded .planSide{display:grid}
+ .planGrid .sideTabs{padding-right:5px}
+ .planGrid .groupSummary h2{padding-right:0}
+}
 .sideTabs button[aria-pressed=true],.boardTools button[aria-pressed=true]{background:#0a7697;color:white}
 .boardTools{margin:8px 0}
 .boardTools button,.coachChips button{font-size:13px;padding:8px 12px}
@@ -1134,7 +1147,7 @@ function multiHelp(){
  return `<div class="selectHelp"><b>${marked.length?marked.length+' en selección':'Seleccioná varias piezas'}</b> · Rodeá los puntos centrales con el dedo o el lápiz, o tocá las piezas una por una. <button data-board="done" ${!marked.length?'disabled':''}>Listo</button></div>`
 }
 function groupCard(q){
- return `<section class="card"><h2>${marked.length} actividades seleccionadas</h2><p>${marked.map(i=>esc(q.rows[i].title)).join(' · ')}</p><p class="small muted">Pedile a Guio un ajuste para todas. Podés revisar los cambios antes de aplicarlos.</p></section>`
+ return `<section class="card groupSummary"><h2>${marked.length} actividades seleccionadas</h2><p>${marked.map(i=>esc(q.rows[i].title)).join(' · ')}</p><p class="small muted">Pedile a Guio un ajuste para todas. Podés revisar los cambios antes de aplicarlos.</p></section>`
 }
 // Historial ilustrativo de las otras actividades del prototipo.
 const examplesByActivity={
@@ -1311,7 +1324,7 @@ document.addEventListener('click',e=>{
  if(view){pane=view;render();return}
  if(goal){picked=picked.includes(goal)?picked.filter(v=>v!==goal):[...picked,goal];render();return}
  if(variant!==undefined){suggest('variant',+variant);return}
- if(!board)return;if(board==='fold'){folded=!folded;render();return}
+ if(!board)return;if(board==='fold'){folded=!folded;render();$(".foldButton").focus({preventScroll:true});return}
  if(board==='guide')return modal('Gestos del recorrido','<p class="previewRow">Tocá una pieza para verla. Mantenela para consultar el motivo. Arrastrala verticalmente para cambiar el orden o deslizala hacia un costado para ver alternativas.</p><p class="previewRow">Tocá los minutos para sumar o quitar tiempo. También podés arrastrarlos hacia arriba o abajo. En Selección múltiple, tocá varias piezas y elegí Listo, o rodeá sus centros con el dedo o el lápiz.</p><p class="previewRow">En Árbol, tocá varios contenidos o arrastrá un nodo a una pieza. Los cambios se guardan en el borrador hasta confirmar.</p>');
  if(board==='clear'){marked=[];picked=[];lasso=false;render()}
  if(board==='lasso'){lasso=!lasso;marked=[];picked=[];pane='detail';folded=false;render()}
@@ -1447,6 +1460,11 @@ function modes(){
  ${planning?`<span class="small muted">${count} de ${pupils.length} confirmados · ${pupils.filter(p=>marker(p.id)==='attention').length} con decisiones pendientes</span>`:'<span class="small muted">Hoy · 10 nov</span>'}</div>`
 }
 function atTime(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function panelControl(){
+ const label=folded?'Maximizar panel':'Minimizar panel';
+ const path=folded?'M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6':'M4 10h6V4M14 4v6h6M20 14h-6v6M10 20v-6H4';
+ return `<button class="foldButton" data-board="fold" aria-label="${label}" title="${label}" aria-controls="planAside" aria-expanded="${!folded}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg></button>`
+}
 function planView(){
  const q=planFor(),p=pupil(),d=learningData[student],news=inputsFor(student).slice(q.seen);
  slotIndex=Math.min(slotIndex,q.rows.length-1);
@@ -1458,7 +1476,7 @@ function planView(){
  }).join('');
  const btn=(id,s,c='secondary')=>`<button class="btn ${c}" data-plan="${id}">${s}</button>`;
  return `<div class="planning">
- <div class="planTitle"><h1>${p.name} <span>· Mañana, 11 nov</span></h1><button class="foldButton" data-board="fold">${folded?"Mostrar panel lateral":"Ocultar panel lateral"}</button><span class="tag ${settled(student)?'green':'amber'}">${news.length?'Nueva evidencia':q.confirmed?'Confirmado por Clara':'Recorrido provisional'}</span></div>
+ <div class="planTitle"><h1>${p.name} <span>· Mañana, 11 nov</span></h1><span class="tag ${settled(student)?'green':'amber'}">${news.length?'Nueva evidencia':q.confirmed?'Confirmado por Clara':'Recorrido provisional'}</span></div>
  ${q.approved&&!q.confirmed?`<details class="card"><summary>Ver última versión confirmada</summary>${q.approved.map(x=>`<p>${esc(x.title)} · ${x.minutes} min</p>`).join('')}</details>`:''}
  ${news.length?`<section class="card updates"><h3>Guio · Nueva sugerencia</h3><p>${esc(news[0].text)}</p><p>${esc(newLesson(news[0]).instruction)} <b>· 15 min antes del cierre</b></p>${btn('include','Incorporar al borrador','')} ${btn('dismiss','Rechazar sugerencia')}<p class="small muted">${news.length} por revisar. ${q.confirmed?'El recorrido confirmado se conserva hasta que apruebes los cambios.':''}</p></section>`:''}
  <div class="planGrid ${folded?'folded':''}"><section class="card"><div class="planTitle"><h2>Recorrido de ${p.name}</h2>${!q.confirmed?btn('create','+ Crear actividad'):''}</div>
@@ -1466,7 +1484,7 @@ function planView(){
  <div class="planTitle"><small id="endTime">Fin · ${atTime(start)}</small><small>${pending?pending+' por decidir':'Sin decisiones pendientes'}</small></div>
  ${q.confirmed?`<div class="planActs">${btn('reopen','Revisar recorrido')}${pupils.some(x=>!settled(x.id)&&x.id!==student)?btn('next','Siguiente pendiente',''):''}</div>`:`<button class="btn confirmPlan" data-plan="confirm" ${news.length||lasso?'disabled':''}>${pending?'Aceptar sugerencias y confirmar el recorrido':'Confirmar recorrido'} de ${p.name}</button>`}
  </section>
- <div class="planSide">${marked.length>1?groupCard(q):`${toolsPanel()}${pane!=='detail'?`<section class="card">${extraPanel(q,r,d)}</section>`:`<section class="card">
+ ${panelControl()}<div class="planSide" id="planAside">${marked.length>1?groupCard(q):`${toolsPanel()}${pane!=='detail'?`<section class="card">${extraPanel(q,r,d)}</section>`:`<section class="card">
  <div class="planTitle"><span class="tag ${r.risk?'amber':'blue'}">${r.risk?'Requiere tu decisión':esc(r.status==='Guio'?'Propuesta de Guio':r.status)}</span><small>${r.minutes} min</small></div>
  <h2>${esc(r.title)}</h2><p>${esc(r.instruction)}</p><p class="small muted">${esc(r.support)}</p>
 
