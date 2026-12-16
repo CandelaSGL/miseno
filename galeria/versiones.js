@@ -196,5 +196,14 @@ const versiones = [
     "stage": "III.5 · v2",
     "number": "v22",
     "source": "https://github.com/CandelaSGL/miseno/blob/f87979f56752bfcd288034341d4a76ebc3708f19/index.html"
+  },
+  {
+    "id": "personalizados",
+    "title": "Dos árboles para cada alumno",
+    "description": "Historia y Geografía se incorporan al árbol del grado. Gastronomía, Dibujo, Música y Tecnología se exploran sin mínimos.",
+    "area": "Recorridos",
+    "stage": "III.3 · v3",
+    "number": "v23",
+    "source": "https://github.com/CandelaSGL/miseno/blob/966d2c40b4c3cd2be681cb917b43103cd1ac1f9b/index.html"
   }
 ];
