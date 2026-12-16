@@ -225,7 +225,12 @@ dd{margin:0;overflow-wrap:anywhere}
 .capsule-content textarea{min-height:80px}
 .next-activity{margin-bottom:20px;box-shadow:inset 0 0 0 2px var(--suave)}
 .next-activity h2{font-size:22px;margin-top:10px}
-.embedded-history{margin-top:20px}
+[data-tono="geografia"]{--s-fondo:#e0f5f7;--s-suave:#acdede;--s-nodo:#149a99;--s-boton:#086e73;--s-texto:#12424d}
+.treeModes{display:inline-flex;flex-wrap:wrap;padding:4px;gap:3px;border-radius:24px;background:#e8f6fc;margin:4px 0 12px}
+.treeModes button{background:transparent;color:#175368;border:0;border-radius:22px;min-height:42px;font-weight:600;font-size:15px;padding:8px 15px}
+.treeModes button[aria-pressed=true]{background:#087797;color:white}
+.treeModes button:hover{box-shadow:inset 0 0 0 2px #72bfd7}
+.projectScroll{overflow-x:auto}
 
 /* Evidencias y fuentes */
 .evidence{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
@@ -618,7 +623,12 @@ html{scroll-behavior:auto!important}
 .rankKey{font-size:12px;flex-wrap:wrap;justify-content:center;color:#385565;gap:7px 15px;margin-top:10px}
 .rankKey i{display:inline-block;vertical-align:middle;margin-right:5px;border-radius:50%;width:13px;height:13px;border:1.6px solid #276b85}
 .rk1{background:#cee0e8}.rk2{background:#7fa9bb}.rk3,.rk4{background:#276b85}.rk4:after{content:'✓';display:block;color:white;line-height:10px;font-size:10px}
-.treeTools{align-items:start;flex-wrap:wrap;justify-content:space-between}
+.treeTools .treeModes{margin:0}
+#studioForm fieldset{min-width:0;border:1px solid #bee6f6;border-radius:18px;margin:14px 0;padding:8px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+#studioForm legend{color:var(--boton);font-weight:600;padding:0 6px}
+#studioForm fieldset .check{align-items:center;margin:0;min-height:42px}
+@media(max-width:960px){.toast{bottom:94px;pointer-events:none}}
+.treeTools{align-items:center;flex-wrap:wrap;justify-content:space-between}
 .roots summary,#rankFilter{background:#eff7fa;color:#15465b;padding:10px 14px;font-size:14px;font-weight:600;border:none;border-radius:20px}
 .roots[open]{width:100%}.roots>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;font-size:13px}
 .roots button,.sessionLink{display:flex;background:transparent;color:inherit;border:0;border-bottom:1px solid #d9e8ef;padding:10px 0;text-align:left;width:100%;justify-content:space-between;font-size:14px}
@@ -632,7 +642,7 @@ html{scroll-behavior:auto!important}
 @media(max-width:1050px){.steps span:not(.currentStep):nth-child(n+6){display:none}.tabLine{flex-wrap:wrap}.tabLine>.btn{margin-left:auto}}
 @media(max-width:720px){.steps span:not(.currentStep){display:none}.studentsBar .teacher,.studentsBar .classHome{font-size:12px;padding:5px}.dayStrip{padding:9px}.tabLine{gap:2px}.steps .currentStep{font-size:11px}.studentsBar{gap:4px}}
 .studentsBar .portrait{min-height:34px;padding:0}
-.treeScroll svg{height:clamp(355px,calc(100dvh - 425px),570px)}
+.treeScroll svg{height:clamp(355px,calc(100dvh - 458px),570px)}
 .treeScroll{margin-top:8px}
 .nodeInfo .btn{max-width:100%;white-space:normal!important}
 #detail-panel .signals{margin-top:0}
@@ -840,7 +850,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.notes))s
 const pupils=[{id:'tomi',name:'Tomás',short:'Tomi',initial:'T',subject:'Matemática',activity:'Fracciones · Situaciones de fútbol',color:'#eee9fa',status:'Revisar adaptación'},{id:'joaquin',name:'Joaquín',short:'Joaquín',initial:'J',subject:'Matemática',activity:'Fracciones · Apoyo visual',color:'#e2eff4',status:'Necesita acompañamiento'},{id:'sofia',name:'Sofía',short:'Sofía',initial:'S',subject:'Ciencias',activity:'Las plantas · Proyecto de huerta',color:'#e0f1e8',status:'Actividad en curso'},{id:'bruno',name:'Bruno',short:'Bruno',initial:'B',subject:'Lengua',activity:'La arquera · Comprensión del cuento',color:'#f7e8df',status:'Actividad en curso'},{id:'emma',name:'Emma',short:'Emma',initial:'E',subject:'Historia',activity:'La colonia · Exploración guiada',color:'#e9e6f8',status:'Actividad en curso'},{id:'mateo',name:'Mateo',short:'Mateo',initial:'M',subject:'Ciencias',activity:'Las plantas · Observación',color:'#e0eee8',status:'Sin nuevos registros'}];
 
 // Materias: mismo tono y mismo profe que en la app del alumno.
-const SUBJ={'Matemática':{t:'mate',p:'numi',n:'Numi'},'Lengua':{t:'lengua',p:'otto',n:'Otto'},'Ciencias':{t:'ciencias',p:'fini',n:'Fini'},'Dibujo':{t:'dibujo',p:'dona',n:'Dona'},'Gastronomía':{t:'gastro',p:'rolo',n:'Rolo'},'Huerta':{t:'huerta',p:'fini',n:'Numi y Fini'},'Recreo':{t:'recreo'},'Historia':{t:'historia'},'Música':{t:'musica'},'Programación':{t:'progra'}};
+const SUBJ={'Matemática':{t:'mate',p:'numi',n:'Numi'},'Lengua':{t:'lengua',p:'otto',n:'Otto'},'Ciencias':{t:'ciencias',p:'fini',n:'Fini'},'Dibujo':{t:'dibujo',p:'dona',n:'Dona'},'Gastronomía':{t:'gastro',p:'rolo',n:'Rolo'},'Huerta':{t:'huerta',p:'fini',n:'Numi y Fini'},'Recreo':{t:'recreo'},'Historia':{t:'historia'},'Geografía':{t:'geografia'},'Música':{t:'musica'},'Tecnología':{t:'progra'}};
 
 function tone(subject){return (SUBJ[subject]||SUBJ[String(subject).split(' ')[0]]||{t:'neutro'}).t}
 function pj(name,size='s',mood='reposo'){return name?`<img class="pj pj-${size}" src="img/${name}-${mood==='reposo'?'reposo':mood}.webp" alt="" onerror="this.remove()">`:''}
@@ -873,23 +883,40 @@ const CURR={
 'Lengua':{fuente:'Common Core · Lengua',g:{1:[['RF.1','Decodificar palabras'],['RL.1','Contar un cuento con detalles'],['W.1','Escribir sobre un hecho'],['L.1','Mayúsculas y punto']],2:[['RF.2','Leer con fluidez'],['RL.2','La enseñanza de una fábula'],['W.2','Narrar en orden'],['L.2','Plurales y sustantivos colectivos']],3:[['RL.3','Personajes y sus motivos'],['RI.3','Idea principal de un texto'],['W.3','Opinar con razones'],['L.3','Tiempos verbales y ortografía']],4:[['RL.4','Tema de un relato'],['RI.4','Estructura de un texto informativo'],['W.4','Escribir un informe'],['L.4','Lenguaje figurado']],5:[['RL.5','Comparar puntos de vista'],['RI.5','Integrar varias fuentes'],['W.5','Argumentar con evidencias'],['L.5','Conectores y tiempos compuestos']],6:[['RL.6','La voz del narrador'],['RI.6','Evaluar un argumento'],['W.6','Citar evidencias'],['L.6','Registro formal e informal']]}},
 'Matemática':{fuente:'Common Core · Matemática',g:{1:[['1.OA','Sumar y restar hasta 20'],['1.NBT','Valor posicional hasta 120'],['1.MD','Medir longitudes y leer la hora'],['1.G','Figuras, mitades y cuartos']],2:[['2.OA','Problemas de suma y resta hasta 100'],['2.NBT','Números hasta 1000'],['2.MD','Medidas, dinero y hora'],['2.G','Partir figuras en partes iguales']],3:[['3.OA','Multiplicar y dividir hasta 100'],['3.NBT','Redondear y sumar hasta 1000'],['3.NF','Fracciones como números'],['3.MD','Área y perímetro']],4:[['4.OA','Múltiplos, divisores y patrones'],['4.NBT','Multiplicar y dividir con varias cifras'],['4.NF','Fracciones equivalentes y decimales'],['4.MD','Ángulos y conversión de medidas']],5:[['5.OA','Expresiones numéricas'],['5.NBT','Decimales hasta milésimos'],['5.NF','Sumar y multiplicar fracciones'],['5.MD','Volumen']],6:[['6.RP','Razones y proporciones'],['6.NS','Dividir fracciones y números negativos'],['6.EE','Expresiones y ecuaciones'],['6.SP','Estadística y variabilidad']]}},
 'Ciencias':{fuente:'NAP · Ciencias Naturales',g:{1:[['','Seres vivos y sus características'],['','Hábitos saludables'],['','Materiales y sus usos'],['','Empujar y tirar: acciones mecánicas']],2:[['','Seres vivos y ambiente'],['','Cambios del cuerpo y prevención'],['','Materiales y la luz'],['','Movimientos y trayectorias']],3:[['','Estructuras y funciones de los seres vivos'],['','Órganos del cuerpo e higiene'],['','Mezclas y cambios de materiales'],['','Sonido, calor y tiempo atmosférico']],4:[['','Ambientes aeroterrestres'],['','Adaptaciones al ambiente'],['','Terremotos y volcanes'],['','La Tierra en el cosmos']],5:[['','Ambientes acuáticos'],['','Nutrición en el cuerpo humano'],['','El agua como disolvente'],['','El ciclo del agua']],6:[['','Nutrición en los ecosistemas'],['','Combustión y corrosión'],['','Circuitos eléctricos simples'],['','Atmósfera y tiempo']]}},
+'Geografía':{fuente:'Propuesta Miseño · Geografía',g:{
+1:[['','Lugares cercanos'],['','Recorridos cotidianos'],['','El paisaje de la escuela']],
+2:[['','Paisajes rurales y urbanos'],['','Referencias espaciales'],['','Dibujar un plano']],
+3:[['','Orientarse en el plano del barrio'],['','Puntos cardinales'],['','Símbolos y referencias de un mapa']],
+4:[['','Provincias y regiones argentinas'],['','Mapas físicos y políticos'],['','Ríos y relieves']],
+5:[['','Climas de la Argentina'],['','Recursos y ambientes'],['','Escalas y distancias']],
+6:[['','América Latina en el mundo'],['','Distribución de la población'],['','Problemas ambientales regionales']]}},
 'Historia':{fuente:'NAP · Ciencias Sociales',g:{1:[['','Vida cotidiana en el pasado'],['','Instituciones de la comunidad'],['','Trabajos en el campo']],2:[['','Conflictos de la vida cotidiana de antes'],['','Transportes de antes y de ahora'],['','Desigualdad en el acceso a bienes']],3:[['','Procesos sociales y políticos del pasado'],['','Instituciones locales, provinciales y nacionales'],['','Circuitos productivos campo-ciudad']],4:[['','Pueblos originarios'],['','Conquista europea de América'],['','La sociedad colonial']],5:[['','Revolución de Mayo'],['','Guerras de independencia'],['','Proyectos de país en disputa']],6:[['','Organización del Estado nacional'],['','Modelo agroexportador'],['','Inmigración y sociedad aluvional']]}},
 'Dibujo':{fuente:'NAP · Artes Visuales',g:{1:[['','Color y forma'],['','Técnicas en plano y volumen'],['','Explorar con los sentidos']],2:[['','Lenguaje visual'],['','Herramientas no convencionales'],['','Imagen digital']],3:[['','Materiales y sus límites'],['','Imágenes en los medios'],['','Rasgos de la cultura local']],4:[['','Composición y encuadre'],['','Luz y sombra'],['','Dibujo de observación']],5:[['','Perspectiva y profundidad'],['','Historieta: imagen en secuencia'],['','Artistas argentinos']],6:[['','Proyecto personal'],['','Imagen y mensaje'],['','Muestra y curaduría']]}},
 'Música':{fuente:'NAP · Música',g:{1:[['','Sonidos del entorno'],['','Voz, cuerpo y movimiento'],['','Canciones a su medida']],2:[['','Sonidos en sucesión y simultaneidad'],['','Ritmos'],['','Canciones con acompañamiento']],3:[['','Tocar en grupo con roles'],['','Instrumentos propios'],['','Estilos y géneros']],4:[['','Pulso, acento y compás'],['','Melodía y altura'],['','Folklore argentino']],5:[['','Leer notación simple'],['','Instrumentos de la orquesta'],['','Arreglos grupales']],6:[['','Componer una canción'],['','Grabar y editar'],['','Músicas del mundo']]}},
-'Programación':{fuente:'NAP · Educación Digital, Programación y Robótica',g:{1:[['','Secuencias de instrucciones sin pantalla'],['','Cuidar los dispositivos']],2:[['','Algoritmos y patrones'],['','Dar consignas a un robot']],3:[['','Programar con bloques'],['','Repeticiones']],4:[['','Condicionales y eventos'],['','Ciudadanía digital']],5:[['','Variables y depuración'],['','Diseñar un juego']],6:[['','Robótica con sensores'],['','Datos y privacidad']]}},
+'Tecnología':{fuente:'NAP · Educación Digital, Programación y Robótica',g:{1:[['','Secuencias de instrucciones sin pantalla'],['','Cuidar los dispositivos']],2:[['','Algoritmos y patrones'],['','Dar consignas a un robot']],3:[['','Programar con bloques'],['','Repeticiones']],4:[['','Condicionales y eventos'],['','Ciudadanía digital']],5:[['','Variables y depuración'],['','Diseñar un juego']],6:[['','Robótica con sensores'],['','Datos y privacidad']]}},
 'Gastronomía':{fuente:'Propuesta Miseño · Gastronomía',g:{1:[['','Higiene en la cocina'],['','Frutas y verduras de estación']],2:[['','Seguir una receta'],['','Medir con tazas y cucharas']],3:[['','Fracciones en la receta'],['','De la huerta a la mesa']],4:[['','Grupos de alimentos'],['','Conservar los alimentos']],5:[['','Duplicar y dividir recetas'],['','Cocinas regionales']],6:[['','Planificar un menú con presupuesto'],['','Escribir un recetario']]}}};
-const NUCLEO=['Lengua','Matemática','Ciencias','Historia'],OPTATIVAS=['Dibujo','Música','Programación','Gastronomía'];
-// Optativas de cada chico: [materia, desde qué grado]. Joaquín, Sofía y Bruno, coherentes con la app del alumno.
-const OPT_BASE={tomi:[['Programación',2]],joaquin:[['Gastronomía',3]],sofia:[['Dibujo',1],['Gastronomía',3]],bruno:[['Música',1],['Gastronomía',4]]};
+// Los índices de las cinco primeras materias se conservan para proyectos ya guardados.
+const subjects=['Gastronomía','Ciencias','Matemática','Dibujo','Lengua','Historia','Geografía','Música','Tecnología'];
+const NUCLEO=['Historia','Ciencias','Matemática','Geografía','Lengua'];
+const OPTATIVAS=['Gastronomía','Dibujo','Música','Tecnología'];
+const treeSubjects=personal=>personal?OPTATIVAS:NUCLEO;
+let personalTree=false;
+function treeModes(){
+ return `<div class="treeModes" role="group" aria-label="Árbol de contenidos"><button type="button" data-tree-mode="grade" aria-pressed="${!personalTree}">Del grado</button><button type="button" data-tree-mode="personal" aria-pressed="${personalTree}">Personalizados</button></div>`
+}
+document.addEventListener('click',e=>{
+ const mode=e.target.closest('[data-tree-mode]')?.dataset.treeMode;
+ if(!mode)return;
+ personalTree=mode==='personal';rankFilter='all';leafSel=null;
+ if(planning)render();else $('#detail-panel').innerHTML=studentRecords();
+ document.querySelector('[data-tree-mode="'+mode+'"]')?.focus({preventScroll:true})
+});
 const REFUERZO={tomi:['3.NF','2.MD'],joaquin:['3.NF','2.G'],sofia:['RF.2','RL.3'],bruno:['4.NF']};
 const FOCO={tomi:'3.NF',joaquin:'3.NF',sofia:'Ciencias|3|0',bruno:'RL.5'};
 function hsh(t){return [...t].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)}
 function grado(id){return {8:3,9:4,10:5,11:6}[ficha(id).edad]||3}
-function optativas(id){if(OPT_BASE[id])return OPT_BASE[id];const h=hsh(id);const n=h%3;const out=[];for(let i=0;i<n;i++){const m=OPTATIVAS[(h>>>(i*3+1))%4];if(!out.some(o=>o[0]===m))out.push([m,1+((h>>>(i*2+5))%grado(id))])}return OPT_BASE[id]=out}
-function ramasDe(id){return [...NUCLEO,...optativas(id).map(o=>o[0])]}
 function leafKey(m,g,i){const c=CURR[m].g[g][i][0];return c||`${m}|${g}|${i}`}
-const subjects=['Gastronomía','Ciencias','Matemática','Dibujo','Lengua'];
-const inks=['#dc397f','#18964b','#ea424c','#9647b6','#ee792a'];
+const inks=['#dc397f','#18964b','#ea424c','#9647b6','#ee792a','#986036','#07868c','#b73d71','#5261be'];
 const ranks=['Inexplorado','Explorado','Conocido','Dominado','Masterizado'];
 let leafSel=null,rankFilter='all';
 function curriculum(studentId=student){
@@ -899,30 +926,35 @@ function curriculum(studentId=student){
   for(let g=year;g>=Math.max(1,year-2);g--){
    CURR[m].g[g].forEach(([,name],i)=>{
     const key=leafKey(m,g,i),seed=hsh(studentId+'-'+key),focus=FOCO[studentId]===key;
-    const root=g===year&&i<2;
+    const base=g===year&&i<2,root=base&&NUCLEO.includes(m);
     const rank=focus||(REFUERZO[studentId]||[]).includes(key)?1:g===year?seed%5:2+seed%3;
     const speed=['Pausada','Media','Rápida'][Math.floor(seed/13)%3];
     const efficiency=rank?Math.min(100,29+rank*15+Math.floor(seed/5)%14):0;
-    items.push({m,j,g,name,key,rank,root,focus,speed,efficiency})
+    items.push({m,j,g,name,key,rank,base,root,focus,speed,efficiency})
    })
   }
   return items
  })
 }
+function visibleTree(curriculumNodes=curriculum()){
+ return treeSubjects(personalTree).flatMap(m=>curriculumNodes.filter(n=>n.m===m))
+}
 function matchesRank(n){return rankFilter==='all'||(rankFilter==='seen'?n.rank>0:n.rank===Number(rankFilter))}
 function treeLegend(){
- return `<div class="rankKey">${ranks.map((r,i)=>`<span><i class="rk${i}"></i>${r}</span>`).join('')}<span>◆ Mínimo</span></div>`
+ return `<div class="rankKey">${ranks.map((r,i)=>`<span><i class="rk${i}"></i>${r}</span>`).join('')}${personalTree?'':'<span>◆ Mínimo</span>'}</div>`
 }
 function branches(nodes,interactive,project=false){
  let wood='',dots='';
- subjects.forEach((m,j)=>{
-  const x=86+j*158,b=402+(j-2)*24,y=78+Math.abs(j-2)*22,color=inks[j];
+ const names=treeSubjects(personalTree);
+ names.forEach((m,i)=>{
+  const j=subjects.indexOf(m),offset=i-(names.length-1)/2;
+  const x=402+offset*790/names.length,b=402+offset*24,y=78+Math.abs(offset)*22,color=inks[j];
   wood+=`<text x="${x}" y="${y-41}" text-anchor="middle" fill="${color}" font-weight="650" font-size="18">${m}</text>
   <path d="M${x} ${y-18} V248 C${x} 287 ${b} 288 ${b} 341 V350 C${b} 395 ${x} 371 ${x} 410" stroke="${color}" stroke-width="5" fill="none"/>`;
   let k=0;
   nodes.filter(n=>n.j===j).forEach(n=>{
    let X,Y;
-   if(n.root){
+   if(n.base){
     X=x+(k?35:-35);Y=450;
     wood+=`<path d="M${x} 410 Q${x} 440 ${X} ${Y}" stroke="${color}" fill="none" stroke-width="4"/>`;k++
    }else{
@@ -941,13 +973,13 @@ function branches(nodes,interactive,project=false){
    ${n.rank===4?'<path d="M-5 0l4 4 6-8" stroke="white" stroke-width="2.6" fill="none"/>':''}</g>`
   })
  })
- return `<svg class="canopy" viewBox="0 0 804 486" stroke-linecap="round" aria-label="Árbol de contenidos">${wood}${dots}</svg>`
+ return `<svg class="canopy" viewBox="0 0 804 486" stroke-linecap="round" aria-label="${personalTree?'Contenidos personalizados':'Árbol de contenidos del grado'}">${wood}${dots}</svg>`
 }
 function minimumPanel(nodes){
  const roots=nodes.filter(n=>n.root),done=xs=>xs.filter(n=>n.rank>=3).length;
  return `<details class="roots"><summary>Mínimos de ${grado(student)}º grado · ${done(roots)} de ${roots.length}</summary>
- <p>Se cuentan los contenidos dominados y masterizados.</p><div>${subjects.map((m,j)=>{
- const list=roots.filter(n=>n.j===j);
+ <p>Se cuentan los contenidos dominados y masterizados.</p><div>${NUCLEO.map(m=>{
+ const j=subjects.indexOf(m),list=roots.filter(n=>n.j===j);
  return `<div><b style="color:${inks[j]}">${m} · ${done(list)}/${list.length}</b>${list.map(n=>`<button data-root="${n.key}">${n.name}<br><small>${ranks[n.rank]}</small></button>`).join('')}</div>`
  }).join('')}</div></details>`
 }
@@ -959,21 +991,21 @@ function topicCard(n){
  <h2>${n.name}</h2><span class="tag">${ranks[n.rank]}</span>
  <p>${performanceText(n)}</p>
  ${Object.values(state.studio||{}).flatMap(x=>x.notes.filter(v=>v.id===student&&v.key===n.key).map(v=>`<p><b>${esc(x.name)}</b> · ${esc(v.text)}</p>`)).join('')} <h3>Actividades relacionadas</h3>
- ${n.focus?learningData[student].sessions.map(([date,title],i)=>`<button class="sessionLink" data-record="${i}">${esc(title)}<small>${date} ↗</small></button>`).join(''):`<p class="small muted">${n.rank?'Práctica':'Propuesta'}</p><p>${['Taller de cocina','Experimento guiado','Desafío con objetos','Taller visual','Lectura en parejas'][n.j]} · ${n.name.toLowerCase()}</p><p>Explicar con un ejemplo · ${n.name.toLowerCase()}</p>`}
+ ${n.focus?learningData[student].sessions.map(([date,title],i)=>`<button class="sessionLink" data-record="${i}">${esc(title)}<small>${date} ↗</small></button>`).join(''):`<p class="small muted">${n.rank?'Práctica':'Propuesta'}</p><p>${['Taller de cocina','Experimento guiado','Desafío con objetos','Taller visual','Lectura en parejas','Análisis de fuentes','Trabajo con mapas','Taller sonoro','Laboratorio digital'][n.j]} · ${n.name.toLowerCase()}</p><p>Explicar con un ejemplo · ${n.name.toLowerCase()}</p>`}
  <button class="btn" data-priority="${n.key}" ${requested?'disabled':''}>${requested?'Pedido registrado en Guio':n.rank?'Pedir refuerzo a Guio':'Pedir a Guio que lo inicie pronto'}</button>
  ${requested?'<button class="btn secondary" data-guio>Ver conversación</button>':''}
  <p class="small muted">Simulación · La eficiencia indica el porcentaje de consignas resueltas sin ayuda.</p></section>`
 }
 function learningView(){
- const nodes=curriculum(),visible=nodes.filter(matchesRank),chosen=visible.find(n=>n.key===leafSel)||visible.find(n=>n.focus)||visible[0];
+ const nodes=visibleTree(),visible=nodes.filter(matchesRank),chosen=visible.find(n=>n.key===leafSel)||visible.find(n=>n.focus)||visible[0];
  leafSel=chosen?.key;
- return `<div class="journeyPair learningView"><section class="card"><div class="treeTools">${minimumPanel(nodes)}<select aria-label="Filtrar contenidos" id="rankFilter">${[['all','Todos los niveles'],['seen','Ya explorados · todos'],...ranks.map((r,i)=>[String(i),r])].map(([v,t])=>`<option value="${v}" ${rankFilter===v?'selected':''}>${t}</option>`).join('')}</select></div>
+ return `<div class="journeyPair learningView"><section class="card"><div class="treeTools">${treeModes()}${personalTree?'<span class="small muted">Sin contenidos mínimos</span>':minimumPanel(nodes)}<select aria-label="Filtrar contenidos" id="rankFilter">${[['all','Todos los niveles'],['seen','Ya explorados · todos'],...ranks.map((r,i)=>[String(i),r])].map(([v,t])=>`<option value="${v}" ${rankFilter===v?'selected':''}>${t}</option>`).join('')}</select></div>
  <div class="treeScroll">${branches(nodes,true)}</div>${treeLegend()}</section><div id="nodePanel" aria-live="polite">${topicCard(chosen)}</div></div>`
 }
 function refreshTree(){
  $('#detail-panel').innerHTML=learningView()
 }
-document.addEventListener('change',e=>{if(e.target.id==='rankFilter'){rankFilter=e.target.value;refreshTree();$('#rankFilter').focus()}});
+document.addEventListener('change',e=>{if(e.target.id==='rankFilter'){rankFilter=e.target.value;refreshTree();queueMicrotask(()=>$('#rankFilter + button')?.focus({preventScroll:true}))}});
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-topic],[data-root],[data-priority]');if(!el)return;
  const {topic,root,priority}=el.dataset;
@@ -1043,7 +1075,7 @@ function today(p,compact=false){
  const start=582-p.minutes;
  const next=state.nextActivities?.[p.id];
  const planned=[
- ['Lengua','Lectura en parejas'],['Ciencias','Germinación de semillas'],['Matemática','Medir el cantero'],['Dibujo','Ilustrar el cuento'],['Historia','Armar una línea de tiempo']
+ ['Lengua','Lectura en parejas'],['Ciencias','Germinación de semillas'],['Matemática','Medir el cantero'],['Geografía','Orientarse en el plano del barrio'],['Historia','Armar una línea de tiempo']
  ];
  const [subject,task]=planned[(i+2)%5];
  const rows=[
@@ -1225,7 +1257,7 @@ document.addEventListener('click',e=>{
 let pane='detail',marked=[],picked=[],peer='',lastMove=null,lasso=false,gesture=null;
 function resetBoard(){marked=[];picked=[];peer='';lastMove=null;lasso=false}
 function targets(){return marked.length?marked:[slotIndex]}
-const colors=['#fae1ed','#dcf4df','#ffe3e2','#eee4fb','#ffead7'];
+const colors=['#fae1ed','#dcf4df','#ffe3e2','#eee4fb','#ffead7','#f6efe7','#d9f4f4','#fbe0eb','#e2e6ff'];
 function piece(r,i,hour,q){
  const j=subjects.indexOf(r.subject),active=(lasso?marked:targets()).includes(i),pr=profe(r.subject);
  return `<div class="block ${r.shared?"shared9":""} ${marked.includes(i)?"multi":""} ${active?'chosen':''}" data-block="${i}" style="--paper:${colors[j]||'#e7f1f5'};--ink:${inks[j]||'#53829a'};--duration:${r.minutes}">
@@ -1242,15 +1274,15 @@ function toolsPanel(){
 function mapped(r){
  if(r.keys)return r.keys;
  const list=curriculum().filter(n=>n.m===r.subject);
- const n=list.find(n=>n.focus&&r.main)||list.find(n=>n.g===grado(student)&&n.root);
+ const n=list.find(n=>n.focus&&r.main)||list.find(n=>n.base);
  return n?[n.key]:[]
 }
 function treePanel(q){
  const nodes=curriculum(),selected=nodes.filter(n=>picked.includes(n.key));
- const keys=q.rows.flatMap(mapped),now=targets().flatMap(i=>mapped(q.rows[i]));
- let svg=branches(nodes,true,true);
+ const now=targets().flatMap(i=>mapped(q.rows[i]));
+ let svg=branches(visibleTree(nodes),true,true);
  const group=selected.length?selected:nodes.filter(n=>now.includes(n.key));
- return `<div class="forecast"><h2>Objetivos de mañana</h2>
+ return `<div class="forecast"><h2>Objetivos de mañana</h2>${treeModes()}
  <p class="small muted">Anillo punteado · Objetivo previsto &nbsp; ● Nivel actual</p>
  ${svg}
  <p>${group.map(n=>`<span class="tag">${esc(n.name)}</span>`).join(' ')||'Sin contenido asociado'}</p>
@@ -1482,7 +1514,7 @@ function draftFor(id){
  row('Lengua','Diario de lectura',35,'Elegí un texto breve y contá qué idea te interesó más.'),
  {...key,main:true},{...row('Pausa','Recreo',15,'Descanso libre.'),status:'Pausa'},
  row('Ciencias','Registro de la huerta',35,'Compará dos hojas y dibujá las diferencias.','Observación guiada'),
- row('Dibujo','Cuaderno de campo',30,'Representá una observación usando líneas y manchas.'),
+ p.subject==='Geografía'?row('Historia','La escuela de antes',30,'Compará una foto de la escuela de antes con una actual.'):row('Geografía','El plano del barrio',30,'Señalá dos lugares en un plano y explicá cómo llegar de uno a otro.'),
  row('Cierre','Mi descubrimiento',15,'Registrá algo que aprendiste y una pregunta para mañana.')
  ],reason:d.finding}
 }
@@ -1542,7 +1574,7 @@ function newLesson(n){
  'Quedó pendiente':['Retomar la consigna','Continuar desde el último paso registrado antes de avanzar.','Acompañamiento breve']
  }[n.outcome];
  if(result)return {added:true,title:result[0],subject:pupil().subject,minutes:15,status:'Guio',risk:true,reason:n.text,support:result[2],instruction:pupil().activity+' · '+result[1]};
- return {added:true,title:topic?.name||'Revisión individual',subject:topic?.m||pupil().subject,minutes:15,status:'Guio',risk:true,reason:n.text,support:'Con acompañamiento docente',instruction:topic?(topic.rank?'Reforzar ':'Introducir ')+topic.name.toLowerCase()+' con un ejemplo concreto y una práctica breve.':'Revisar con '+pupil().name+' el último trabajo y ensayar otra forma de resolverlo.'}
+ return {added:true,...(topic?{keys:[topic.key]}:{}),title:topic?.name||'Revisión individual',subject:topic?.m||pupil().subject,minutes:15,status:'Guio',risk:true,reason:n.text,support:'Con acompañamiento docente',instruction:topic?(topic.rank?'Reforzar ':'Introducir ')+topic.name.toLowerCase()+' con un ejemplo concreto y una práctica breve.':'Revisar con '+pupil().name+' el último trabajo y ensayar otra forma de resolverlo.'}
 }
 function recordPlan(text){
  const q=planFor(),date=new Date().toISOString();
@@ -1639,7 +1671,7 @@ function studentRecords(){
  if(tab==='activities')return activitiesWithRecords();
  if(tab==='interventions')return interventionRecords()+`<section class="card signals"><h2>Contexto y seguimiento</h2>${d.observations.map(([date,text])=>`<p><b>${esc(date)}</b> · ${esc(text)}</p>`).join('')}${student==='tomi'?`<button class="btn secondary" data-action="review" ${state.review?'disabled':''}>${state.review?'En revisión':'Solicitar revisión'}</button>`:''}${(state.chatRequests||[]).filter(r=>r.student===student).map(r=>`<p>Pedido vía Guio · ${esc(r.text)}</p>`).join('')}${(state.adjustments||[]).filter(a=>a.student===student).map(a=>`<p>Propuesta docente · ${esc(a.theme)} · ${esc(a.support)}</p>`).join('')}</section>`;
  if(tab==='learning')return learningView();
- return `<div class="journeyPair"><div><section class="card"><div class="row"><h2>Árbol de contenidos · ${g}º grado</h2></div><button class="treePreview" data-tab="learning" aria-label="Explorar contenidos">${branches(curriculum(),false)}</button>${treeLegend()}</section></div>
+ return `<div class="journeyPair"><div><section class="card"><div class="row"><h2>Árbol de contenidos · ${g}º grado</h2></div>${treeModes()}<button class="treePreview" data-tab="learning" aria-label="Explorar contenidos">${branches(visibleTree(),false)}</button>${treeLegend()}</section></div>
 
  <div><section class="card signals"><div class="row"><h2>Recomendación</h2><button class="btn secondary" data-guio>Consultar a Guio</button></div><div class="guio-says">${pj('guio','s','piensa')}<p>${esc(d.finding)}</p></div><p>${esc(d.recommend)}</p>${recommendationActions()}</section></div></div>`
 }
@@ -1674,7 +1706,7 @@ const addedPupils=[
 ['lucia','Lucía','Lengua','Poesía · Rimas','Canciones y rimas','“Le gusta inventar canciones con su hermana”.','“Quiero escribir una canción”.','Reconoce rimas al escucharlas; necesita apoyo para producirlas por escrito.','Probar un banco de palabras y completar versos breves.'],
 ['benjamin','Benjamín','Matemática','Multiplicación · Grupos iguales','Construcciones','“Arma torres y cuenta cuántos bloques necesita”.','“¿Cuántos bloques hay en cuatro torres?”.','Agrupa objetos correctamente; todavía cuenta de uno en uno.','Usar construcciones repetidas para explorar sumas y multiplicaciones.'],
 ['valentina','Valentina','Ciencias','El agua · Cambios de estado','Agua y cocina','“Pregunta por el vapor cuando cocinamos”.','“¿El hielo también es agua?”.','Diferencia sólido y líquido; confunde evaporación con desaparición.','Observar hielo derritiéndose y representar el ciclo con dibujos.'],
-['santino','Santino','Historia','Mapas · El barrio','Recorridos del barrio','“Reconoce las calles del camino al colegio”.','“Quiero dibujar cómo llego a mi casa”.','Ubica referencias en un plano; necesita practicar la orientación.','Construir un mapa del barrio con puntos de referencia conocidos.'],
+['santino','Santino','Geografía','Mapas · El barrio','Recorridos del barrio','“Reconoce las calles del camino al colegio”.','“Quiero dibujar cómo llego a mi casa”.','Ubica referencias en un plano; necesita practicar la orientación.','Construir un mapa del barrio con puntos de referencia conocidos.'],
 ['catalina','Catalina','Lengua','Escritura · Descripciones','Animales y relatos','“Describe con detalle a los animales que ve”.','“Mi gato tiene manchas como nubes”.','Utiliza adjetivos variados; necesita revisar la puntuación.','Separar una descripción en frases y leerla en voz alta para marcar pausas.'],
 ['nicolas','Nicolás','Matemática','Medidas · Longitudes','Carreras y medidas','“Compara cuánto saltan sus juguetes”.','“Quiero medir mi salto”.','Compara longitudes; alterna unidades al registrar las medidas.','Medir saltos con la misma unidad y organizar los resultados en una tabla.'],
 
@@ -1696,7 +1728,7 @@ function selectInsight(next){insightTab=next;const capsule=$('.insight-capsule')
 function activityProposal(id=student){const d=learningData[id];return id==='joaquin'?{title:'Repartimos piezas en partes iguales',objective:'Reconocer que el denominador indica en cuántas partes iguales se divide el entero.',instruction:'Armá un entero con 12 piezas. Dividilo en 3 grupos iguales. Señalá un tercio y explicá qué indica el 3. Después repartí las mismas piezas en 4 grupos y compará un tercio con un cuarto.',duration:12,support:'12 piezas manipulables, barra de fracciones y preguntas guiadas.',reason:'En dos registros Joaquín confundió numerador y denominador. Las respuestas mejoraron al utilizar piezas y apoyos visuales.',slot:'Próximo bloque de Matemática'}:{title:'Práctica guiada · '+d.theme,objective:'Retomar el aspecto observado en '+pupil(id).subject+' con apoyo específico.',instruction:d.recommend,duration:15,support:d.support,reason:d.finding,slot:'Próximo bloque de '+pupil(id).subject}}
 function proposedActivityCard(){const proposal=activityProposal(),accepted=state.nextActivities?.[student];return `<section class="card next-activity"><div class="row"><div>${accepted?'<span class="tag green">Próxima actividad</span>':miseTag('Propuesta de Miseño')}<h2 style="margin-top:12px">${esc(accepted?accepted.title:proposal.title)}</h2></div><span class="small muted">${proposal.duration} min</span></div><p class="muted" style="margin-top:12px">${esc(proposal.objective)}</p>${accepted?`<p class="small muted" style="margin-top:12px">${esc(accepted.slot)} · Aceptada por Clara López<br>${esc(new Date(accepted.acceptedAt).toLocaleString('es-AR'))}</p>`:''}<div class="actions"><button class="btn secondary" data-action="preview-activity">${accepted?'Revisar próxima actividad':'Ver actividad sugerida'}</button></div></section>`}
 function recommendationActions(){return `<div class="actions"><button class="btn" data-action="preview-activity">${state.nextActivities?.[student]?'Ver próxima actividad':'Ver actividad sugerida'}</button><button class="btn secondary" data-action="check-activities">Revisar actividades</button></div><p class="small muted" style="margin-top:10px">${state.nextActivities?.[student]?'Aceptada por Clara López para el próximo bloque.':'Propuesta pendiente de decisión docente.'}</p>`}
-function activitiesWithRecords(){const d=learningData[student],reviewed=state.reviewedRecords?.[student]||[];return proposedActivityCard()+`<section class="card" style="margin-top:22px"><h2>Actividades realizadas</h2><div class="table-wrap"><table><thead><tr><th>Fecha y actividad</th><th>Resultado registrado</th><th>Apoyos</th><th>Detalle</th></tr></thead><tbody>${d.sessions.map(([date,name,result,support],i)=>`<tr><td>${date}<br>${esc(name)}</td><td>${esc(result)}</td><td>${esc(support)}</td><td><button class="ib" data-record="${i}" aria-label="Ver registro" data-tip="Ver registro">${icon('doc')}</button>${reviewed.includes(i)?'<span class="tag green">Consultado</span>':''}</td></tr>`).join('')}</tbody></table></div></section><section class="card embedded-history"><h2>Seguimiento de actividades</h2><div class="timeline">${d.sessions.map(([date,name,result,support])=>`<article class="event"><span class="small muted">${date} · ${esc(name)}</span><p>${esc(result)}</p><p class="small muted">Apoyo: ${esc(support)}</p></article>`).join('')}</div></section>`}
+function activitiesWithRecords(){const d=learningData[student],reviewed=state.reviewedRecords?.[student]||[];return proposedActivityCard()+`<section class="card" style="margin-top:22px"><h2>Actividades realizadas</h2><div class="table-wrap"><table><thead><tr><th>Fecha y actividad</th><th>Resultado registrado</th><th>Apoyos</th><th>Detalle</th></tr></thead><tbody>${d.sessions.map(([date,name,result,support],i)=>`<tr><td>${date}<br>${esc(name)}</td><td>${esc(result)}</td><td>${esc(support)}</td><td><button class="ib" data-record="${i}" aria-label="Ver registro" data-tip="Ver registro">${icon('doc')}</button>${reviewed.includes(i)?'<span class="tag green">Consultado</span>':''}</td></tr>`).join('')}</tbody></table></div></section>`}
 function showActivityRecord(index){const row=learningData[student].sessions[index];if(!row)return;state.reviewedRecords=state.reviewedRecords||{};state.reviewedRecords[student]=state.reviewedRecords[student]||[];if(!state.reviewedRecords[student].includes(index))state.reviewedRecords[student].push(index);persist();if(tab==='activities')selectJourneyTab('activities');let details;
 if(student==='joaquin'&&index===0)details='<h3 style="margin-top:20px">Consigna presentada</h3><p>Hay 12 piezas divididas en 3 grupos iguales. ¿Qué indica el 3 de la fracción 1/3?</p><h3 style="margin-top:20px">Respuesta del alumno</h3><p>“Las piezas que me quedo”. Confundió la cantidad de grupos con la parte seleccionada.</p><h3 style="margin-top:20px">Después del apoyo</h3><p>Al repartir las piezas presencialmente, reconoció los tres grupos. Todavía necesitó una pregunta guiada para explicar el denominador.</p>';
 else if(student==='joaquin'&&index===2)details='<h3 style="margin-top:20px">Consigna presentada</h3><p>Señalá una mitad en una barra dividida en dos partes iguales y explicá qué representa el 2.</p><h3 style="margin-top:20px">Respuesta del alumno</h3><p>Señaló una mitad, pero explicó el 2 como “lo que tomo”.</p><h3 style="margin-top:20px">Después del apoyo</h3><p>Identificó las dos partes al señalarlas. Necesitó acompañamiento para distinguirlas de la parte elegida.</p>';
@@ -1713,19 +1745,34 @@ document.addEventListener('submit',e=>{if(e.target.id!=='accept-activity-form')r
 
 // Project records are stored once; student histories reference the same event.
 let projectId='huerta',projectTab='teams',selectedTeam='h1';
-const projectDefinitions={huerta:{name:'El recetario de la huerta',subject:'Huerta',profes:['numi','fini'],goal:'Cultivar, cosechar y escribir entre todos un recetario con lo que da la huerta.',date:'Próxima sesión · 40 minutos',materials:'Semillas, tierra, recipientes, agua y hojas de registro.'},barrio:{name:'Un mapa de nuestro barrio',subject:'Historia y Matemática',profes:['numi'],goal:'Representar lugares y recorridos, comparar distancias y construir un mapa en equipo.',date:'Próxima sesión · 35 minutos',materials:'Plano base, fotografías, reglas y tarjetas de lugares.'}};
+const projectDefinitions={huerta:{name:'El recetario de la huerta',subject:'Huerta',profes:['numi','fini'],goal:'Cultivar, cosechar y escribir entre todos un recetario con lo que da la huerta.',date:'Próxima sesión · 40 minutos',materials:'Semillas, tierra, recipientes, agua y hojas de registro.'},barrio:{name:'Un mapa de nuestro barrio',subject:'Geografía y Matemática',profes:['numi'],goal:'Representar lugares y recorridos, comparar distancias y construir un mapa en equipo.',date:'Próxima sesión · 35 minutos',materials:'Plano base, fotografías, reglas y tarjetas de lugares.'}};
 function ensureProjects(){if(!state.projectGroups)state.projectGroups={huerta:[{id:'h1',name:'Semillas',members:['joaquin','sofia','bruno','lucia'],criterion:'Continuidad del equipo de huerta, con un espacio de lectura y registro compartido.'},{id:'h2',name:'Riego',members:['tomi','benjamin','mateo','nicolas'],criterion:'Observación, construcción y medidas en una tarea concreta.'},{id:'h3',name:'Observación',members:['emma','valentina'],criterion:'Preguntas de exploración y registro de los pasos de la actividad.'},{id:'h4',name:'Registro',members:['catalina','santino'],criterion:'Descripción, dibujo y organización del registro.'}],barrio:[{id:'b1',name:'Plazas',members:['joaquin','emma','santino'],criterion:'Explorar referencias y servicios del barrio.'},{id:'b2',name:'Recorridos',members:['tomi','bruno','nicolas'],criterion:'Combinar relatos, medidas e instrucciones de recorridos.'},{id:'b3',name:'Edificios',members:['sofia','benjamin','catalina'],criterion:'Construcción, formas y descripción de lugares.'},{id:'b4',name:'Naturaleza',members:['mateo','lucia','valentina'],criterion:'Investigar espacios verdes y producir un registro compartido.'}]};if(!state.projectEvents)state.projectEvents=[];if(!state.projectIncidents)state.projectIncidents=[{id:'turnos',project:'huerta',title:'Desacuerdo sobre el reparto de tareas',studentIds:['sofia','bruno'],source:'Docente · Clara López',date:'10 nov · Registro de aula',description:'Sofía y Bruno quisieron usar el mismo material y no acordaron quién registraba el riego. La actividad se interrumpió para conversar.',status:'open',recommendation:'Escuchar ambas versiones, acordar turnos de uso de materiales y rotar los roles durante la próxima sesión.'},{id:'materiales',project:'barrio',title:'Materiales compartidos entre equipos',studentIds:['santino','nicolas'],source:'Docente · Clara López',date:'10 nov · Registro de aula',description:'Dos equipos pidieron la misma regla al mismo tiempo. No quedó acordado cómo compartir el material.',status:'followup',recommendation:'Reunir a los representantes de ambos equipos, acordar un orden de uso y verificarlo al cierre.'}];}
 let inProject=false,shelf='active',moving='',treeKid='',treeKey='';
 const sections={overview:'Panorama',teams:'Equipos',follow:'Aprendizajes',coexist:'Convivencia'};
 const cohort=()=>pupils.filter(p=>grado(p.id)===3);
 function studioInit(){
  ensureProjects();
+ if(state.studio&&!state.extendedSubjects){
+  for(const [id,j] of [['barrio',6],['sonido',7],['agua',8]]){
+   const x=state.studio[id];
+   if(x&&!x.areas.includes(j))x.areas.unshift(j)
+  }
+  if(state.studio.barrio)state.studio.barrio.subject='Geografía y Matemática';
+  for(const [id,plan] of Object.entries(state.tomorrow||{})){
+   for(const r of plan.rows){
+    if(id==='santino'&&r.main&&r.subject==='Historia'&&!r.keys)r.subject='Geografía';
+    if(!plan.confirmed&&r.subject==='Dibujo'&&r.title==='Cuaderno de campo'&&!r.keys&&r.status==='Guio')
+     Object.assign(r,id==='santino'?{subject:'Historia',title:'La escuela de antes',instruction:'Compará una foto de la escuela de antes con una actual.'}:{subject:'Geografía',title:'El plano del barrio',instruction:'Señalá dos lugares en un plano y explicá cómo llegar de uno a otro.'})
+   }
+  }
+ }
+ state.extendedSubjects=true;
  if(!state.studio){
  state.studio={
  huerta:{...projectDefinitions.huerta,product:'Recetario ilustrado',days:12,stage:'Experimentación',source:'Clara',minutes:40,areas:[0,1,2,3,4]},
- barrio:{...projectDefinitions.barrio,product:'Mapa colaborativo',days:9,stage:'Investigación',source:'Guio',minutes:35,areas:[2,3,4]},
- sonido:{name:'¿Cómo suena la escuela?',goal:'Explorar sonidos cotidianos y componer una historia sonora.',product:'Audiocuento',days:7,minutes:30,areas:[1,4],source:'Lucía · Alumnos',status:'idea'},
- agua:{name:'Cada gota cuenta',goal:'Medir el agua de riego y diseñar una forma de aprovecharla mejor.',product:'Prototipo de riego',days:14,minutes:40,areas:[1,2,3],source:'Guio',status:'idea'}
+ barrio:{...projectDefinitions.barrio,product:'Mapa colaborativo',days:9,stage:'Investigación',source:'Guio',minutes:35,areas:[6,2,3,4]},
+ sonido:{name:'¿Cómo suena la escuela?',goal:'Explorar sonidos cotidianos y componer una historia sonora.',product:'Audiocuento',days:7,minutes:30,areas:[7,1,4],source:'Lucía · Alumnos',status:'idea'},
+ agua:{name:'Cada gota cuenta',goal:'Medir el agua de riego y diseñar una forma de aprovecharla mejor.',product:'Prototipo de riego',days:14,minutes:40,areas:[8,1,2,3],source:'Guio',status:'idea'}
  };
  state.previousTeams=structuredClone(state.projectGroups);
  for(const id of ['huerta','barrio'])for(const t of state.projectGroups[id])t.members=t.members.filter(k=>grado(k)===3);
@@ -1752,14 +1799,16 @@ function art(id){
   pen:'<path fill="#ffbd79" d="M5 43L9 30L34 5Q37 2 40 5L44 9Q46 12 43 15L18 40Z"/><path d="M9 30L18 40M29 10L39 20M5 43L10 41"/>',
   drop:'<path fill="#6fcdeb" d="M24 3Q8 23 8 29a16 16 0 0 0 32 0Q40 23 24 3Z"/><path d="M15 29Q15 36 22 37" stroke="white"/>',
   mic:'<rect x="16" y="4" width="16" height="25" rx="8" fill="#ea9ab6"/><path d="M10 21a14 14 0 0 0 28 0M24 35V44M17 44H31"/>',
+  history:'<path fill="#ffe7c9" d="M4 16L24 4L44 16ZM5 39H43V44H5Z"/><path d="M10 20V35M19 20V35M29 20V35M38 20V35"/>',
+  tech:'<rect x="5" y="6" width="38" height="29" rx="4" fill="#ced6ff"/><path d="M16 42H32M24 36V42M17 16L12 21L17 26M31 16L36 21L31 26M26 14L22 28"/>',
   sound:'<path d="M4 20v8m8-15v22m8-30v38m8-28v18m8-23v28m8-19v10" stroke-width="4"/>'
  };
  const groups={huerta:['sprout','book','pot'],barrio:['ruler','map','pen'],sonido:['sound','mic','book'],agua:['ruler','drop','sprout']};
- const keys=groups[id]||project.areas.map(i=>['pot','sprout','ruler','pen','book'][i]);
+ const keys=groups[id]||project.areas.map(i=>['pot','sprout','ruler','pen','book','history','map','sound','tech'][i]);
  const wash={huerta:'#dcf4df',barrio:'#e0f1fc',agua:'#d5f3fa',sonido:'#efe6fc'}[id]||colors[project.areas[0]];
  return `<span class="studioArt" style="background:${wash}"><svg viewBox="0 0 300 102" aria-hidden="true" fill="none" stroke="#13455a" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">${keys.map((key,i)=>{
-  const offset=i-(keys.length-1)/2,size=keys.length>3?1:offset===0?1.65:1.15;
-  return `<g transform="translate(${150+offset*(keys.length>3?56:79)} ${50+Math.abs(offset)*5}) rotate(${offset*10}) scale(${size}) translate(-24 -24)">${motifs[key]}</g>`
+  const offset=i-(keys.length-1)/2,size=keys.length>5?5/keys.length:keys.length>3?1:offset===0?1.65:1.15;
+  return `<g transform="translate(${150+offset*(keys.length>3?Math.min(56,280/keys.length):79)} ${50+Math.abs(offset)*5}) rotate(${offset*10}) scale(${size}) translate(-24 -24)">${motifs[key]}</g>`
  }).join('')}</svg><strong>${esc(project.product)}</strong></span>`
 }
 function openStudio(id,tab='overview'){
@@ -1808,7 +1857,7 @@ function studioForm(title,body,run,label='Guardar'){
 }
 function newStudio(){
  studioForm('Crear proyecto',`<label>Nombre<input required name="name" maxlength="72"></label><label>Propuesto por<select name="source"><option>Clara</option><option>Guio</option>${cohort().map(p=>`<option>${p.name} · Alumnos</option>`).join('')}</select></label><label>Pregunta u objetivo<textarea required name="goal" maxlength="400"></textarea></label><label>Producción esperada<input name="product" required maxlength="150" placeholder="Objeto, investigación, intervención…"></label><label>Duración en días · Hasta dos semanas<input required type="number" name="days" min="1" max="14" value="7"></label>
- <label>Disciplinas</label>${subjects.map((m,i)=>`<label class="check"><input type="checkbox" name="areas" value="${i}">${m}</label>`).join('')}`,(v,f)=>{
+ ${[NUCLEO,OPTATIVAS].map((group,k)=>`<fieldset><legend>${k?'Personalizados':'Materias del grado'}</legend>${group.map(m=>`<label class="check"><input type="checkbox" name="areas" value="${subjects.indexOf(m)}">${m}</label>`).join('')}</fieldset>`).join('')}`,(v,f)=>{
  const areas=f.getAll('areas').map(Number);if(!areas.length)return 'Elegí al menos una disciplina.';
  const id='p'+Date.now();state.studio[id]={...v,areas,status:'idea',minutes:30};studioInit();shelf='idea';openStudio(id)
  },'Guardar propuesta')
@@ -1867,13 +1916,13 @@ function groupTree(){
  const children=ids.filter(id=>goalFor(id).key===focus.key);
  return `<div class="duo"><section class="card"><h2>Árbol colectivo</h2><p>Tocá un contenido o un retrato para ver las conexiones.</p>
  <div class="kidList">${ids.map(id=>`<button data-linkkid="${id}" aria-pressed="${children.includes(id)}" title="${pupil(id).name}" aria-label="${pupil(id).name}">${face(id)}</button>`).join('')}</div>
- <svg viewBox="0 0 660 360" class="grove">${x.areas.map((j,k)=>{
+ <div class="projectScroll"><svg viewBox="0 0 660 360" class="grove" style="min-width:${x.areas.length*112}px">${x.areas.map((j,k)=>{
  const X=(k+.5)*660/x.areas.length,c=inks[j];
  return `<path d="M330 321 C330 235 ${X} 264 ${X} 182V65" stroke="${c}" stroke-width="4" fill="none"/><text x="${X}" y="30" fill="${c}">${subjects[j]}</text>${nodes.filter(n=>n.j===j).map((n,i)=>{
  const a=X+(i%2?32:-32),b=65+i*39,num=ids.filter(id=>goalFor(id).key===n.key).length;
  return `<path d="M${X} ${b+23}L${a} ${b}" stroke="${c}" stroke-width="3"/><g role="button" tabindex="0" data-branch="${n.key}" aria-label="${esc(n.name)}" transform="translate(${a} ${b})"><title>${esc(n.name)}</title><circle r="22" fill="none" stroke="${focus.key===n.key?'#103d53':'none'}" stroke-width="2"/><rect x="-15" y="-15" width="30" height="30" rx="${n.root?4:15}" transform="rotate(${n.root?45:0})" fill="${num?colors[j]:'white'}" stroke="${c}" stroke-width="2"/><text y="5">${num||'·'}</text></g>`
- }).join('')}`}).join('')}<text x="330" y="347">${ids.length} participantes</text></svg>
- <small>Los números indican participantes por objetivo. Los diamantes señalan contenidos mínimos.</small></section>
+ }).join('')}`}).join('')}<text x="330" y="347">${ids.length} participantes</text></svg></div>
+ <small>Los números indican participantes por objetivo. ${nodes.some(n=>n.root)?'Los diamantes señalan contenidos mínimos.':''}</small></section>
  <section class="card"><span class="tag">${focus.m}</span><h2>${esc(focus.name)}</h2>
  ${children.map(id=>`<div class="studioBar">${face(id)}<b>${pupil(id).name}</b><span>${esc(roleOf(id))}</span><button data-path9="${id}" class="pref">Ver árbol →</button></div>`).join('')||'<p>Sin asignaciones.</p>'}
  ${x.status==='active'?`<div class="planActs"><button class="btn" data-st="contribute">Vincular o registrar aporte</button></div>`:''}
@@ -1961,7 +2010,7 @@ document.addEventListener('click',e=>{
  }
  if(a.linkkid){treeKid=a.linkkid;treeKey=goalFor(treeKid).key;updateProjectPanel()}
  if(a.branch){treeKid='';treeKey=a.branch;updateProjectPanel()}
- if(a.path9){student=a.path9;page='paths';planning=false;render();leafSel=goalFor(student).key;rankFilter='all';selectJourneyTab('learning');window.scrollTo(0,0)}
+ if(a.path9){student=a.path9;page='paths';planning=false;render();leafSel=goalFor(student).key;personalTree=OPTATIVAS.includes(goalFor(student).m);rankFilter='all';selectJourneyTab('learning');window.scrollTo(0,0)}
  if(a.shared){openStudio(a.shared)}
 });
 
