@@ -27,6 +27,7 @@ entries = [
 ("miseno-iii-4-v3","historial","Planificación","Decidir con antecedentes","Cada actividad reúne registros de distintas fechas. La selección múltiple permite ajustar varias piezas a la vez.","[data-page=paths]|[data-plan=plan]|[data-pane=proof]"),
 ("miseno-iii-4-v4","panel","Planificación","Más espacio para planificar","Un control circular recoge el panel lateral en pantallas grandes. La barra inferior gana contraste.","[data-page=paths]|[data-plan=plan]"),
 ("miseno-iii-5-v1","proyectos","Proyectos","Aprender en equipo","El recetario de la huerta conecta los aportes de cada niño con el árbol colectivo y las sesiones compartidas.","[data-page=projects]|[data-studio=huerta]|[data-sec=follow]"),
+("miseno-iii-5-v2","portadas","Proyectos","Qué vamos a crear","Los símbolos y la producción esperada identifican cada proyecto. Los filtros y formularios comparten un menú táctil.","[data-page=projects]"),
 ]
 manifest=[]
 for i,(ref,key,area,name,desc,path) in enumerate(entries,1):

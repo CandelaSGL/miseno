@@ -187,5 +187,14 @@ const versiones = [
     "stage": "III.5 · v1",
     "number": "v21",
     "source": "https://github.com/CandelaSGL/miseno/blob/6d54d704c744c497c030aacf379c2ab7314efdef/index.html"
+  },
+  {
+    "id": "portadas",
+    "title": "Qué vamos a crear",
+    "description": "Los símbolos y la producción esperada identifican cada proyecto. Los filtros y formularios comparten un menú táctil.",
+    "area": "Proyectos",
+    "stage": "III.5 · v2",
+    "number": "v22",
+    "source": "https://github.com/CandelaSGL/miseno/blob/f87979f56752bfcd288034341d4a76ebc3708f19/index.html"
   }
 ];
