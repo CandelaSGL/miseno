@@ -806,7 +806,8 @@ html{scroll-behavior:auto!important}
 .studioTile,.boards article{border:none;border-radius:22px;background:white;text-align:left;padding:10px}
 .studioTile>div{padding:10px 14px}
 .studioTile:hover{box-shadow:0 4px 18px #22557720}
-.studioArt{background:var(--wash);width:100%;display:block;border-radius:16px;height:168px;margin-bottom:9px}
+.studioArt{display:grid;justify-items:center;align-content:center;gap:4px;border-radius:16px;min-height:154px;padding:10px 12px 16px;color:#15465b;text-align:center;font-size:16px}
+.studioArt svg{width:min(100%,280px)}
 .studio .portrait{width:36px;height:36px;display:inline-block;vertical-align:middle;border:2px solid white}
 .faces{gap:0;margin:9px 0}.faces .portrait+.portrait{margin-left:-9px}
 .studio .card{padding:20px;border-radius:22px;margin-bottom:14px}
@@ -1741,8 +1742,25 @@ function face(id){
  return `<span class="portrait" aria-hidden="true" style="background-position:${i%4*100/3}% ${Math.floor(i/4)*50}%"></span>`
 }
 function art(id){
- const pic=id==='huerta'?'<path d="M120 104V55M120 80Q72 79 68 39Q115 35 120 80M120 67Q128 21 171 30Q169 67 120 67" fill="#62af79"/><path d="M84 92H156L145 129H95Z" fill="#ea9469"/>':id==='barrio'?'<path d="M45 50L97 35L145 49L195 33V111L145 126L97 111L45 125Z" fill="#fffaf2"/><path d="M97 35V111M145 49V126" opacity=".3"/><path d="M62 91Q88 33 118 79T175 62" stroke-dasharray="4 7"/><circle cx="175" cy="62" r="10" fill="#fa827e"/>':'<path d="M63 46H177V113H63Z" fill="#fff"/><path d="M87 89V69M108 99V55M130 90V69M151 85V76" stroke-width="8"/>';
- return `<svg class="studioArt" viewBox="0 0 240 155" aria-hidden="true"><g stroke="#245563" fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="184" cy="42" r="22" fill="#ffda79" stroke="none"/>${pic}<path d="M32 55h14m-7-7v14m150 38h12m-6-6v12"/></g></svg>`
+ const project=state.studio[id];
+ const motifs={
+  sprout:'<path fill="#71cb95" d="M24 27Q5 27 5 10Q23 10 24 27Q24 5 43 5Q43 24 24 24V37"/><path fill="#f69b75" d="M11 31H37L33 43H15Z"/>',
+  book:'<path fill="#fff" d="M24 11Q14 5 3 9V39Q14 35 24 41Q34 35 45 39V9Q34 5 24 11V41"/><path d="M9 18l9 1m-9 6 9 1m12-7 9-1m-9 8 9-1"/>',
+  pot:'<path fill="#ffbc68" d="M8 21H40V34Q40 41 33 41H15Q8 41 8 34Z"/><path d="M3 26H8M40 26H45M6 16H42M20 15V11H28V15M15 8L14 4M33 8L34 4"/>',
+  map:'<path fill="#fff" d="M3 11L17 6L31 11L45 6V37L31 42L17 37L3 42Z"/><path d="M17 6V37M31 11V42" opacity=".35"/><path d="M8 30Q15 10 23 24T39 17" stroke-dasharray="2 4"/><circle cx="39" cy="17" r="4" fill="#ff826d"/>',
+  ruler:'<path fill="#ffda70" d="M3 31L31 3L45 17L17 45Z"/><path d="M10 25l5 5m1-11 3 3m3-9 5 5"/>',
+  pen:'<path fill="#ffbd79" d="M5 43L9 30L34 5Q37 2 40 5L44 9Q46 12 43 15L18 40Z"/><path d="M9 30L18 40M29 10L39 20M5 43L10 41"/>',
+  drop:'<path fill="#6fcdeb" d="M24 3Q8 23 8 29a16 16 0 0 0 32 0Q40 23 24 3Z"/><path d="M15 29Q15 36 22 37" stroke="white"/>',
+  mic:'<rect x="16" y="4" width="16" height="25" rx="8" fill="#ea9ab6"/><path d="M10 21a14 14 0 0 0 28 0M24 35V44M17 44H31"/>',
+  sound:'<path d="M4 20v8m8-15v22m8-30v38m8-28v18m8-23v28m8-19v10" stroke-width="4"/>'
+ };
+ const groups={huerta:['sprout','book','pot'],barrio:['ruler','map','pen'],sonido:['sound','mic','book'],agua:['ruler','drop','sprout']};
+ const keys=groups[id]||project.areas.map(i=>['pot','sprout','ruler','pen','book'][i]);
+ const wash={huerta:'#dcf4df',barrio:'#e0f1fc',agua:'#d5f3fa',sonido:'#efe6fc'}[id]||colors[project.areas[0]];
+ return `<span class="studioArt" style="background:${wash}"><svg viewBox="0 0 300 102" aria-hidden="true" fill="none" stroke="#13455a" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">${keys.map((key,i)=>{
+  const offset=i-(keys.length-1)/2,size=keys.length>3?1:offset===0?1.65:1.15;
+  return `<g transform="translate(${150+offset*(keys.length>3?56:79)} ${50+Math.abs(offset)*5}) rotate(${offset*10}) scale(${size}) translate(-24 -24)">${motifs[key]}</g>`
+ }).join('')}</svg><strong>${esc(project.product)}</strong></span>`
 }
 function openStudio(id,tab='overview'){
  projectId=id;inProject=true;projectTab=tab;selectedTeam=projectTeams()[0]?.id;moving=treeKid=treeKey='';page='projects';render(true)
@@ -1754,9 +1772,9 @@ function projects(){
  <div class="studioBar"><div class="tabs">${[['active','En curso'],['idea','Propuestas'],['done','Finalizados']].map(([id,name])=>`<button aria-selected="${shelf===id}" data-shelf="${id}">${name} · ${all.filter(([,v])=>v.status===id).length}</button>`).join('')}</div><span>Grupo A · 3º grado</span></div>
  <div class="shelf">${all.filter(([,v])=>v.status===shelf).map(([id,v])=>{
  const ids=people(id),pending=state.projectIncidents.filter(n=>n.project===id&&n.status==='open').length;
- return `<button data-studio="${id}" class="studioTile" style="--wash:${colors[v.areas[0]]}">${art(id)}
+ return `<button data-studio="${id}" class="studioTile">${art(id)}
  <div><span class="small muted">${esc(v.source)} · ${v.days} días</span><h2>${esc(v.name)}</h2><p>${esc(v.goal)}</p>
- <div class="studioBar"><span class="faces">${ids.slice(0,5).map(face).join('')}${ids.length>5?' +'+(ids.length-5):''}</span><span class="tag">${esc(v.status==='idea'?v.product:v.status==='done'?'Finalizado':v.stage)}</span></div>
+ <div class="studioBar"><span class="faces">${ids.slice(0,5).map(face).join('')}${ids.length>5?' +'+(ids.length-5):''}</span><span class="tag">${esc(v.status==='idea'?'Propuesta':v.status==='done'?'Finalizado':v.stage)}</span></div>
  ${pending?`<span class="tag amber">${pending} situación pendiente</span>`:''}</div></button>`
  }).join('')||'<p>Acá vas a encontrar los proyectos que cierres junto al grupo.</p>'}</div></div>`;
  return `<div class="studio"><button class="backStudio" data-st="home">← Todos los proyectos</button>
@@ -2090,6 +2108,132 @@ $('#dictate').onclick=async()=>{
   stopSpeech();err.textContent='No se pudo iniciar el dictado. Revisá el permiso del micrófono.';
  }finally{btn.disabled=false}
 };
+</script>
+<style>
+select[hidden]{display:none!important}
+button.pick{-webkit-tap-highlight-color:transparent;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;max-width:100%;padding:10px 15px;border:1.5px solid #a7d7e9;border-radius:17px;color:var(--texto);background:white;font:500 16px/1.3 var(--sans);text-align:left;overflow-wrap:anywhere}
+.pick::after{content:"";width:8px;height:8px;border:solid var(--boton);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+.pick[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.pick:hover,.pick[aria-expanded=true]{border-color:var(--boton)}
+label .pick{width:100%;margin-top:6px}
+#guio .pick{flex:1 1 170px;margin:0}
+.controls .pick{flex:1 1 192px;border-radius:25px}
+.pickList{position:fixed;inset:auto;margin:0;box-sizing:border-box;background:white;color:var(--texto);font:500 16px/1.3 var(--sans);padding:6px;border:1px solid #b4dcea;border-radius:20px;box-shadow:0 10px 32px #08374a24;overflow:auto;overscroll-behavior:contain;z-index:10000}
+.pickList [role=option]{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:9px 12px;border-radius:14px;overflow-wrap:anywhere}
+.pickList [aria-selected=true]{color:#076986;background:#def3fa;font-weight:600}
+.pickList [aria-selected=true]::after{content:"✓"}
+.pickList .active,.pickList [role=option]:hover{outline:2px solid #63b2cd;outline-offset:-2px}
+.pickList [aria-disabled=true]{opacity:.5;cursor:default}
+</style>
+<script>
+// El select conserva los valores, la serialización y los eventos de cada formulario.
+(()=>{
+ let open,serial=0;
+ function close(){
+  if(!open)return;
+  const {button,list,events}=open;
+  open=null;events.abort();list.remove();
+  button.setAttribute('aria-expanded','false');
+  button.removeAttribute('aria-activedescendant');
+  button.removeAttribute('aria-controls');
+ }
+ function show(select,button){
+  close();
+  const list=document.createElement('div'),events=new AbortController(),{signal}=events;
+  const host=select.closest('dialog')||document.body;
+  list.className='pickList';list.id='choices-'+(++serial);
+  list.setAttribute('role','listbox');list.setAttribute('aria-label',button.dataset.label);
+  if(list.showPopover)list.popover='manual';
+  let index=select.selectedIndex,query='',last=0;
+  const options=Array.from(select.options,(o,i)=>{
+   const row=document.createElement('div');
+   row.textContent=o.label;row.id=list.id+'-'+i;
+   row.setAttribute('role','option');row.setAttribute('aria-selected',o.selected);
+   row.setAttribute('aria-disabled',o.disabled);
+   row.onclick=()=>choose(i);list.append(row);return row;
+  });
+  host.append(list);list.showPopover?.();
+  open={button,list,events};
+  button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls',list.id);
+  function position(){
+   const r=button.getBoundingClientRect(),w=Math.min(innerWidth-24,Math.max(215,r.width));
+   list.style.width=w+'px';
+   const below=innerHeight-r.bottom-18,above=r.top-18,up=below<Math.min(260,list.scrollHeight)&&above>below;
+   list.style.maxHeight=Math.min(330,Math.max(60,up?above:below))+'px';
+   list.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px';
+   list.style.top=(up?r.top-list.offsetHeight-6:r.bottom+6)+'px';
+  }
+  function mark(i){
+   if(!options[i])return;
+   options[index]?.classList.remove('active');index=i;
+   const row=options[i];row.classList.add('active');
+   button.setAttribute('aria-activedescendant',row.id);
+   if(row.offsetTop<list.scrollTop)list.scrollTop=row.offsetTop;
+   if(row.offsetTop+row.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=row.offsetTop+row.offsetHeight-list.clientHeight;
+  }
+  function choose(i){
+   if(!select.options[i]||select.options[i].disabled)return;
+   close();button.focus({preventScroll:true});
+   if(select.selectedIndex===i)return;
+   select.selectedIndex=i;
+   for(const name of ['input','change'])select.dispatchEvent(new Event(name,{bubbles:true}));
+  }
+  position();mark(index);
+  addEventListener('resize',position,{signal});
+  document.addEventListener('scroll',e=>{if(e.target!==list)position()},{capture:true,signal});
+  document.addEventListener('pointerdown',e=>{if(!list.contains(e.target)&&!button.contains(e.target))close()},{capture:true,signal});
+  list.onmousedown=e=>e.preventDefault();
+  host.addEventListener('close',close,{signal});
+  button.addEventListener('blur',close,{signal});
+  open.keys=e=>{
+   const k=e.key;
+   if(k==='Tab'){close();return}
+   e.preventDefault();
+   if(k==='Escape')return close();
+   if(k==='Enter'||k===' ')return choose(index);
+   if(k==='Home'||k==='End')return mark(k==='Home'?0:options.length-1);
+   if(k.startsWith('Arrow'))return mark(index+(k==='ArrowDown'?1:-1));
+   const now=Date.now();query=(now-last>650?'':query)+k.toLowerCase();last=now;
+   mark(options.findIndex(o=>o.textContent.toLowerCase().startsWith(query)));
+  };
+ }
+ const controls=new WeakMap();
+ function sync(s){
+  let b=controls.get(s);
+  if(!b){
+   b=document.createElement('button');controls.set(s,b);
+   b.type='button';b.className='pick';b.setAttribute('role','combobox');
+   b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','listbox');
+   b.dataset.label=s.getAttribute('aria-label')||s.labels?.[0]?.firstChild?.textContent.trim()||'Seleccionar';
+   b.onclick=()=>{b.focus({preventScroll:true});if(open?.button===b)close();else show(s,b)};
+   b.onkeydown=e=>{
+    if(e.ctrlKey||e.metaKey||(!['ArrowUp','ArrowDown','Home','End','Enter',' ','Escape','Tab'].includes(e.key)&&e.key.length!==1))return;
+    if(open?.button!==b){
+     if(['Tab','Escape','Enter',' '].includes(e.key))return;
+     show(s,b);
+    }
+    open.keys(e);
+   };
+   const label=s.closest("label");
+   s.hidden=true;s.after(b);
+   if(label){b.id="trigger-"+(++serial);label.htmlFor=b.id}s.addEventListener('change',()=>sync(s));
+  }
+  const value=s.selectedOptions[0]?.label||'Seleccionar';
+  if(b.textContent!==value)b.textContent=value;
+  b.setAttribute('aria-label',b.dataset.label+' · '+value);b.disabled=s.disabled;
+ }
+ new MutationObserver(changes=>{
+  if(open&&!open.button.isConnected)close();
+  for(const change of changes){
+   if(change.target.matches?.('select'))sync(change.target);
+   for(const n of change.addedNodes)if(n.nodeType===1){
+    if(n.matches('select'))sync(n);
+    n.querySelectorAll('select').forEach(sync);
+   }
+  }
+ }).observe(document.body,{childList:true,subtree:true});
+ document.querySelectorAll('select').forEach(sync);
+})();
 </script>
 </body>
 </html>
